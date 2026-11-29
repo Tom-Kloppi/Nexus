@@ -2734,14 +2734,8 @@ window.Nexus = window.Nexus || {};
   }
 
   function artRidge(group, rand) {
-    var peak = new THREE.Mesh(geo.cone, mats.ridge);
-    peak.scale.set(3.4, 4.2 + rand() * 1.4, 3.4);
-    peak.position.set(0, TILE_H + 2.1, 0);
-    group.add(peak);
-    var cap = new THREE.Mesh(geo.cone, mats.snow);
-    cap.scale.set(1.3, 1.1, 1.3);
-    cap.position.set(0, TILE_H + 4.3, 0);
-    group.add(cap);
+    /* Keine Berge mehr — Randfelder wie normale Hügel-Filler. */
+    artHill(group, rand);
   }
 
   function disposeTree(obj) {
@@ -2797,7 +2791,6 @@ window.Nexus = window.Nexus || {};
     clearGroup(roots.static);
     billboardSprites = [];
     ensureSprites();
-    var theme = biomeTheme();
     var plateMat = mats.plate || mats.island;
     var deepMat = mats.plateDeep || mats.waterless;
     var plate = new THREE.Mesh(geo.cyl12, plateMat);
@@ -2813,55 +2806,7 @@ window.Nexus = window.Nexus || {};
     island.position.y = -0.05;
     island.rotation.y = HEX_YAW;
     roots.static.add(island);
-    var ring = 14;
-    var i;
-    for (i = 0; i < ring; i++) {
-      var a = (i / ring) * Math.PI * 2 + 0.17 + (i % 3) * 0.04;
-      var dist = HEX * (15.5 + (i % 5) * 2.4 + (i % 2) * 1.1);
-      var ridge = new THREE.Mesh(geo.cone, mats.horizon || mats.ridge);
-      var h = 7 + (i % 5) * 3.2 + (i % 3) * 1.4;
-      var fat = 5.5 + (i % 4) * 2.2;
-      ridge.scale.set(fat, h, fat * (0.7 + (i % 3) * 0.15));
-      ridge.position.set(Math.sin(a) * dist, h * 0.28 - 0.6, Math.cos(a) * dist);
-      ridge.rotation.y = a * 0.35;
-      roots.static.add(ridge);
-      if (i % 3 === 0) {
-        var foothill = new THREE.Mesh(geo.sphere, mats.horizon || mats.ridge);
-        foothill.scale.set(fat * 1.1, 1.6 + (i % 2), fat * 0.85);
-        foothill.position.set(Math.sin(a) * (dist - HEX * 2.2), 0.4, Math.cos(a) * (dist - HEX * 2.2));
-        roots.static.add(foothill);
-      }
-      if (theme && theme.snow && i % 2 === 0) {
-        var cap = new THREE.Mesh(geo.cone, mats.snow);
-        cap.scale.set(fat * 0.38, 2.8 + (i % 2), fat * 0.38);
-        cap.position.set(Math.sin(a) * dist, h * 0.62 + 0.3, Math.cos(a) * dist);
-        roots.static.add(cap);
-      }
-    }
-    if (spriteTextures.horizon) {
-      var silTune = qualityParams();
-      var silN = silTune ? Math.round(8 * (silTune.horizon || 0)) : 8;
-      for (i = 0; i < silN; i++) {
-        var ha = (i / Math.max(1, silN)) * Math.PI * 2 + 0.08;
-        var hx = Math.sin(ha) * (HEX * 28);
-        var hz = Math.cos(ha) * (HEX * 28);
-        var sil = new THREE.Mesh(
-          geo.plane,
-          new THREE.MeshBasicMaterial({
-            map: spriteTextures.horizon,
-            transparent: true,
-            depthWrite: false,
-            side: THREE.DoubleSide,
-            fog: true,
-            opacity: isNight() ? 0.55 : 0.82
-          })
-        );
-        sil.scale.set(HEX * (14 + (i % 3) * 2), HEX * (3.6 + (i % 2) * 0.8), 1);
-        sil.position.set(hx, HEX * 1.35, hz);
-        sil.lookAt(0, HEX * 1.35, 0);
-        roots.static.add(sil);
-      }
-    }
+    /* Keine Umgebungsobjekte (Berge, Dünen, Dörfer, Windräder, Nebel, Vögel). */
     dressHorizon();
   }
 
@@ -2869,96 +2814,6 @@ window.Nexus = window.Nexus || {};
     birds = [];
     clouds = [];
     turbines = [];
-    var tuned = qualityParams();
-    var biome = activeBiome || "grass";
-    var i;
-    var duneN = tuned ? Math.round(7 * (tuned.horizon || 0)) : 7;
-    var treeN = tuned ? Math.round(10 * (tuned.horizon || 0)) : 10;
-    var turbineN = tuned ? tuned.turbines : 5;
-    var villageN = tuned ? tuned.villages : 4;
-    var cloudN = tuned ? tuned.clouds : 6;
-    var birdN = tuned ? tuned.birds : 8;
-    if (!duneN && !treeN && !turbineN && !villageN && !cloudN && !birdN && tuned && tuned.horizon === 0) {
-      return;
-    }
-    if (biome === "water") {
-      var lake = new THREE.Mesh(geo.cyl12, mats.plateDeep || mats.neutral);
-      lake.scale.set(HEX * 18, 0.25, HEX * 12);
-      lake.position.set(HEX * 24, -0.15, HEX * 4);
-      roots.static.add(lake);
-    } else if (biome === "desert") {
-      for (i = 0; i < duneN; i++) {
-        var dune = new THREE.Mesh(geo.sphere, mats.sand || mats.cream);
-        var ang = (i / 7) * Math.PI * 2;
-        dune.scale.set(7, 1.3, 4.2);
-        dune.position.set(Math.sin(ang) * HEX * 22, 0.15, Math.cos(ang) * HEX * 22);
-        roots.static.add(dune);
-      }
-    } else {
-      var field = new THREE.Mesh(geo.cyl12, mats.grass);
-      field.scale.set(HEX * 7, 0.12, HEX * 4.5);
-      field.position.set(-HEX * 24, 0.02, HEX * 8);
-      roots.static.add(field);
-      addBox(roots.static, mats.concrete, 3.2, 2.1, 2.4, -HEX * 22, 0, HEX * 12, 0.2);
-      addBox(roots.static, mats.roof, 3.6, 0.4, 2.8, -HEX * 22, 2.1, HEX * 12, 0.2);
-      var pond = new THREE.Mesh(geo.cyl12, mats.plateDeep || mats.neutral);
-      pond.scale.set(HEX * 4, 0.12, HEX * 3);
-      pond.position.set(HEX * 20, 0.02, -HEX * 16);
-      roots.static.add(pond);
-      if (spriteTextures.tree) {
-        var t;
-        for (t = 0; t < treeN; t++) {
-          var ta = (t / 10) * Math.PI * 2;
-          addBillboard(roots.static, spriteTextures.tree, Math.sin(ta) * HEX * 16, 2.2, Math.cos(ta) * HEX * 16, 2.4, 3.2, 1);
-        }
-      }
-    }
-    for (i = 0; i < turbineN; i++) {
-      var wa = (i / 5) * Math.PI * 2 + 0.5;
-      var wd = HEX * (biome === "desert" ? 30 : 27);
-      var pole = new THREE.Mesh(geo.cyl8, mats.steel);
-      pole.scale.set(0.18, 7, 0.18);
-      pole.position.set(Math.sin(wa) * wd, 3.5, Math.cos(wa) * wd);
-      roots.static.add(pole);
-      var blade = new THREE.Mesh(geo.box, mats.cream);
-      blade.scale.set(0.12, 2.8, 0.2);
-      blade.position.set(pole.position.x, 7.2, pole.position.z);
-      roots.static.add(blade);
-      turbines.push(blade);
-    }
-    for (i = 0; i < villageN; i++) {
-      var village = new THREE.Mesh(geo.box, mats.neutral || mats.concrete);
-      var va = 0.4 + i * 1.3;
-      village.scale.set(2.2, 1.4 + (i % 2), 1.8);
-      village.position.set(Math.sin(va) * HEX * 32, 0.8, Math.cos(va) * HEX * 32);
-      roots.static.add(village);
-    }
-    /* Keine Wolkenzeile über dem Distrikt — nur Randnebel außen am Horizont. */
-    var fogN = Math.max(cloudN, 6);
-    var fogTint = isNight() ? "#6a7f96" : "#e8f4f2";
-    for (i = 0; i < fogN; i++) {
-      var fa = (i / fogN) * Math.PI * 2 + 0.21;
-      var fr = HEX * (19 + (i % 4) * 2.2);
-      var bank = new THREE.Mesh(
-        geo.sphere,
-        basic(fogTint, {
-          transparent: true,
-          opacity: isNight() ? 0.14 : 0.28,
-          depthWrite: false,
-          fog: true
-        })
-      );
-      bank.scale.set(9 + (i % 3) * 3.5, 2.2 + (i % 2) * 0.8, 6 + (i % 3) * 2);
-      bank.position.set(Math.sin(fa) * fr, 3.2 + (i % 3) * 1.4, Math.cos(fa) * fr);
-      roots.static.add(bank);
-      clouds.push({ mesh: bank, ang: fa, r: fr, speed: 0.012 + (i % 3) * 0.004, y: bank.position.y });
-    }
-    for (i = 0; i < birdN; i++) {
-      var bird = new THREE.Mesh(geo.box, mats.slate);
-      bird.scale.set(0.55, 0.06, 0.16);
-      roots.static.add(bird);
-      birds.push({ mesh: bird, a: i * 0.7, r: HEX * (12 + (i % 4)), y: 7 + (i % 3) * 1.4, speed: 0.15 + (i % 3) * 0.05 });
-    }
   }
 
   function uniqueEdges(playTiles) {

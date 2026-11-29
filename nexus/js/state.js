@@ -1171,12 +1171,56 @@ window.Nexus = window.Nexus || {};
     return next;
   }
 
+  function activateNextPressure(state) {
+    if (!state || state.pendingPressure) {
+      return state;
+    }
+    var player = currentPlayer(state);
+    if (!player) {
+      return state;
+    }
+    var queue = (state.pressureQueue || []).slice();
+    var idx = -1;
+    var i;
+    for (i = 0; i < queue.length; i++) {
+      if (queue[i] && queue[i].toId === player.id) {
+        idx = i;
+        break;
+      }
+    }
+    if (idx < 0) {
+      return state;
+    }
+    var item = queue[idx];
+    queue.splice(idx, 1);
+    return Object.assign({}, state, {
+      pressureQueue: queue,
+      pendingPressure: {
+        card: item.card,
+        fromId: item.fromId,
+        toId: item.toId
+      },
+      log: addLog(
+        state,
+        player.name,
+        "Druckstück von " +
+          ((state.players || []).filter(function (p) {
+            return p.id === item.fromId;
+          })[0] || { name: "Mitspieler" }).name +
+          ": " +
+          ((item.card && item.card.name) || "Akte") +
+          " — jetzt antworten."
+      )
+    });
+  }
+
   function enterBuildPhase(state) {
     var next = Object.assign({}, state, { turnPhase: "build", riskPreview: state.riskPreview || null });
     if (Nexus.Projects) {
       next = Nexus.Projects.ensureMarket(next);
     }
-    return maybeAutoDrawInnovation(next);
+    next = maybeAutoDrawInnovation(next);
+    return activateNextPressure(next);
   }
 
   function mandateNeedLabel(need) {
@@ -1328,24 +1372,30 @@ window.Nexus = window.Nexus || {};
       if (!opts.targetId || opts.targetId === player.id) {
         return state;
       }
-      var targetOk = (state.players || []).some(function (p) {
+      var targetPlayer = (state.players || []).filter(function (p) {
         return p.id === opts.targetId;
-      });
-      if (!targetOk) {
+      })[0];
+      if (!targetPlayer) {
         return state;
       }
       hand.splice(index, 1);
       var nextPlayer = Object.assign({}, player, { handCards: hand });
       var next = replacePlayer(state, player.id, nextPlayer);
-      next.pendingPressure = {
-        card: makeHandCard(card),
-        fromId: player.id,
-        toId: opts.targetId
-      };
+      next.pressureQueue = (state.pressureQueue || []).concat([
+        {
+          card: makeHandCard(card),
+          fromId: player.id,
+          toId: opts.targetId
+        }
+      ]);
       next.log = addLog(
         next,
         player.name,
-        "Druckstück: " + card.name + " — Antwort ausstehend."
+        "Druckstück an " +
+          targetPlayer.name +
+          ": " +
+          card.name +
+          " — Antwort nach deren Produktion."
       );
       return next;
     }
@@ -1441,7 +1491,6 @@ window.Nexus = window.Nexus || {};
     if (choice !== "pay" && pressure.orKarma != null && Nexus.Goals && Nexus.Goals.syncKarmaGoals) {
       next = Nexus.Goals.syncKarmaGoals(next, nextTo.id);
     }
-    var fromName = (nextFrom && nextFrom.name) || "Akte";
     next = Object.assign({}, next, {
       pendingPressure: null,
       log: addLog(
@@ -1456,7 +1505,8 @@ window.Nexus = window.Nexus || {};
     if (Nexus.Risk) {
       next = Nexus.Risk.syncState(next, { decay: false });
     }
-    return next;
+    /* Weitere Druckstücke für denselben Spieler nacheinander. */
+    return activateNextPressure(next);
   }
 
   function pickEventForPlayer(state, player) {
@@ -2561,6 +2611,8 @@ window.Nexus = window.Nexus || {};
       eventDiscard: [],
       innovationDeck: buildInnovationDeck(),
       innovationDiscard: [],
+      pressureQueue: [],
+      pendingPressure: null,
       players: players,
       zones: zones,
       tradeOffers: [],
@@ -4140,6 +4192,8 @@ window.Nexus = window.Nexus || {};
       tradeOffers: [],
       tradeSession: null,
       spinningOutcomes: null,
+      pressureQueue: [],
+      pendingPressure: null,
       finalScores: null,
       winnerId: null,
       winReason: null
@@ -5114,18 +5168,21 @@ window.Nexus = window.Nexus || {};
     var card = (state.projectMarket || [])[index];
     var next = Nexus.Projects.take(state, index);
     if (next !== state) {
+      /* SP-Bonus + Karma nur bei sofortigem Hinweis; Auftrag/Druck gehen auf die Hand. */
+      var isBriefing = !card || !card.kind || card.kind === "briefing";
+      var who = currentPlayer(state);
+      if (isBriefing && card && card.effects && card.effects.karma && who) {
+        next = applyKarma(next, who.id, card.effects.karma, card.name || "Ausschreibung");
+      }
       var catMap = {
         green: { key: "eco", amount: 1 },
         privacy: { key: "trust", amount: 1 },
         mobility: { key: "innovation", amount: 1 },
         general: { key: "image", amount: 1 }
       };
-      var award = card && catMap[card.category];
-      if (award) {
-        var who = currentPlayer(state);
-        if (who) {
-          next = awardTypedRolePoints(next, who.id, award.key, award.amount, card.name || "Projekt");
-        }
+      var award = isBriefing && card && catMap[card.category];
+      if (award && who) {
+        next = awardTypedRolePoints(next, who.id, award.key, award.amount, card.name || "Projekt");
       }
       if (Nexus.Risk) {
         next = Nexus.Risk.syncState(next, { decay: false });

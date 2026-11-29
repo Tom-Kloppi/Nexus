@@ -137,9 +137,12 @@ Angrenzend anfragbar. Eigentümer: **Schenken** (Geber +1 SP wenn Metrik passt) 
 
 ---
 
-## Handkarten
+## Handkarten / Offene Angebote
 
-Limit 7. Typen u. a. Ressourcengeschenk, Umwandlung, Zufalls-Ausbau, Freifeld, Skandal (−1 SP), Sozialpflege, Auftragsangebot. Details in Daten/State.
+Limit 7. Katalog: [`KARTEN_LISTE.md`](KARTEN_LISTE.md).  
+**Offene Angebote (3):** gemischt Hinweis / Auftrag / Druck. Hinweis → sofort ausspielen (Kosten + Effekt). Auftrag/Druck → gegen Kosten auf die Hand.  
+**Ziehen:** Stadtakte vom Deck auf die Hand. Typen: Hinweis (sofortige Effekte), Auftrag (Bauziel + Belohnung), Druck (Zielspieler zahlen oder Karma−).  
+**Druck:** Beim Ausspielen Ziel wählen; die Antwort kommt erst zu Beginn des Ziel-Zugs **nach der Produktion**, mehrere Druckstücke nacheinander.
 
 ---
 

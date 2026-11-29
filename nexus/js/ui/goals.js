@@ -94,29 +94,20 @@ window.Nexus = window.Nexus || {};
         UI.escapeHtml(goal.label) +
         (goal.repeat ? " · ∞" : "") +
         "</span>" +
-        '<span class="nx-goal-pts" title="Punkte für dein Ziel"><span class="sp-badge-dot" aria-hidden="true"></span>+' +
-        UI.escapeHtml(goal.points) +
-        " Punkt</span>" +
-        '<span class="nx-goal-chevron" aria-hidden="true"></span>';
-      var body = document.createElement("div");
-      body.className = "nx-goal-body";
-      body.innerHTML =
-        "<p>Bedingung: " +
-        UI.escapeHtml(goal.label) +
-        "</p>" +
-        '<p class="nx-goal-progress">Fortschritt ' +
+        '<span class="nx-goal-progress-inline" title="Fortschritt">' +
         UI.escapeHtml(goal.have) +
         "/" +
         UI.escapeHtml(goal.need) +
-        (goal.done ? " · erledigt" : "") +
-        "</p>";
+        "</span>" +
+        '<span class="nx-goal-pts" title="Punkte für dein Ziel"><span class="sp-badge-dot" aria-hidden="true"></span>+' +
+        UI.escapeHtml(goal.points) +
+        "</span>";
       head.addEventListener("click", function () {
         openIds[goal.id] = !openIds[goal.id];
         li.classList.toggle("is-open", !!openIds[goal.id]);
         head.setAttribute("aria-expanded", openIds[goal.id] ? "true" : "false");
       });
       li.appendChild(head);
-      li.appendChild(body);
       listEl.appendChild(li);
     });
   }

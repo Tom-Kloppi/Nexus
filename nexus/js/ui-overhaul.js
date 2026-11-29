@@ -611,6 +611,9 @@ window.Nexus = window.Nexus || {};
   }
 
   function cardFxList(card) {
+    if (Nexus.UI && Nexus.UI.effectBits) {
+      return Nexus.UI.effectBits(card);
+    }
     var fx = [];
     var source = card.effects || (card.mandate && card.mandate.reward) || {};
     if (card.kind === "pressure" && card.pressure) {
@@ -619,8 +622,14 @@ window.Nexus = window.Nexus || {};
           fx.push({ key: key, amount: -card.pressure.pay[key] });
         }
       });
+      if (card.pressure.orKarma) {
+        fx.push({ key: "karma", amount: -card.pressure.orKarma });
+      }
       if (card.pressure.orRisk) {
         fx.push({ key: "risk", amount: card.pressure.orRisk });
+      }
+      if (card.pressure.karmaGain) {
+        fx.push({ key: "karma", amount: card.pressure.karmaGain });
       }
       return fx;
     }
@@ -646,7 +655,16 @@ window.Nexus = window.Nexus || {};
   function renderPressure(state) {
     var host = ensurePressureHost();
     var pending = state && state.pendingPressure;
-    if (!pending || Nexus.isHotSeatShield(state)) {
+    var me = state && Nexus.currentPlayer ? Nexus.currentPlayer(state) : null;
+    /* Antwort-UI läuft über Hand-Overlay; Host nur als Fallback und nur für das Ziel nach Produktion. */
+    if (
+      !pending ||
+      Nexus.isHotSeatShield(state) ||
+      !me ||
+      pending.toId !== me.id ||
+      state.turnPhase !== "build" ||
+      (Nexus.UI && Nexus.UI.Hand)
+    ) {
       host.hidden = true;
       host.innerHTML = "";
       return;
@@ -778,23 +796,31 @@ window.Nexus = window.Nexus || {};
       });
       var effectFx = cardFxList(card);
       var dimmed = !offer.allowed || !!state.pendingPressure;
+      var kind = card.kind || "briefing";
       if (UI.cardShellHtml) {
-        button.className = "nx-card is-briefing" + (dimmed ? " is-dimmed" : "");
+        button.className = "nx-card is-" + kind + (dimmed ? " is-dimmed" : "");
         button.innerHTML =
           '<span class="nx-card-corner" aria-hidden="true"></span>' +
-          '<span class="nx-card-kind"><span class="nx-card-kind-icon is-briefing"></span>' +
-          (UI.escapeHtml ? UI.escapeHtml(kindLabel("briefing")) : kindLabel("briefing")) +
+          '<span class="nx-card-kind"><span class="nx-card-kind-icon is-' +
+          kind +
+          '"></span>' +
+          (UI.escapeHtml ? UI.escapeHtml(kindLabel(kind)) : kindLabel(kind)) +
           '</span><h3 class="nx-card-title">' +
           (UI.escapeHtml ? UI.escapeHtml(card.name) : card.name) +
           "</h3>" +
+          (card.text
+            ? '<p class="nx-card-text">' +
+              (UI.escapeHtml ? UI.escapeHtml(card.text) : card.text) +
+              "</p>"
+            : "") +
           '<div class="nx-card-fx">' +
           (UI.fxRow ? UI.fxRow(costFx.concat(effectFx)) : fxMarkup(costFx.concat(effectFx))) +
           "</div>";
       } else {
-        button.className = "project-card dossier-card kind-briefing";
+        button.className = "project-card dossier-card kind-" + kind;
         button.innerHTML =
           '<span class="card-kind">' +
-          kindLabel("briefing") +
+          kindLabel(kind) +
           '</span><span class="card-title">' +
           card.name +
           '</span><span class="card-fx">' +
@@ -803,9 +829,15 @@ window.Nexus = window.Nexus || {};
       }
       button.disabled = dimmed;
       button.setAttribute("data-help-title", card.name);
+      var takeHint =
+        kind === "briefing"
+          ? " Sofort ausspielen."
+          : kind === "mandate"
+            ? " Kommt auf deine Hand (Auftrag)."
+            : " Kommt auf deine Hand (Druck).";
       button.setAttribute(
         "data-help",
-        (card.text || "") + (offer.reason && !offer.allowed ? " " + offer.reason : "")
+        (card.text || "") + takeHint + (offer.reason && !offer.allowed ? " " + offer.reason : "")
       );
       button.addEventListener("click", function () {
         if (!offer.allowed || state.pendingPressure) {
@@ -925,6 +957,50 @@ window.Nexus = window.Nexus || {};
     }
   }
 
+  function makeDevPanelDraggable(panel) {
+    var handle = panel.querySelector(".dev-run-drag");
+    if (!handle || handle.getAttribute("data-drag-bound")) {
+      return;
+    }
+    handle.setAttribute("data-drag-bound", "1");
+    var drag = null;
+    function onMove(ev) {
+      if (!drag) {
+        return;
+      }
+      var x = ev.clientX - drag.ox;
+      var y = ev.clientY - drag.oy;
+      var maxX = Math.max(8, window.innerWidth - panel.offsetWidth - 8);
+      var maxY = Math.max(8, window.innerHeight - panel.offsetHeight - 8);
+      x = Math.max(8, Math.min(maxX, x));
+      y = Math.max(8, Math.min(maxY, y));
+      panel.style.left = x + "px";
+      panel.style.top = y + "px";
+      panel.style.right = "auto";
+      panel.style.bottom = "auto";
+    }
+    function onUp() {
+      drag = null;
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+      handle.releasePointerCapture && handle.releasePointerCapture(handle._pid);
+    }
+    handle.addEventListener("pointerdown", function (ev) {
+      if (ev.button != null && ev.button !== 0) {
+        return;
+      }
+      var rect = panel.getBoundingClientRect();
+      drag = { ox: ev.clientX - rect.left, oy: ev.clientY - rect.top };
+      handle._pid = ev.pointerId;
+      if (handle.setPointerCapture) {
+        handle.setPointerCapture(ev.pointerId);
+      }
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
+      ev.preventDefault();
+    });
+  }
+
   function ensureDevRunPanel() {
     if (devRunPanel) {
       return devRunPanel;
@@ -937,7 +1013,8 @@ window.Nexus = window.Nexus || {};
       })
       .join("");
     devRunPanel.innerHTML =
-      "<p><strong>Dev-Run</strong></p>" +
+      "<div class='dev-run-drag' title='Fenster ziehen'>" +
+      "<strong>Dev-Run</strong><span class='dev-run-drag-hint'>⋮⋮</span></div>" +
       "<label>Ereignis<select id='dev-event-select'>" +
       options +
       "</select></label>" +
@@ -950,6 +1027,7 @@ window.Nexus = window.Nexus || {};
       "<button type='button' id='dev-tile-workshop'>Werkstatt</button>" +
       "<button type='button' id='dev-fill-city'>Stadt füllen</button>";
     document.body.appendChild(devRunPanel);
+    makeDevPanelDraggable(devRunPanel);
     devRunPanel.addEventListener("click", function (event) {
       if (!api || !api.getState) {
         return;

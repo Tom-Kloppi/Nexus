@@ -120,6 +120,10 @@ window.Nexus = window.Nexus || {};
                 esc(id) +
                 '" data-step="' +
                 stepIndex +
+                '" data-help-title="' +
+                esc(device.name) +
+                '" data-help="' +
+                esc(device.effectText || device.text || "") +
                 '">' +
                 '<button type="button" class="nx-device-card-hit" data-device="' +
                 esc(id) +
@@ -146,6 +150,9 @@ window.Nexus = window.Nexus || {};
                   : "") +
                 "</span>" +
                 "</button>" +
+                (device.text
+                  ? '<p class="nx-device-card-text">' + esc(device.text) + "</p>"
+                  : "") +
                 '<p class="nx-device-card-cloud">' +
                 esc(device.cloudLine || "Cloud") +
                 "</p>" +

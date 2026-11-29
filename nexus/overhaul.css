@@ -525,12 +525,13 @@
   position: fixed;
   right: 0.7rem;
   bottom: 0.7rem;
-  z-index: 22;
+  z-index: 26;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.35rem;
   align-items: center;
+  max-width: min(22rem, calc(100vw - 1.4rem));
   background: none;
   pointer-events: auto;
 }
@@ -749,15 +750,44 @@ html[data-blur="off"] .settings-panel {
 }
 
 .dev-run-panel {
-  bottom: 5.6rem;
+  position: fixed;
+  top: 5.2rem;
   left: auto;
   right: 0.6rem;
+  bottom: auto;
   width: 17rem;
-  max-height: 50vh;
+  max-height: min(50vh, 22rem);
   overflow: auto;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  z-index: 80;
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  user-select: none;
+}
+
+.dev-run-drag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: -0.15rem -0.15rem 0.15rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: grab;
+  touch-action: none;
+}
+
+.dev-run-drag:active {
+  cursor: grabbing;
+}
+
+.dev-run-drag-hint {
+  opacity: 0.55;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
 }
 
 .dev-run-panel label {
@@ -1071,14 +1101,18 @@ html[data-blur="off"] .settings-panel {
   flex-wrap: wrap;
 }
 
-/* Brett FAB — über der Kartenleiste, vor den Aktionsbuttons */
+/* Brett FAB — links neben den Aktionsknöpfen / Ziele-Dock */
 .board-view-fab {
   position: fixed;
-  right: max(15rem, 28vw);
-  bottom: calc(var(--nx-hand-card-h, 8.6rem) + 1.1rem);
+  right: calc(var(--goals-dock-w, 18rem) + 1.1rem);
+  bottom: 0.7rem;
   left: auto;
   z-index: 26;
   min-width: 5.2rem;
+}
+
+.app:not(:has(.dock.is-open)):not(.is-dock-expanded) .board-view-fab {
+  right: min(22rem, 42vw);
 }
 #app:not(.is-game) .board-view-fab,
 .app:not(.is-playing) .board-view-fab {

@@ -21,8 +21,10 @@ window.Nexus = window.Nexus || {};
       name: "Wohn-Thermostat",
       shortName: "Thermostat",
       metrics: ["comfort"],
+      text:
+        "Regelt Heizung und Kühlung in den Wohnungen von Speeshain. So verbraucht das Quartier weniger Strom — und die Leute merken es am Komfort.",
       effectText:
-        "Cloud: spart 1 Energie pro Zug, aber es gibt Karma-Druck. Lokal: spart 2 Energie pro Zug, Karma +1 beim Bau, keine laufenden Datenkosten.",
+        "Cloud: spart 1 Energie pro Zug, aber Cloud-Druck aufs Karma. Lokal: spart 2 Energie pro Zug, Karma +1 beim Bau, keine laufenden Datenkosten. Lokal läuft weiter, wenn die Cloud ausfällt.",
       cloudLine: "−1 Energie/Zug · Karma-Druck",
       localLine: "−2 Energie/Zug · Karma +1 beim Bau · keine Datenkosten",
       costs: {
@@ -41,9 +43,11 @@ window.Nexus = window.Nexus || {};
       name: "Quartierskameras",
       shortName: "Kameras",
       metrics: ["image"],
+      text:
+        "Kameras an Plätzen und Eingängen. Sie liefern Bewegungsbilder für Planung und Sicherheit — und sind nach #GGW besonders umstritten.",
       effectText:
-        "Cloud: +1 Daten pro Zug, aber −1 Daten jede Runde und Leak-Risiko. Lokal: +1 Daten pro Zug, ohne Leak und ohne laufende Kosten.",
-      cloudLine: "+1 Daten/Zug · −1 Daten pro Runde · Leak-Risiko",
+        "Cloud: +1 Daten pro Zug, dafür −1 Daten jede Runde und höheres Leak-Risiko. Lokal: +1 Daten pro Zug, kein Leak und keine laufenden Datenkosten. Lokal bleibt bei Stromausfall aktiv.",
+      cloudLine: "+1 Daten/Zug · −1 Daten/Runde · Leak-Risiko",
       localLine: "+1 Daten/Zug · kein Leak · keine Datenkosten",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
@@ -60,9 +64,11 @@ window.Nexus = window.Nexus || {};
       name: "Zugangsschutz",
       shortName: "Schloss",
       metrics: ["trust"],
+      text:
+        "Digitale Schlösser und Ausweise für Häuser und Technikräume. Wer rein darf, entscheidet die Stadt — oder dein Server vor Ort.",
       effectText:
-        "Cloud: günstig, −1 Daten pro Runde, Karma-Druck. Lokal: teurer, Karma +1 beim Bau, wirkt verlässlich.",
-      cloudLine: "günstig · −1 Daten pro Runde · Karma-Druck",
+        "Cloud: günstig zu bauen, −1 Daten pro Runde, spürbarer Karma-Druck. Lokal: teurer, Karma +1 beim Bau, keine laufenden Datenkosten und läuft weiter bei Cloud-Ausfall.",
+      cloudLine: "günstig · −1 Daten/Runde · Karma-Druck",
       localLine: "teurer · Karma +1 beim Bau · keine Datenkosten",
       costs: {
         cloud: { money: 1, bandwidth: 1 },
@@ -79,9 +85,11 @@ window.Nexus = window.Nexus || {};
       name: "Energie-Zentrale",
       shortName: "Energie",
       metrics: ["eco"],
+      text:
+        "Zentrale Steuerung für Lasten und Speicher im Quartier. Sie schiebt Verbrauch in ruhige Stunden und hält das Netz ruhiger.",
       effectText:
-        "Cloud: −1 Energie pro Zug, −1 Daten pro Runde. Lokal: andere Geräte sparen doppelt Energie, keine laufenden Datenkosten.",
-      cloudLine: "−1 Energie/Zug · −1 Daten pro Runde",
+        "Cloud: −1 Energie pro Zug, −1 Daten pro Runde. Lokal: verdoppelt das Energie-Sparen anderer Geräte, keine laufenden Datenkosten. Vorstufe: Wohn-Thermostat.",
+      cloudLine: "−1 Energie/Zug · −1 Daten/Runde",
       localLine: "verdoppelt Energie-Sparen · keine Datenkosten",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
@@ -98,9 +106,11 @@ window.Nexus = window.Nexus || {};
       name: "Stadt-Abrechnung",
       shortName: "Abrechnung",
       metrics: ["finance"],
+      text:
+        "Buchhaltung für Ladevorgänge, Mieten und Förderungen. Transparent in der Cloud — oder als geschlossenes Kassenbuch bei dir.",
       effectText:
-        "Cloud: +1 Geld pro Zug, −1 Daten pro Runde, Karma-Druck. Lokal: +1 Geld stabil, keine laufenden Datenkosten.",
-      cloudLine: "+1 Geld/Zug · −1 Daten pro Runde · Karma-Druck",
+        "Cloud: +1 Geld pro Zug, −1 Daten pro Runde, Karma-Druck. Lokal: +1 Geld stabil, keine laufenden Datenkosten. Vorstufe: E-Ladesäule.",
+      cloudLine: "+1 Geld/Zug · −1 Daten/Runde · Karma-Druck",
       localLine: "+1 Geld stabil · keine Datenkosten",
       costs: {
         cloud: { money: 2 },
@@ -118,9 +128,11 @@ window.Nexus = window.Nexus || {};
       name: "Sensorlabor",
       shortName: "Labor",
       metrics: ["innovation"],
+      text:
+        "Messstation und Werkbank für neue Ideen im Pilotquartier. Hier entstehen Stadtakten — mal als Zufallsfund, mal als sicherer Start.",
       effectText:
-        "Cloud: manchmal eine Stadtakte, −1 Daten pro Runde. Lokal: beim Bau eine Stadtakte, keine laufenden Datenkosten.",
-      cloudLine: "Chance auf Akte · −1 Daten pro Runde",
+        "Cloud: Chance auf eine Stadtakte pro Zug, −1 Daten pro Runde. Lokal: beim Bau sofort 1 Stadtakte, keine laufenden Datenkosten. Vorstufe: Stadt-Abrechnung.",
+      cloudLine: "Chance auf Akte · −1 Daten/Runde",
       localLine: "beim Bau 1 Akte · keine Datenkosten",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
@@ -138,9 +150,11 @@ window.Nexus = window.Nexus || {};
       name: "E-Ladesäule",
       shortName: "Lader",
       metrics: ["comfort", "finance"],
+      text:
+        "Öffentliche Säule für E-Autos und E-Taxis. Wer lädt, bringt Verkehr und Einnahmen — und oft neue Ideen für die Stadt.",
       effectText:
-        "Cloud: beim Bau eine Stadtakte, danach −1 Daten pro Runde. Lokal: beim Bau eine Stadtakte, ohne laufende Datenkosten.",
-      cloudLine: "Bau: 1 Akte · −1 Daten pro Runde",
+        "Cloud und Lokal: beim Bau 1 Stadtakte. Cloud danach −1 Daten pro Runde und Karma-Druck. Lokal ohne laufende Datenkosten und läuft bei Cloud-Ausfall weiter.",
+      cloudLine: "Bau: 1 Akte · −1 Daten/Runde",
       localLine: "Bau: 1 Akte · keine Datenkosten",
       costs: {
         cloud: { energy: 2, money: 1, bandwidth: 1 },
@@ -157,9 +171,11 @@ window.Nexus = window.Nexus || {};
       name: "Lokaler Datenknoten",
       shortName: "Knoten",
       metrics: ["innovation", "trust"],
+      text:
+        "Ein Rechenknoten im Quartier. Daten bleiben näher am Haus — das nächste Gerät wird billiger, die Cloud-Variante aber teuer und riskant.",
       effectText:
-        "Das nächste Gerät kostet 1 Geld weniger. Cloud: teuer und −2 Daten pro Runde. Lokal: günstiger und sicherer.",
-      cloudLine: "nächstes Gerät −1 Geld · −2 Daten pro Runde · hohes Karma-Risiko",
+        "Beide Varianten: nächstes Gerät kostet 1 Geld weniger. Cloud: teuer, −2 Daten pro Runde, hohes Karma-Risiko. Lokal: günstigerer Bau, keine Datenkosten. Vorstufe: Zugangsschutz.",
+      cloudLine: "nächstes Gerät −1 Geld · −2 Daten/Runde · hohes Karma-Risiko",
       localLine: "nächstes Gerät −1 Geld · günstiger · keine Datenkosten",
       costs: {
         cloud: { money: 4, energy: 2, bandwidth: 2 },
@@ -176,9 +192,11 @@ window.Nexus = window.Nexus || {};
       name: "Fassaden-Steuerung",
       shortName: "Fassade",
       metrics: ["eco", "image"],
+      text:
+        "Jalousien, PV-Flächen und Beleuchtung an den Hauswänden. Die Fassade reagiert auf Sonne und Wetter — und prägt das Bild des Viertels.",
       effectText:
-        "Cloud: −1 Energie pro Zug, −1 Daten pro Runde. Lokal: −1 Energie, Karma +1 beim Bau, keine laufenden Datenkosten.",
-      cloudLine: "−1 Energie/Zug · −1 Daten pro Runde",
+        "Cloud: −1 Energie pro Zug, −1 Daten pro Runde. Lokal: −1 Energie, Karma +1 beim Bau, keine laufenden Datenkosten. Vorstufe: Energie-Zentrale.",
+      cloudLine: "−1 Energie/Zug · −1 Daten/Runde",
       localLine: "−1 Energie · Karma +1 beim Bau · keine Datenkosten",
       costs: {
         cloud: { money: 1, bandwidth: 1 },

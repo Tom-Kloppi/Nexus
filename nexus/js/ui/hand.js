@@ -53,11 +53,40 @@ window.Nexus = window.Nexus || {};
     return hostEl;
   }
 
+  function playTimings() {
+    var reduce =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      return { fly: 80, hold: 900, exit: 120 };
+    }
+    return { fly: 560, hold: 1750, exit: 420 };
+  }
+
   function runPlaySequence(cardNode, afterFly) {
     setLock(true);
+    var timings = playTimings();
+    var rect = cardNode.getBoundingClientRect();
+    var targetW = Math.min(window.innerWidth * 0.72, 18 * 16);
+    var targetH = Math.min(window.innerWidth * 0.72 * 1.38, 24.5 * 16);
+    var fromX = rect.left + rect.width / 2 - window.innerWidth / 2;
+    var fromY = rect.top + rect.height / 2 - window.innerHeight / 2;
+    var fromScale = Math.max(0.28, Math.min(0.72, rect.width / targetW));
+    var fromRot = ((Math.random() * 10) - 5).toFixed(1) + "deg";
+
+    cardNode.classList.add("is-playing-source");
     var clone = cardNode.cloneNode(true);
+    clone.classList.remove("is-playing-source");
     clone.classList.add("nx-hand-play-card");
+    clone.removeAttribute("disabled");
     clone.style.pointerEvents = "none";
+    clone.style.setProperty("--play-from-x", fromX.toFixed(1) + "px");
+    clone.style.setProperty("--play-from-y", fromY.toFixed(1) + "px");
+    clone.style.setProperty("--play-from-scale", String(fromScale));
+    clone.style.setProperty("--play-from-rot", fromRot);
+    clone.style.setProperty("--play-fly-dur", timings.fly + "ms");
+    clone.style.setProperty("--play-exit-dur", timings.exit + "ms");
+
     Nexus.Overlay.open({
       id: "card-play",
       dismissible: false,
@@ -65,18 +94,29 @@ window.Nexus = window.Nexus || {};
       content: clone,
       queue: false
     });
+
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        clone.classList.add("is-in");
+      });
+    });
+
     window.setTimeout(function () {
       if (typeof afterFly === "function") {
         afterFly();
       }
       window.setTimeout(function () {
-        Nexus.Overlay.close();
-        setLock(false);
-        if (api) {
-          UI.Hand.render(api.getState(), api.getUi ? api.getUi() : null);
-        }
-      }, 220);
-    }, 380);
+        clone.classList.remove("is-in");
+        clone.classList.add("is-out");
+        window.setTimeout(function () {
+          Nexus.Overlay.close();
+          setLock(false);
+          if (api) {
+            UI.Hand.render(api.getState(), api.getUi ? api.getUi() : null);
+          }
+        }, timings.exit);
+      }, timings.hold);
+    }, timings.fly);
   }
 
   function openPhonePressureTarget(handIndex, card) {
@@ -253,7 +293,11 @@ window.Nexus = window.Nexus || {};
       host.innerHTML = "";
       return;
     }
-    if (state.pendingPressure) {
+    var me = Nexus.currentPlayer(state);
+    var pending = state.pendingPressure;
+    var myPressure =
+      pending && me && pending.toId === me.id && state.turnPhase === "build";
+    if (myPressure) {
       if (!Nexus.Overlay.isOpen("card-pressure-resolve") && !Nexus.Overlay.isOpen("card-phone")) {
         openPhonePressureResolve(state);
       }

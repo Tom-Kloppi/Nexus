@@ -17,7 +17,9 @@
   --shell-pad: 0;
   --chrome-dock: var(--dock-rail-w);
   --tray-clearance: calc(6.2rem * var(--ui-scale) + env(safe-area-inset-bottom, 0px));
-  --topbar-clearance: calc(4.2rem * var(--ui-scale) + env(safe-area-inset-top, 0px));
+  --topbar-clearance: calc(4.6rem * var(--ui-scale) + env(safe-area-inset-top, 0px));
+  --goals-dock-w: min(22rem, 34vw);
+  --topbar-chip-h: 2.9rem;
   font-family: "Outfit", system-ui, sans-serif;
 }
 
@@ -317,37 +319,49 @@ button {
   right: 0;
   z-index: 30;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.35rem;
+  display: block;
   padding:
-    calc(0.4rem + env(safe-area-inset-top, 0px))
-    0.55rem
+    calc(0.35rem + env(safe-area-inset-top, 0px))
+    calc(0.55rem + env(safe-area-inset-right, 0px))
     0
     calc(0.55rem + env(safe-area-inset-left, 0px));
   background: none;
   border: 0;
   box-shadow: none;
-  backdrop-filter: none;
   pointer-events: none;
 }
 
+.topbar-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(10px) saturate(1.05);
+  pointer-events: auto;
+}
+
 .dock {
-  position: absolute;
-  top: 4.6rem;
+  position: fixed;
+  top: auto;
   right: 0.55rem;
-  bottom: auto;
+  /* Rechts unten, über Geräte/Markt/Zug-beenden — klappt nach oben auf */
+  bottom: calc(3.55rem + env(safe-area-inset-bottom, 0px));
   z-index: 25;
-  width: 0;
-  max-height: min(70vh, 34rem);
+  width: var(--goals-dock-w, min(22rem, 32vw));
+  max-height: none;
   min-height: 0;
   border: 0;
-  border-radius: 16px;
+  border-radius: 0;
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
 }
 
@@ -371,28 +385,6 @@ button {
 }
 
 /* ---------- 3 Topbar ---------- */
-
-.topbar-row {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-width: 0;
-  pointer-events: none;
-}
-
-.topbar-row > * {
-  pointer-events: auto;
-}
-
-.topbar-row--main {
-  flex: 1 1 auto;
-  width: 100%;
-}
-
-.topbar-row--meters {
-  flex: 0 0 auto;
-  gap: 0.5rem;
-}
 
 .brand {
   flex: 0 0 auto;
@@ -423,10 +415,19 @@ button {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.3rem;
   min-width: 0;
   padding-left: 0.15rem;
   overflow: hidden;
+}
+
+.topbar-meters {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .turn-chip {
@@ -434,8 +435,9 @@ button {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  height: auto;
-  min-height: 2.7rem;
+  height: var(--topbar-chip-h);
+  min-height: var(--topbar-chip-h);
+  box-sizing: border-box;
   padding: 0.15rem 0.55rem 0.15rem 0.15rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--panel-edge);
@@ -722,17 +724,6 @@ button {
   }
 }
 
-.turn-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  white-space: nowrap;
-}
-
-.turn-name {
-  font-weight: 600;
-}
-
 .turn-alignment {
   font-size: 0.7rem;
   padding: 0.05rem 0.4rem;
@@ -740,16 +731,43 @@ button {
   background: var(--btn-bg);
 }
 
-.turn-chip:not(.is-active) .turn-meta {
-  display: none;
+.turn-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  min-width: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.turn-name {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.turn-score {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--player-color, var(--accent));
+}
+
+.turn-chip:not(.is-active) .turn-name {
+  color: var(--ink-dim);
+}
+
+.turn-chip:not(.is-active) .turn-score {
+  color: color-mix(in srgb, var(--player-color, var(--accent)) 75%, var(--ink-dim));
 }
 
 .wallet {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
   min-width: 0;
@@ -759,7 +777,10 @@ button {
   display: flex;
   align-items: center;
   gap: 0.32rem;
-  padding: 0.32rem 0.6rem 0.32rem 0.42rem;
+  height: var(--topbar-chip-h);
+  min-height: var(--topbar-chip-h);
+  box-sizing: border-box;
+  padding: 0.15rem 0.6rem 0.15rem 0.42rem;
   border-radius: var(--radius-pill);
   background: var(--panel);
   border: 1px solid var(--panel-edge);
@@ -825,7 +846,10 @@ button {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.4rem 0.7rem;
+  height: var(--topbar-chip-h);
+  min-height: var(--topbar-chip-h);
+  box-sizing: border-box;
+  padding: 0.15rem 0.7rem;
   border-radius: var(--radius-pill);
   background: var(--panel);
   border: 1px solid var(--panel-edge);
@@ -1913,13 +1937,116 @@ button {
   pointer-events: none;
 }
 
+.dock-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.dock-handle {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.4rem 0.75rem 0.5rem;
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  box-shadow: var(--panel-shadow);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.dock.is-open .dock-handle {
+  border-radius: 0 0 14px 14px;
+  border-top: 0;
+  box-shadow: none;
+}
+
+.dock-handle-bar {
+  width: 2.4rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.dock-handle-label::before {
+  content: "▴ ";
+}
+
+.dock.is-open .dock-handle-label::before {
+  content: "▾ ";
+}
+
 .dock.is-open,
 .app.is-dock-expanded .dock {
-  width: min(22rem, calc(100vw - 1.2rem));
-  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  width: var(--goals-dock-w, min(22rem, 32vw));
+  background: transparent;
   pointer-events: auto;
+  overflow: visible;
+  box-shadow: none;
+  border: 0;
+}
+
+.dock--goals .dock-scroll {
+  order: 1;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 0.65rem;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: color-mix(in srgb, var(--panel) 96%, transparent);
+  box-shadow: none;
+  transform: translateY(0.6rem);
+  transition:
+    max-height 280ms var(--ease-smooth-out, ease-out),
+    opacity 200ms var(--ease-smooth-out, ease-out),
+    transform 280ms var(--ease-smooth-out, ease-out),
+    padding 200ms ease;
+}
+
+.dock.is-open .dock-scroll,
+.app.is-dock-expanded .dock .dock-scroll {
+  max-height: min(72vh, 38rem);
+  opacity: 1;
   overflow: auto;
-  box-shadow: 0 12px 32px rgba(12, 28, 36, 0.16);
+  padding: 0.65rem;
+  border: 1px solid var(--panel-edge);
+  border-bottom: 0;
+  box-shadow: 0 -10px 28px rgba(12, 28, 36, 0.14);
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dock:not(.is-open) .dock-scroll {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dock--goals #goal-panel {
+  min-height: 0;
+}
+
+.dock--goals #goal-list,
+.dock--goals .nx-goal-list {
+  gap: 0.3rem;
+}
+
+.dock--goals #field-card,
+.dock--goals #board-legend {
+  display: none;
 }
 
 .dock-rail {
@@ -1959,32 +2086,15 @@ button {
   display: none;
 }
 
-.dock:not(.is-open) .dock-scroll {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.app.is-dock-expanded .dock:not(.is-open) .dock-scroll,
-.dock.is-open .dock-scroll {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-}
-
 .dock-scroll {
   position: relative;
   z-index: 2;
-  height: 100%;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: calc(0.7rem + env(safe-area-inset-top, 0px)) 0.75rem 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--panel-edge) transparent;
-  transition: opacity var(--duration-fast) var(--ease-smooth-out);
 }
 
 /* Ausgeblendete Unterkante statt harter Schnittkante, wenn das Dock scrollt */
@@ -3718,7 +3828,7 @@ button {
 }
 
 @media (max-width: 960px) {
-  .topbar-row--main {
+  .topbar-bar {
     flex-wrap: wrap;
   }
 }
@@ -3753,59 +3863,38 @@ button {
 
   .dock {
     position: fixed;
-    left: 0;
-    right: 0;
+    left: 0.5rem;
+    right: 0.5rem;
     top: auto;
-    bottom: 0;
+    bottom: calc(3.4rem + env(safe-area-inset-bottom, 0px));
     z-index: 25;
     width: auto;
-    max-height: 72dvh;
+    max-height: none;
     border: 0;
-    border-left: 0;
-    border-radius: 20px 20px 0 0;
-    background: color-mix(in srgb, var(--surface) 94%, transparent);
-    transform: translateY(101%);
-    transition: transform var(--duration-medium) var(--ease-smooth-out);
-    box-shadow: 0 -18px 50px rgba(6, 14, 24, 0.32);
-    backdrop-filter: blur(16px) saturate(1.1);
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+    backdrop-filter: none;
   }
 
   .dock.is-open,
   .app.is-dock-expanded .dock {
     width: auto;
-    transform: translateY(0);
+    transform: none;
   }
 
   .dock-rail {
     display: none !important;
   }
 
-  .dock:not(.is-open) .dock-scroll,
-  .dock.is-open .dock-scroll,
-  .app.is-dock-expanded .dock:not(.is-open) .dock-scroll {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .dock-scroll {
-    padding: 0.7rem 0.75rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .dock-scroll::before {
-    content: "";
-    width: 44px;
-    height: 4px;
-    border-radius: 999px;
-    background: var(--panel-edge);
-    margin: 0 auto 0.2rem;
-    flex: 0 0 auto;
+  .dock--goals .dock-scroll {
+    padding-bottom: 0.75rem;
   }
 
   .dock-close,
   .dock.is-open .dock-close,
   .app.is-dock-expanded .dock-close {
-    display: block;
+    display: none;
     align-self: flex-end;
     padding: 0.2rem 0.6rem;
     border: 0;
@@ -3875,13 +3964,14 @@ button {
     font-size: 1rem;
   }
 
-  .topbar {
-    flex-direction: column;
-    align-items: stretch;
+  .topbar-bar {
+    flex-wrap: wrap;
     gap: 0.35rem;
   }
 
-  .topbar-row--meters {
+  .topbar-meters {
+    order: 3;
+    flex: 1 1 100%;
     justify-content: space-between;
   }
 

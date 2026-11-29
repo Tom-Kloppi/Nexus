@@ -1975,12 +1975,14 @@ window.Nexus = window.Nexus || {};
       .map(function (player, index) {
         var role = Nexus.ROLES_BY_ID[player.roleId];
         var progress = role && Nexus.computeRoleProgress ? Nexus.computeRoleProgress(state, player) : null;
-        var points = progress ? progress.points : 0;
-        var target = progress ? progress.target : 10;
+        var points = progress ? progress.points : player.rolePoints || 0;
+        var target = progress ? progress.target : Nexus.VICTORY_POINT_TARGET || 10;
         var isActive = index === state.currentPlayerIndex && state.turnPhase !== "gameover";
         var avatar = role && Nexus.roleAvatarSvg
           ? Nexus.roleAvatarSvg(role.id, 64)
           : '<span class="turn-avatar-fallback">' + (index + 1) + "</span>";
+        var charName = role && role.character ? role.character.split(" ")[0] : player.name;
+        var scoreText = points + "/" + target;
         return (
           '<div class="turn-chip player-card' +
           (isActive ? " is-active" : "") +
@@ -1988,20 +1990,18 @@ window.Nexus = window.Nexus || {};
           player.id +
           '" style="--player-color:' +
           playerColor(player) +
+          '" title="' +
+          escapeAttr(charName + " · " + scoreText) +
           '">' +
           '<span class="turn-avatar player-card-avatar">' +
           avatar +
           "</span>" +
           '<span class="turn-meta player-card-meta">' +
           '<span class="turn-name">' +
-          (role ? role.character.split(" ")[0] : player.name) +
+          escapeAttr(charName) +
           "</span>" +
-          '<span class="turn-alignment">' +
-          (role ? role.alignment : "") +
-          " " +
-          points +
-          "/" +
-          target +
+          '<span class="turn-score">' +
+          escapeAttr(scoreText) +
           "</span>" +
           "</span></div>"
         );

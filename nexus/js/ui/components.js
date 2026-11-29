@@ -68,38 +68,96 @@ window.Nexus = window.Nexus || {};
     return labels[kind] || kind || "Akte";
   }
 
+  function pushBit(bits, key, amount) {
+    if (!amount) {
+      return;
+    }
+    bits.push({ key: key, amount: amount });
+  }
+
   function effectBits(card) {
     var bits = [];
-    var effects = (card && card.effects) || {};
-    Object.keys(effects).forEach(function (key) {
-      if (!effects[key]) {
-        return;
+    if (!card) {
+      return bits;
+    }
+    if (card.kind === "pressure" && card.pressure) {
+      Object.keys(card.pressure.pay || {}).forEach(function (key) {
+        pushBit(bits, key, -(card.pressure.pay[key] || 0));
+      });
+      if (card.pressure.orKarma) {
+        pushBit(bits, "karma", -card.pressure.orKarma);
       }
-      bits.push({ key: key, amount: effects[key] });
+      if (card.pressure.orRisk) {
+        pushBit(bits, "risk", card.pressure.orRisk);
+      }
+      if (card.pressure.karmaGain) {
+        pushBit(bits, "karma", card.pressure.karmaGain);
+      }
+      return bits;
+    }
+    if (card.kind === "mandate" && card.mandate && card.mandate.reward) {
+      Object.keys(card.mandate.reward).forEach(function (key) {
+        pushBit(bits, key, card.mandate.reward[key]);
+      });
+      return bits;
+    }
+    var effects = card.effects || {};
+    Object.keys(effects).forEach(function (key) {
+      pushBit(bits, key, effects[key]);
     });
     return bits;
   }
 
+  var SCORE_BIT_KEYS = {
+    eco: 1,
+    trust: 1,
+    finance: 1,
+    innovation: 1,
+    image: 1,
+    comfort: 1,
+    environment: 1,
+    security: 1,
+    ownSp: 1
+  };
+
+  function fxChip(classes, inner) {
+    return '<span class="nx-res-chip ' + classes + '">' + inner + "</span>";
+  }
+
+  function fxAmountLabel(amount) {
+    if (amount > 0) {
+      return "+" + amount;
+    }
+    return String(amount);
+  }
+
   function fxRow(bits) {
+    var icons = Nexus.RESOURCE_ICONS || {};
     return (bits || [])
       .map(function (bit) {
         var key = bit.key;
+        var amount = bit.amount;
+        var dir = amount < 0 ? "is-down" : amount > 0 ? "is-up" : "";
+        var label = fxAmountLabel(amount);
+        if (key === "energy" || key === "money" || key === "bandwidth") {
+          return fxChip(
+            "is-" + key + (dir ? " " + dir : ""),
+            (icons[key] || "") + "<b>" + escapeHtml(label) + "</b>"
+          );
+        }
         if (key === "karma") {
-          return (
-            '<span class="nx-res-chip">' +
-            (bit.amount > 0 ? "+" : "") +
-            escapeHtml(bit.amount) +
-            " K</span>"
-          );
+          return fxChip("is-karma" + (dir ? " " + dir : ""), "<b>" + escapeHtml(label) + "</b><span>K</span>");
         }
-        if (key === "eco" || key === "trust" || key === "finance" || key === "innovation" || key === "image" || key === "comfort") {
-          return (
-            '<span class="nx-res-chip">+' +
-            escapeHtml(bit.amount) +
-            " SP</span>"
-          );
+        if (SCORE_BIT_KEYS[key]) {
+          return fxChip("is-sp" + (dir ? " " + dir : ""), "<b>" + escapeHtml(label) + "</b><span>SP</span>");
         }
-        return resourceChip(key, (bit.amount > 0 ? "+" : "") + bit.amount);
+        if (key === "freeZoneClaim") {
+          return fxChip("is-up", "<b>+" + escapeHtml(amount) + "</b><span>Feld</span>");
+        }
+        if (key === "risk") {
+          return fxChip("is-risk" + (dir ? " " + dir : ""), "<b>" + escapeHtml(label) + "</b><span>R</span>");
+        }
+        return fxChip(dir, "<b>" + escapeHtml(label) + "</b><span>" + escapeHtml(key) + "</span>");
       })
       .join("");
   }

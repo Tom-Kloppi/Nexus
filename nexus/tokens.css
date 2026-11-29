@@ -58,13 +58,13 @@
   --nx-card-kind-event-bad: #c2503f;
   --nx-card-kind-event-neutral: #7d8fa3;
 
-  /* Hand fan */
-  --nx-hand-card-w: 7.4rem;
-  --nx-hand-card-h: 10.2rem;
-  --nx-hand-fan-angle: 8deg;
-  --nx-hand-overlap: 2.4rem;
-  --nx-hand-lift: 1.1rem;
-  --nx-hand-spread: 0.55rem;
+  /* Hand fan — groß genug für Trackpad/Laptop ohne Innen-Scroll */
+  --nx-hand-card-w: 9.2rem;
+  --nx-hand-card-h: 12.6rem;
+  --nx-hand-fan-angle: 7deg;
+  --nx-hand-overlap: 2.8rem;
+  --nx-hand-lift: 1.25rem;
+  --nx-hand-spread: 0.65rem;
 
   /* z-index schema */
   --nx-z-board: 1;
@@ -131,6 +131,16 @@
 
 #nx-overlay.is-card-play #nx-overlay-slot {
   z-index: var(--nx-z-card-play);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+
+#nx-overlay.is-card-play #nx-overlay-backdrop {
+  background: color-mix(in srgb, var(--modal-veil, rgba(26, 40, 54, 0.55)) 88%, transparent);
 }
 
 #nx-overlay.is-event #nx-overlay-slot {
@@ -188,6 +198,26 @@ body.is-overlay-lock #nx-overlay {
 }
 .nx-res-chip.is-sp {
   color: var(--accent);
+}
+.nx-res-chip.is-karma {
+  color: var(--nx-karma-good, #3f8f5c);
+}
+.nx-res-chip.is-risk {
+  color: var(--danger, #c2503f);
+}
+.nx-res-chip.is-up {
+  background: color-mix(in srgb, var(--ok, #3f8f5c) 14%, transparent);
+}
+.nx-res-chip.is-down {
+  background: color-mix(in srgb, var(--danger, #c2503f) 14%, transparent);
+  color: var(--danger, #c2503f);
+}
+.nx-res-chip.is-down.is-energy,
+.nx-res-chip.is-down.is-money,
+.nx-res-chip.is-down.is-bandwidth,
+.nx-res-chip.is-down.is-karma,
+.nx-res-chip.is-down.is-sp {
+  color: var(--danger, #c2503f);
 }
 
 .nx-res-picker {
@@ -355,13 +385,31 @@ body.is-overlay-lock #nx-overlay {
 .nx-karma {
   display: flex;
   align-items: center;
-  gap: var(--nx-space-3);
-  min-height: var(--nx-hit-min);
-  padding: var(--nx-space-2) var(--nx-space-3);
+  gap: var(--nx-space-2);
+  height: var(--topbar-chip-h, 2.9rem);
+  min-height: var(--topbar-chip-h, 2.9rem);
+  box-sizing: border-box;
+  padding: 0.15rem 0.55rem;
   border-radius: var(--nx-radius-pill);
-  background: var(--panel);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
   border: 1px solid var(--panel-edge);
-  box-shadow: var(--nx-shadow-sm);
+  box-shadow: none;
+}
+
+.topbar-bar .wallet-item,
+.topbar-bar .karma-pill,
+.topbar-bar .goal-pill,
+.topbar-bar .turn-chip {
+  height: var(--topbar-chip-h, 2.9rem);
+  min-height: var(--topbar-chip-h, 2.9rem);
+  box-sizing: border-box;
+}
+
+.topbar-bar .karma-pill,
+.topbar-bar .goal-pill {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  box-shadow: none;
+  padding: 0.15rem 0.55rem;
 }
 
 .nx-karma-label {
@@ -374,8 +422,8 @@ body.is-overlay-lock #nx-overlay {
 
 .nx-karma-track-wrap {
   position: relative;
-  width: clamp(7rem, 14vw, 11rem);
-  padding-top: 0.7rem;
+  width: clamp(5.5rem, 10vw, 8.5rem);
+  padding-top: 0.55rem;
 }
 
 .nx-karma-track {
@@ -617,7 +665,7 @@ body.is-overlay-lock #nx-overlay {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--nx-space-2);
+  gap: 0.3rem;
   max-height: none;
   overflow: visible;
 }
@@ -638,16 +686,24 @@ body.is-overlay-lock #nx-overlay {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: var(--nx-space-2);
+  gap: 0.35rem;
   width: 100%;
-  min-height: var(--nx-hit-min);
-  padding: var(--nx-space-2) var(--nx-space-3);
+  min-height: 2.35rem;
+  padding: 0.4rem 0.55rem;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: default;
+}
+
+.nx-goal-progress-inline {
+  font-size: var(--nx-text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+  white-space: nowrap;
 }
 
 .nx-goal-head:hover {
@@ -743,12 +799,15 @@ body.is-overlay-lock #nx-overlay {
 
 .nx-card.is-briefing {
   --card-kind: var(--nx-card-kind-briefing);
+  background: color-mix(in srgb, var(--nx-card-kind-briefing) 10%, var(--card-face, #fdfaf2));
 }
 .nx-card.is-mandate {
   --card-kind: var(--nx-card-kind-mandate);
+  background: color-mix(in srgb, var(--nx-card-kind-mandate) 10%, var(--card-face, #fdfaf2));
 }
 .nx-card.is-pressure {
   --card-kind: var(--nx-card-kind-pressure);
+  background: color-mix(in srgb, var(--nx-card-kind-pressure) 12%, var(--card-face, #fdfaf2));
 }
 .nx-card.is-event-good {
   --card-kind: var(--nx-card-kind-event-good);
@@ -822,6 +881,7 @@ body.is-overlay-lock #nx-overlay {
   font-size: var(--nx-text-xs);
   color: var(--ink-dim);
   line-height: 1.35;
+  overflow: visible;
 }
 
 .nx-card.is-dimmed {
@@ -934,9 +994,72 @@ body.is-overlay-lock #nx-overlay {
   cursor: not-allowed;
 }
 
+.nx-hand-slot .nx-card.is-playing-source {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .nx-hand-play-card {
-  width: min(70vw, 16rem);
-  height: min(70vw * 1.35, 22rem);
+  --play-from-x: 0px;
+  --play-from-y: 40vh;
+  --play-from-scale: 0.42;
+  --play-from-rot: -6deg;
+  --play-fly-dur: 560ms;
+  --play-exit-dur: 420ms;
+  width: min(72vw, 18rem);
+  height: min(72vw * 1.38, 24.5rem);
+  transform: translate3d(var(--play-from-x), var(--play-from-y), 0)
+    scale(var(--play-from-scale)) rotate(var(--play-from-rot));
+  opacity: 0.88;
+  filter: drop-shadow(0 1.1rem 2rem rgba(20, 32, 44, 0.35));
+  will-change: transform, opacity, filter;
+  transition: none;
+}
+
+.nx-hand-play-card.is-in {
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  opacity: 1;
+  filter: drop-shadow(0 1.4rem 2.4rem rgba(20, 32, 44, 0.42));
+  transition:
+    transform var(--play-fly-dur) cubic-bezier(0.16, 1, 0.3, 1),
+    opacity calc(var(--play-fly-dur) * 0.55) var(--nx-ease),
+    filter var(--play-fly-dur) var(--nx-ease);
+}
+
+.nx-hand-play-card.is-in .nx-card-fx {
+  animation: nx-play-fx-pop 420ms cubic-bezier(0.34, 1.3, 0.64, 1) 180ms both;
+}
+
+.nx-hand-play-card.is-out {
+  transform: translate3d(0, -10%, 0) scale(0.9) rotate(2deg);
+  opacity: 0;
+  filter: drop-shadow(0 0.4rem 0.8rem rgba(20, 32, 44, 0.12));
+  transition:
+    transform var(--play-exit-dur) cubic-bezier(0.4, 0, 0.2, 1),
+    opacity var(--play-exit-dur) var(--nx-ease),
+    filter var(--play-exit-dur) var(--nx-ease);
+}
+
+@keyframes nx-play-fx-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-hand-play-card,
+  .nx-hand-play-card.is-in,
+  .nx-hand-play-card.is-out {
+    transition-duration: 80ms !important;
+  }
+  .nx-hand-play-card.is-in .nx-card-fx {
+    animation: none;
+  }
 }
 
 /* Events */
@@ -968,13 +1091,13 @@ body.is-overlay-lock #nx-overlay {
 
 /* Bottom card rail — no panel box; cards sit on the screen edge */
 #nx-card-dock {
-  --nx-dock-project-w: 8.2rem;
-  --nx-dock-project-h: 11rem;
-  --nx-hand-card-w: 7rem;
-  --nx-hand-card-h: 9.6rem;
+  --nx-dock-project-w: 10.2rem;
+  --nx-dock-project-h: 13.6rem;
+  --nx-hand-card-w: 9rem;
+  --nx-hand-card-h: 12.4rem;
   position: fixed;
   left: max(0.6rem, env(safe-area-inset-left, 0px));
-  right: max(14.5rem, 26vw);
+  right: max(11rem, 18vw);
   bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
   z-index: var(--nx-z-tray);
   display: flex;
@@ -1048,8 +1171,9 @@ body.is-overlay-lock #nx-overlay {
 
 #project-fan .nx-card {
   width: var(--nx-dock-project-w);
-  height: var(--nx-dock-project-h);
-  padding: var(--nx-space-2) var(--nx-space-3);
+  min-height: var(--nx-dock-project-h);
+  height: auto;
+  padding: var(--nx-space-3);
   cursor: pointer;
   border: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--panel-edge));
   font: inherit;
@@ -1057,7 +1181,7 @@ body.is-overlay-lock #nx-overlay {
   flex: 0 0 auto;
   background: color-mix(in srgb, var(--accent) 6%, var(--card-face, #fdfaf2));
   box-shadow: var(--nx-shadow-md);
-  overflow: auto;
+  overflow: hidden;
 }
 
 #project-fan .nx-card .nx-card-title {
@@ -1192,17 +1316,27 @@ body.is-overlay-lock #nx-overlay {
 /* Coach stays above the bottom card rail */
 .board-feed {
   left: max(1rem, 8vw) !important;
-  right: max(14rem, 26vw) !important;
+  right: max(11rem, 18vw) !important;
   width: auto !important;
   bottom: calc(var(--nx-hand-card-h) + 1.6rem + env(safe-area-inset-bottom, 0px)) !important;
 }
 
+.app:has(.dock.is-open) #nx-card-dock,
+.app.is-dock-expanded #nx-card-dock {
+  right: max(calc(var(--goals-dock-w, 18rem) + 1.2rem), 22vw);
+}
+
+.app:has(.dock.is-open) .board-feed,
+.app.is-dock-expanded .board-feed {
+  right: max(calc(var(--goals-dock-w, 18rem) + 1rem), 22vw) !important;
+}
+
 @media (max-width: 1100px) {
   #nx-card-dock {
-    --nx-dock-project-w: 7.2rem;
-    --nx-dock-project-h: 9.8rem;
-    --nx-hand-card-w: 6.8rem;
-    --nx-hand-card-h: 8.4rem;
+    --nx-dock-project-w: 9rem;
+    --nx-dock-project-h: 12.2rem;
+    --nx-hand-card-w: 8.2rem;
+    --nx-hand-card-h: 11.4rem;
     right: max(13rem, 28vw);
   }
 }
@@ -2062,7 +2196,7 @@ body.is-overlay-lock #nx-overlay {
 
 .nx-device-path-steps {
   display: grid;
-  grid-template-rows: repeat(3, minmax(10.5rem, 1fr));
+  grid-template-rows: repeat(3, minmax(12.5rem, 1fr));
   gap: var(--nx-space-2);
   min-height: 0;
   flex: 1 1 auto;
@@ -2077,7 +2211,7 @@ body.is-overlay-lock #nx-overlay {
   border: 1px solid var(--panel-edge);
   background: var(--surface);
   box-shadow: var(--nx-shadow-sm);
-  min-height: 10.5rem;
+  min-height: 12.5rem;
   height: 100%;
   overflow: hidden;
 }
@@ -2157,6 +2291,7 @@ body.is-overlay-lock #nx-overlay {
 .nx-device-card-metrics,
 .nx-device-card-mode,
 .nx-device-card-lock,
+.nx-device-card-text,
 .nx-device-card-cloud,
 .nx-device-card-local,
 .nx-device-card-forecast,
@@ -2165,6 +2300,22 @@ body.is-overlay-lock #nx-overlay {
   font-size: var(--nx-text-xs);
   color: var(--ink-dim);
   line-height: 1.3;
+}
+
+.nx-device-card-text {
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nx-device-card-cloud {
+  color: color-mix(in srgb, var(--accent) 70%, var(--ink-dim));
+}
+
+.nx-device-card-local {
+  color: color-mix(in srgb, var(--ok, #2f9e6b) 70%, var(--ink-dim));
 }
 
 .nx-device-card-mode {

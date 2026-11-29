@@ -19,9 +19,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="transitions.css?v=76" />
-    <link rel="stylesheet" href="style.css?v=113" />
-    <link rel="stylesheet" href="tokens.css?v=25" />
-    <link rel="stylesheet" href="overhaul.css?v=121" />
+    <link rel="stylesheet" href="style.css?v=116" />
+    <link rel="stylesheet" href="tokens.css?v=32" />
+    <link rel="stylesheet" href="overhaul.css?v=122" />
   </head>
   <body>
     <div class="setup-screen nx-screen nx-setup t-modal-backdrop" id="setup-screen" role="dialog" aria-modal="true" aria-labelledby="setup-title">
@@ -157,8 +157,8 @@
     </div>
 
     <div class="app" id="app">
-      <header class="topbar">
-        <div class="topbar-row topbar-row--main">
+      <header class="topbar" aria-label="Spielstatus">
+        <div class="topbar-bar">
           <div class="brand">
             <h1>NEXUS</h1>
             <p class="day-line">
@@ -167,8 +167,6 @@
               <span class="day-max" id="stat-weeks-unit">Wochen</span>
             </p>
           </div>
-
-          <div class="turn-row" id="turn-row" aria-label="Spielerreihenfolge"></div>
 
           <ul class="wallet" aria-label="Ressourcen">
             <li class="wallet-item chip-energy" data-res="energy" title="Energie">
@@ -188,11 +186,18 @@
             </li>
           </ul>
 
+          <div class="topbar-meters" aria-label="Karma und Punkte">
+            <div class="karma-pill nx-karma" id="karma-pill" title="Karma"></div>
+            <div class="goal-pill" id="goal-pill" hidden>
+              <span class="meter-label">Punkte</span>
+              <div class="goal-pill-bar"><span id="goal-pill-fill" style="width: 0%"></span></div>
+              <strong id="stat-goal-total">0</strong><span class="goal-max">/10</span>
+            </div>
+          </div>
+
+          <div class="turn-row" id="turn-row" aria-label="Spielerreihenfolge"></div>
+
           <div class="topbar-tools">
-            <button type="button" class="btn icon-btn dock-toggle" id="btn-dock-toggle" aria-expanded="false" title="Ziele &amp; Feld">
-              <span class="dock-toggle-glyph" aria-hidden="true"></span>
-              <span class="dock-toggle-text">Ziele</span>
-            </button>
             <button type="button" class="btn icon-btn" id="btn-help" title="Spielerklärung (?)" aria-label="Spielerklärung">?</button>
             <div class="settings-wrap settings-wrap--hud">
               <button type="button" class="btn icon-btn js-settings-btn" title="Darstellung" aria-label="Darstellung">⚙</button>
@@ -240,16 +245,6 @@
             </div>
           </div>
         </div>
-
-        <div class="topbar-row topbar-row--meters">
-          <div class="karma-pill nx-karma" id="karma-pill" title="Karma"></div>
-
-          <div class="goal-pill" id="goal-pill" hidden>
-            <span class="meter-label">Deine Punkte</span>
-            <div class="goal-pill-bar"><span id="goal-pill-fill" style="width: 0%"></span></div>
-            <strong id="stat-goal-total">0</strong><span class="goal-max">/10</span>
-          </div>
-        </div>
       </header>
 
       <section class="city-frame" aria-label="Distrikt">
@@ -277,62 +272,63 @@
         </div>
       </section>
 
-      <aside class="dock" id="dock" aria-label="Ziele und Feld">
-        <div class="dock-rail" aria-hidden="true">
-          <span class="dock-rail-mark"></span>
-          <span class="dock-rail-label">Ziele</span>
-        </div>
-        <div class="dock-scroll">
-          <button type="button" class="dock-close" id="btn-dock-close" aria-label="Panel schließen">Fertig</button>
-
-          <section id="goal-panel" class="dock-card goal-panel" hidden>
-            <div class="goal-panel-head">
-              <div class="goal-panel-title">
-                <p class="goal-kicker">Dein Ziel</p>
-                <h2 id="goal-role-name"></h2>
+      <aside class="dock dock--goals" id="dock" aria-label="Ziele">
+        <div class="dock-sheet">
+          <div class="dock-scroll">
+            <section id="goal-panel" class="dock-card goal-panel" hidden>
+              <div class="goal-panel-head">
+                <div class="goal-panel-title">
+                  <p class="goal-kicker">Dein Ziel</p>
+                  <h2 id="goal-role-name"></h2>
+                </div>
+                <div class="goal-total-ring" id="goal-total-ring" style="--pct: 0">
+                  <strong id="goal-total">0/10</strong>
+                </div>
               </div>
-              <div class="goal-total-ring" id="goal-total-ring" style="--pct: 0">
-                <strong id="goal-total">0/10</strong>
+              <ul id="goal-list" class="goal-list"></ul>
+              <div id="contract-strip" class="contract-strip" hidden></div>
+              <div id="transfer-inbox" class="transfer-inbox" hidden></div>
+              <div id="mandate-strip" class="mandate-strip" hidden></div>
+              <p id="side-deal-note" class="side-deal-note" hidden></p>
+            </section>
+
+            <section id="stall-panel" class="dock-card stall-panel" hidden>
+              <div class="stall-panel-head">
+                <p class="dock-card-title">Markt</p>
+                <span id="stall-accept-count" class="stall-accept-count">Annahmen 0/2</span>
               </div>
-            </div>
-            <ul id="goal-list" class="goal-list"></ul>
-            <div id="contract-strip" class="contract-strip" hidden></div>
-            <div id="transfer-inbox" class="transfer-inbox" hidden></div>
-            <div id="mandate-strip" class="mandate-strip" hidden></div>
-            <p id="side-deal-note" class="side-deal-note" hidden></p>
-          </section>
+              <div id="stall-board" class="stall-board"></div>
+            </section>
 
-          <section id="stall-panel" class="dock-card stall-panel" hidden>
-            <div class="stall-panel-head">
-              <p class="dock-card-title">Markt</p>
-              <span id="stall-accept-count" class="stall-accept-count">Annahmen 0/2</span>
-            </div>
-            <div id="stall-board" class="stall-board"></div>
-          </section>
+            <section class="dock-card" id="field-card">
+              <p class="dock-card-title" id="dock-title">Feld</p>
+              <div id="zone-inspect" class="zone-inspect" hidden>
+                <p id="zone-inspect-type" class="zone-inspect-type"></p>
+                <p id="zone-inspect-owner" class="zone-inspect-meta"></p>
+                <p id="zone-inspect-yield" class="zone-inspect-yield"></p>
+                <p id="zone-inspect-die" class="zone-inspect-meta"></p>
+                <div id="zone-inspect-impact" class="expand-impact"></div>
+                <div id="zone-inspect-actions" class="zone-inspect-actions"></div>
+              </div>
+              <p class="dock-empty" id="inspect-empty">
+                Tippe eine Kachel im Distrikt — Typ, Besitz und Ertrag erscheinen hier.
+              </p>
+            </section>
 
-          <section class="dock-card" id="field-card">
-            <p class="dock-card-title" id="dock-title">Feld</p>
-            <div id="zone-inspect" class="zone-inspect" hidden>
-              <p id="zone-inspect-type" class="zone-inspect-type"></p>
-              <p id="zone-inspect-owner" class="zone-inspect-meta"></p>
-              <p id="zone-inspect-yield" class="zone-inspect-yield"></p>
-              <p id="zone-inspect-die" class="zone-inspect-meta"></p>
-              <div id="zone-inspect-impact" class="expand-impact"></div>
-              <div id="zone-inspect-actions" class="zone-inspect-actions"></div>
-            </div>
-            <p class="dock-empty" id="inspect-empty">
-              Tippe eine Kachel im Distrikt — Typ, Besitz und Ertrag erscheinen hier.
-            </p>
-          </section>
-
-          <details class="dock-card legend" id="board-legend" open>
-            <summary class="dock-card-title">Landnutzung</summary>
-            <ul class="legend-list"></ul>
-            <p class="legend-foot">
-              Fläche = Besitzer
-              <span class="legend-owners" id="legend-owner-note"></span>
-            </p>
-          </details>
+            <details class="dock-card legend" id="board-legend">
+              <summary class="dock-card-title">Landnutzung</summary>
+              <ul class="legend-list"></ul>
+              <p class="legend-foot">
+                Fläche = Besitzer
+                <span class="legend-owners" id="legend-owner-note"></span>
+              </p>
+            </details>
+          </div>
+          <button type="button" class="dock-handle" id="btn-dock-toggle" aria-expanded="false" title="Ziele auf- oder zuklappen">
+            <span class="dock-handle-bar" aria-hidden="true"></span>
+            <span class="dock-handle-label">Ziele</span>
+          </button>
+          <button type="button" class="dock-close visually-hidden" id="btn-dock-close" tabindex="-1" aria-hidden="true">Einklappen</button>
         </div>
       </aside>
 
@@ -556,7 +552,7 @@
     <script src="js/data/constants.js?v=111"></script>
     <script src="js/data/neutral-sites.js?v=98"></script>
     <script src="js/data/tiles.js?v=75"></script>
-    <script src="js/data/devices.js?v=78"></script>
+    <script src="js/data/devices.js?v=79"></script>
     <script src="js/data/events.js?v=106"></script>
     <script src="js/data/stadtakten.js?v=4"></script>
     <script src="js/data/cards.js?v=101"></script>
@@ -572,37 +568,37 @@
     <script src="js/quality.js?v=76"></script>
     <script src="js/risk.js?v=103"></script>
     <script src="js/mobility.js?v=102"></script>
-    <script src="js/projects.js?v=90"></script>
+    <script src="js/projects.js?v=91"></script>
     <script src="js/arc.js?v=103"></script>
     <script src="js/dialog.js?v=100"></script>
     <script src="js/field-actions.js?v=110"></script>
     <script src="js/role-avatars.js?v=89"></script>
     <script src="js/roles.js?v=102"></script>
     <script src="js/goals.js?v=3"></script>
-    <script src="js/state.js?v=122"></script>
+    <script src="js/state.js?v=124"></script>
     <script src="js/board-look.js?v=75"></script>
     <script src="js/board-props.js?v=76"></script>
     <script src="js/board-kit.js?v=80"></script>
     <script src="js/kenney-buildings.js?v=31"></script>
     <script src="js/data/fillers.js?v=93"></script>
     <script src="js/board-edges.js?v=22"></script>
-    <script src="js/board3d.js?v=183"></script>
-    <script src="js/render.js?v=125"></script>
+    <script src="js/board3d.js?v=184"></script>
+    <script src="js/render.js?v=126"></script>
     <script src="js/ui/overlay.js?v=1"></script>
-    <script src="js/ui/components.js?v=1"></script>
+    <script src="js/ui/components.js?v=2"></script>
     <script src="js/ui/karma.js?v=1"></script>
     <script src="js/ui/stall.js?v=2"></script>
-    <script src="js/ui/goals.js?v=2"></script>
-    <script src="js/ui/hand.js?v=4"></script>
+    <script src="js/ui/goals.js?v=3"></script>
+    <script src="js/ui/hand.js?v=6"></script>
     <script src="js/ui/events.js?v=1"></script>
     <script src="js/ui/screens.js?v=5"></script>
-    <script src="js/ui/devices.js?v=3"></script>
+    <script src="js/ui/devices.js?v=4"></script>
     <div id="nx-overlay" hidden>
       <div id="nx-overlay-backdrop" aria-hidden="true"></div>
       <div id="nx-overlay-slot" role="dialog" aria-modal="true"></div>
     </div>
-    <script src="js/ui-overhaul.js?v=126"></script>
+    <script src="js/ui-overhaul.js?v=129"></script>
     <script src="js/phone.js?v=93"></script>
-    <script src="js/main.js?v=120"></script>
+    <script src="js/main.js?v=121"></script>
   </body>
 </html>

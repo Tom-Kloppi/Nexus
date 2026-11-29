@@ -4,6 +4,24 @@ Neueste Welle zuerst. Das ist die **Geschichte** des spielbaren Stands — nicht
 
 Neue spielbare Welle: hier einen Block anlegen (Datum, Branch, Warum, Regeln, Grafik). DESIGN nur ändern, wenn sich der Vertrag ändert.
 
+## Druck-Warteschlange · Topbar-Höhe (2026-11-29)
+
+**Regeln.** Druckstücke wählen beim Ausspielen nur das Ziel; die Antwort kommt erst nach der Produktion des Ziel-Zugs, mehrere nacheinander. DESIGN Handkarten.
+
+**UI.** Ressourcen-/Karma-/Punkte-Pills gleiche Höhe wie Charakter-Chips.
+
+## Geräte-Beschreibungen (2026-11-29)
+
+**UI / Copy.** Alle 9 Leitstand-Geräte mit Speeshain-Fließtext (`text`) und klarerem Effekttext; Beschreibung auf den Gerätekarten sichtbar.
+
+## Stadtakte gemischt · FX einheitlich (2026-11-29)
+
+**Warum.** Offene Angebote zeigten nur Hinweise; Ressourcen-/Punkte-Zeilen waren uneinheitlich; Kartentypen schwer unterscheidbar.
+
+**Regeln.** Auslage mischt Hinweis / Auftrag / Druck. Hinweis sofort; Auftrag/Druck gegen Kosten auf die Hand. Katalog: `docs/KARTEN_LISTE.md`. DESIGN Handkarten aktualisiert.
+
+**UI.** Einheitliche FX-Chips (+/− Ressourcen, SP, Karma); Kartenfarben je Typ (grün/blau/rot).
+
 ## Übungswoche · einfache Sprache · UI-Symmetrie (2026-11-29)
 
 **Warum.** Anfänger brauchten eine geführte erste Woche und lesbare UI ohne Jargon; Setup/HUD-Ausrichtung war uneinheitlich.

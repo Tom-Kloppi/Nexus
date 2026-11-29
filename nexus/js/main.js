@@ -1661,6 +1661,10 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
     dock.classList.toggle("is-open", !!open);
     if (toggle) {
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      var label = toggle.querySelector(".dock-handle-label");
+      if (label) {
+        label.textContent = open ? "Ziele" : "Ziele";
+      }
     }
   }
 
