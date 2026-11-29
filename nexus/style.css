@@ -1364,19 +1364,21 @@ button {
 }
 
 .coach {
-  max-width: 100%;
+  max-width: min(42rem, 100%);
   margin: 0;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--nx-radius-md, 12px);
   background: var(--panel);
   border: 1px solid var(--panel-edge);
   box-shadow: var(--panel-shadow);
   backdrop-filter: blur(12px);
   color: var(--ink);
-  font-size: 0.82rem;
-  line-height: 1.35;
-  text-align: center;
-  text-wrap: balance;
+  font-size: clamp(0.78rem, 0.35vw + 0.72rem, 0.95rem);
+  line-height: 1.4;
+  text-align: left;
+  text-wrap: pretty;
+  white-space: normal;
+  overflow-wrap: anywhere;
   pointer-events: none;
   opacity: 1;
   transition: opacity var(--duration-fast) var(--ease-smooth-out);
@@ -2606,11 +2608,13 @@ button {
 /* Große Hand: Karten schmaler und ohne Fließtext, damit nichts aus dem Tray läuft */
 .play-card {
   width: calc(clamp(4.6rem, 6.6rem - var(--fan-n, 1) * 0.18rem, 5.8rem) * var(--ui-scale));
-  height: calc(6.35rem * var(--ui-scale));
+  height: auto;
+  min-height: calc(6.35rem * var(--ui-scale));
+  max-height: calc(9.5rem * var(--ui-scale));
   display: flex;
   flex-direction: column;
   gap: 0.08rem;
-  padding: 0.32rem 0.36rem 0.28rem;
+  padding: 0.28rem 0.32rem;
   appearance: none;
   cursor: pointer;
   text-align: left;
@@ -2619,7 +2623,7 @@ button {
   background: var(--card-face);
   border: 1px solid var(--panel-edge);
   box-shadow: 0 5px 12px rgba(10, 20, 30, 0.18);
-  overflow: hidden;
+  overflow: auto;
   min-width: 0;
 }
 
@@ -2641,13 +2645,11 @@ button {
 
 .play-card-name {
   margin: 0;
-  font-size: clamp(0.52rem, 0.7rem - var(--fan-n, 1) * 0.018rem, 0.66rem);
-  line-height: 1.15;
+  font-size: clamp(0.58rem, 0.35em + 0.4rem, 0.72rem);
+  line-height: 1.2;
   color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  overflow: visible;
   overflow-wrap: anywhere;
   word-break: break-word;
   hyphens: auto;
@@ -2656,27 +2658,23 @@ button {
 .play-card-text {
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
-  font-size: 0.54rem;
-  line-height: 1.2;
+  overflow: visible;
+  font-size: clamp(0.52rem, 0.3em + 0.35rem, 0.62rem);
+  line-height: 1.25;
   color: var(--ink-dim);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  display: block;
   overflow-wrap: anywhere;
   word-break: break-word;
   hyphens: auto;
 }
 
 .play-card-fx {
-  font-size: 0.52rem;
+  font-size: clamp(0.5rem, 0.28em + 0.34rem, 0.6rem);
   font-weight: 800;
   color: var(--accent);
-  line-height: 1.15;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.2;
+  display: block;
+  overflow: visible;
   overflow-wrap: anywhere;
   word-break: break-word;
 }

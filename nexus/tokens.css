@@ -676,9 +676,10 @@ body.is-overlay-lock #nx-overlay {
 .nx-goal-title {
   font-size: var(--nx-text-sm);
   font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  white-space: normal;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .nx-goal-pts {
@@ -1061,12 +1062,12 @@ body.is-overlay-lock #nx-overlay {
 
 #project-fan .nx-card .nx-card-title {
   margin: 0.35rem 0 0.2rem;
-  font-size: var(--nx-text-sm);
-  line-height: 1.2;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: clamp(0.7rem, 0.35em + 0.55rem, var(--nx-text-sm));
+  line-height: 1.25;
+  display: block;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 #project-fan .nx-card .nx-card-kind {
@@ -1260,8 +1261,9 @@ body.is-overlay-lock #nx-overlay {
   border: 1px solid var(--panel-edge);
   border-radius: var(--nx-radius-lg);
   box-shadow: var(--nx-shadow-lg);
-  padding: var(--nx-space-5);
-  overflow: hidden;
+  padding: var(--nx-space-3) var(--nx-space-4);
+  overflow: auto;
+  min-height: 0;
 }
 
 .nx-screen .modal-card.nx-handoff-panel {
