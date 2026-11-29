@@ -96,7 +96,7 @@ window.Nexus = window.Nexus || {};
       kind: "briefing",
       name: "Mitmach-App",
       category: "general",
-      text: "Bürger melden Ideen. Daten und Image-Flavor.",
+      text: "Bürger melden Ideen. Daten und Sozial-Flavor.",
       effects: { bandwidth: 1, karma: 1 }
     },
     {
@@ -126,7 +126,7 @@ window.Nexus = window.Nexus || {};
     {
       id: "image-care",
       kind: "briefing",
-      name: "Imagepflege",
+      name: "Sozialpflege",
       category: "general",
       text: "Öffentliche Geste. Karma+2.",
       effects: { karma: 2 }

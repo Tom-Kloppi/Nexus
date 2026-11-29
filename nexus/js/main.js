@@ -938,124 +938,27 @@ window.Nexus = window.Nexus || {};
     Nexus.render(state, ui);
   });
 
+  function openStallMarketDock() {
+    var dock = document.getElementById("dock");
+    if (!dock) {
+      return;
+    }
+    dock.classList.remove("is-tab-goals", "is-tab-field", "is-tab-city", "is-tab-market");
+    dock.classList.add("is-tab-market");
+    var panel = document.getElementById("stall-panel");
+    if (panel && panel.scrollIntoView) {
+      panel.scrollIntoView({ block: "nearest" });
+    }
+  }
+
   document.getElementById("btn-trade").addEventListener("click", function () {
     if (state.turnPhase !== "build") {
       return;
     }
-    ui.tradeOpen = true;
+    ui.tradeOpen = false;
     ui.inspectedPlayerId = null;
+    openStallMarketDock();
     Nexus.render(state, ui);
-  });
-
-  document.getElementById("btn-trade-cancel").addEventListener("click", function () {
-    ui.tradeOpen = false;
-    Nexus.closeModal(document.getElementById("trade-modal"));
-    Nexus.render(state, ui);
-  });
-
-  document.getElementById("trade-partners").addEventListener("click", function (event) {
-    var btn = event.target.closest("[data-partner]");
-    if (!btn) {
-      return;
-    }
-    ui.tradePick.partnerId = btn.getAttribute("data-partner");
-    var next = Nexus.recordBlockedTradeAttempt(state, ui.tradePick.partnerId);
-    if (next !== state) {
-      commit(next);
-      return;
-    }
-    Nexus.render(state, ui);
-  });
-
-  document.getElementById("trade-give").addEventListener("click", function (event) {
-    var btn = event.target.closest("[data-give]");
-    if (!btn) {
-      return;
-    }
-    ui.tradePick.giveKey = btn.getAttribute("data-give");
-    Nexus.render(state, ui);
-  });
-
-  document.getElementById("trade-want").addEventListener("click", function (event) {
-    var btn = event.target.closest("[data-want]");
-    if (!btn) {
-      return;
-    }
-    ui.tradePick.wantKey = btn.getAttribute("data-want");
-    Nexus.render(state, ui);
-  });
-
-  document.getElementById("btn-trade-confirm").addEventListener("click", function () {
-    var pick = ui.tradePick;
-    if (!pick.partnerId || !pick.giveKey || !pick.wantKey) {
-      return;
-    }
-    var next = Nexus.proposeTrade(state, pick.partnerId, pick.giveKey, pick.giveAmount || 1, pick.wantKey, pick.wantAmount || 1);
-    if (next === state) {
-      Nexus.pushToast(tradeFailToast(state, pick));
-      triggerControlShake(document.getElementById("btn-trade-confirm"));
-      return;
-    }
-    commit(next);
-  });
-
-  document.getElementById("btn-trade-interrupt").addEventListener("click", function () {
-    var pending = (state.tradeOffers || []).filter(function (item) {
-      return item.status === "pending" && item.fromId === Nexus.currentPlayer(state).id;
-    }).slice(-1)[0];
-    if (!pending) {
-      triggerControlShake(document.getElementById("btn-trade-interrupt"));
-      Nexus.pushToast("Zuerst ein Angebot senden.");
-      return;
-    }
-    ui.tradeOpen = false;
-    var next = Nexus.beginTradeInterrupt(state, pending.id);
-    if (next === state) {
-      triggerControlShake(document.getElementById("btn-trade-interrupt"));
-      return;
-    }
-    commit(next);
-  });
-
-  function tradeFailToast(state, pick) {
-    var offer = Nexus.getTradeOffer(state, pick.partnerId, pick.giveKey, pick.giveAmount || 1, pick.wantKey, pick.wantAmount || 1);
-    if (offer.reason === "mixed_standard") {
-      return "Unterschiedliche Standards — kein Handel.";
-    }
-    return "Angebot nicht möglich.";
-  }
-
-  ["trade-give-amount", "trade-want-amount"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) {
-      return;
-    }
-    el.addEventListener("change", function () {
-      var value = Math.max(1, Math.min(9, Number(el.value) || 1));
-      el.value = String(value);
-      if (id === "trade-give-amount") {
-        ui.tradePick.giveAmount = value;
-      } else {
-        ui.tradePick.wantAmount = value;
-      }
-      Nexus.render(state, ui);
-    });
-  });
-
-  document.getElementById("btn-trade-accept").addEventListener("click", function () {
-    var id = document.getElementById("btn-trade-accept").getAttribute("data-offer");
-    if (!id) {
-      return;
-    }
-    commit(Nexus.respondTrade(state, id, true));
-  });
-
-  document.getElementById("btn-trade-decline").addEventListener("click", function () {
-    var id = document.getElementById("btn-trade-decline").getAttribute("data-offer");
-    if (!id) {
-      return;
-    }
-    commit(Nexus.respondTrade(state, id, false));
   });
 
 
@@ -1428,6 +1331,28 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
   });
 
   document.getElementById("device-list").addEventListener("click", function (event) {
+    var buildBtn = event.target.closest("[data-device-build]");
+    if (buildBtn) {
+      event.preventDefault();
+      var buildId = buildBtn.getAttribute("data-device-build");
+      var buildMode = buildBtn.getAttribute("data-mode");
+      if (!buildId || (buildMode !== "cloud" && buildMode !== "local")) {
+        return;
+      }
+      if (state.turnPhase !== "build") {
+        return;
+      }
+      ui.inspectedDevice = buildId;
+      ui.inspectedZoneId = null;
+      ui.homeOpen = true;
+      var built = Nexus.buildDevice(state, buildId, buildMode);
+      if (built === state) {
+        Nexus.render(state, ui);
+        return;
+      }
+      commit(built);
+      return;
+    }
     var room = event.target.closest("[data-device]");
     if (!room) {
       return;

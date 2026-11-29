@@ -12,6 +12,8 @@
 Hot-Seat **2–3** Personen, ein Gerät. Sechs Charaktere im Pool (Zufall). Rollen, Kassen, Ziele, Fortschritt **öffentlich**.  
 Probephase: **12 Wochen** (3 Monate) oder **16 Wochen** (4 Monate). Setup-Hinweis: nur wer sein **Wahlversprechen** erfüllt, kommt als Bürgermeisterin in Betracht — deshalb zählen nur Punkte der eigenen Metrik.
 
+Flavor (Stadt Speeshain, #GGW, Günter Grottgrüber): [`KONZEPTPAPIER.md`](KONZEPTPAPIER.md) — **kein Regelvertrag**.
+
 ---
 
 ## Sieg
@@ -28,7 +30,7 @@ Probephase: **12 Wochen** (3 Monate) oder **16 Wochen** (4 Monate). Setup-Hinwei
 | trust | Verlässlichkeit | Rot |
 | finance | Finanz | Gelb |
 | innovation | Innovation | Weiß |
-| image | Image | Blau |
+| image | Sozial | Blau |
 | comfort | Komfort | Braun |
 
 Spielerfarben (Rollenreihenfolge): Grün, Rot, Gelb, Weiß, Blau, **Dunkelbraun** (Heinz Kohle).
@@ -90,7 +92,7 @@ Bau-Tabs: **Strom / Geld / Daten / Sonstiges**. Katalog: `nexus/js/data/build-ti
 Kein Buslinien-System. Kein Datenzentrum-Limit / Offen-Zu / „Wohnen ohne DC = 0“.  
 Ausbau eine Stufe. Abriss wenn Netz verbunden. Metrik-eigene Tiles im Menü **grün**. Aktionen mit SP zeigen Badge (Farbe + Anzahl).
 
-**Nachbarschaft:** einmal/Zug neben Fremdem → Image-Flavor / Karma-Hooks laut State (kein altes Risiko-Shock).
+**Nachbarschaft:** einmal/Zug neben Fremdem → Sozial-Flavor / Karma-Hooks laut State (kein altes Risiko-Shock).
 
 ---
 
@@ -118,7 +120,7 @@ Angrenzend anfragbar. Eigentümer: **Schenken** (Geber +1 SP wenn Metrik passt) 
 
 ## Handkarten
 
-Limit 5. Typen u. a. Ressourcengeschenk, Umwandlung, Zufalls-Ausbau, Freifeld, Skandal (−1 SP), Imagepflege, Auftragsangebot. Details in Daten/State.
+Limit 7. Typen u. a. Ressourcengeschenk, Umwandlung, Zufalls-Ausbau, Freifeld, Skandal (−1 SP), Sozialpflege, Auftragsangebot. Details in Daten/State.
 
 ---
 
@@ -132,9 +134,28 @@ Limit 5. Typen u. a. Ressourcengeschenk, Umwandlung, Zufalls-Ausbau, Freifeld,
 
 ---
 
+## Geräte / Leitstand
+
+Am **Kontrollbüro**. 9 Geräte-IDs, öffentlich (Cloud und lokal).  
+**Cloud:** günstiger Einstieg, laufender **Daten-Upkeep**, höheres Karma-/Event-Risiko, Innovation-Flavor.  
+**Lokal:** höhere Kosten, kein Daten-Upkeep, Karma+/Verlässlichkeit beim Bau, läuft bei Cloud-Ausfall weiter.  
+Upgrade Cloud→Lokal = Differenzkosten.
+
+**Pfade** (Stufe n braucht Stufe n−1 gebaut, Modus egal):
+
+| Pfad | Stufe 0 | Stufe 1 | Stufe 2 |
+| --- | --- | --- | --- |
+| Wohnklima | `thermo` | `hems` | `facade` |
+| Sicherheit | `camera` | `lock` | `edge` |
+| Mobilität / Stadt | `charger` | `ledger` | `lab` |
+
+Daten: `nexus/js/data/devices.js`. Flavor: [`KONZEPTPAPIER.md`](KONZEPTPAPIER.md).
+
+---
+
 ## Was bewusst fehlt
 
-Koalition, Material-Transport, Online-Multiplayer, Leitstand-Geräte-Pfad, Catch-up, zweite Tutorial-Phase.
+Koalition, Material-Transport, Online-Multiplayer, Catch-up, zweite Tutorial-Phase.
 
 ## Agent-Ownership
 

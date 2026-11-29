@@ -9,13 +9,13 @@ Nexus.ALL_ROLE_IDS = [
   "controller"
 ];
 
-/* Metrik-Farben Abgabe: Öko grün, Verlässlichkeit rot, Finanz gelb, Innovation weiß, Image blau, Komfort braun. */
+/* Metrik-Farben Abgabe: Öko grün, Verlässlichkeit rot, Finanz gelb, Innovation weiß, Sozial blau, Komfort braun. */
 Nexus.ROLE_POINT_TYPES = {
   eco: { key: "eco", label: "Öko", short: "Öko", color: "#2f9a62" },
   trust: { key: "trust", label: "Verlässlichkeit", short: "Fest", color: "#E02020" },
   finance: { key: "finance", label: "Finanz", short: "Finanz", color: "#F0C000" },
   innovation: { key: "innovation", label: "Innovation", short: "Neu", color: "#F7F4EC" },
-  image: { key: "image", label: "Image", short: "Image", color: "#1560E0" },
+  image: { key: "image", label: "Sozial", short: "Sozial", color: "#1560E0" },
   comfort: { key: "comfort", label: "Komfort", short: "Komfort", color: "#8B5A2B" }
 };
 
@@ -94,12 +94,12 @@ Nexus.ROLES = {
     {
       id: "networker",
       name: "Querverkehr",
-      alignment: "Image",
+      alignment: "Sozial",
       character: "Thomas Smurf",
       party: "—",
       pitch: "Wohnen, Kleinunternehmen und Parks — sichtbar bleiben."
     },
-    nexusRoleSheet("image", "Image über Wohnen, Kleinunternehmen, Parks und Kooperation.")
+    nexusRoleSheet("image", "Sozial über Wohnen, Kleinunternehmen, Parks und Kooperation.")
   ),
   controller: Object.assign(
     {

@@ -2065,7 +2065,12 @@ window.Nexus = window.Nexus || {};
   function dressDevices(group, kind, gizmos) {
     keepMode += 1;
     gizmos = gizmos || {};
-    if (kind === "residential" || kind === "home" || kind === "datacenter") {
+    /* Kontrollbüro bleibt Gebäude-Shell ohne Geräte-Gizmos (Modal zeigt Geräte). */
+    if (kind === "home") {
+      keepMode = Math.max(0, keepMode - 1);
+      return;
+    }
+    if (kind === "residential" || kind === "datacenter") {
       if (gizmos.camera) {
         addCyl(group, mats.steel, 0.11, 0.13, 2.35, 2.55, TILE_H, 2.05, 8);
         addSphere(group, mats.gizmoCam, 0.34, 2.55, TILE_H + 2.55, 2.05);
@@ -2074,12 +2079,6 @@ window.Nexus = window.Nexus || {};
       if (gizmos.lock) {
         addBox(group, mats.gizmoLock, 0.52, 0.72, 0.16, 0.2, TILE_H + 0.35, 2.22, 0);
         addSphere(group, mats.housing, 0.12, 0.2, TILE_H + 0.82, 2.3);
-      }
-    }
-    if (kind === "residential" || kind === "home") {
-      if (gizmos.thermostat) {
-        addBox(group, mats.gizmoHot, 0.55, 0.7, 0.22, -2.15, TILE_H + 1.4, 2.05, 0);
-        addBox(group, mats.cream, 0.28, 0.12, 0.08, -2.15, TILE_H + 1.72, 2.16, 0);
       }
     }
     if (kind === "residential") {
@@ -2096,10 +2095,6 @@ window.Nexus = window.Nexus || {};
         addBox(group, mats.gizmoHot, 0.7, 1.15, 0.45, 2.05, TILE_H, -1.85, 0);
         addBox(group, mats.gizmoLock, 0.5, 0.12, 0.28, 2.05, TILE_H + 1.15, -1.85, 0);
       }
-    }
-    if (kind === "home" && gizmos.hub) {
-      mast(group, 2.05, -1.55, 4.1);
-      addSphere(group, mats.gizmoCool, 0.22, 2.05, TILE_H + 4.35, -1.55);
     }
     if (kind === "energy" && gizmos.storage_battery) {
       addBox(group, mats.gizmoCool, 1.05, 1.35, 0.7, 2.45, TILE_H, 1.55, 0);
@@ -2139,17 +2134,12 @@ window.Nexus = window.Nexus || {};
     addBox(group, facadeMat(q, r), 4.6, h, 4.2, 0, TILE_H, 0, 0);
     addBox(group, mats.roof, 4.8, 0.2, 4.4, 0, TILE_H + h, 0, 0);
     addBox(group, mats.housing, 0.7, 1.1, 0.12, 0, TILE_H, 2.16, 0);
-    addCyl(group, mats.steel, 0.05, 0.05, 2.6, -2.4, TILE_H + h - 0.2, -1.6, 8);
-    addBox(group, mats.plus, 0.9, 0.5, 0.08, -1.95, TILE_H + h + 1.7, -1.6, 0.4);
-    dishMesh(group, 1.2, TILE_H + h + 0.5, 0.6);
     if (level >= 1) {
       addBox(group, mats.concrete, 2.2, h * 0.62, 2.4, 2.4, TILE_H, 0.4, 0);
     }
     if (level >= 2) {
       addBox(group, mats.slate, 1.8, 1.1, 1.6, 0, TILE_H + h, 0.2, 0);
-      mast(group, -1.1, 1.1, h + 2.4);
     }
-    dressDevices(group, "home", gizmos);
   }
 
   function artSolar(group, level, gizmos) {

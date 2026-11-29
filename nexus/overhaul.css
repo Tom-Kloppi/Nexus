@@ -15,7 +15,7 @@
   font-weight: 700;
 }
 
-.project-fan {
+.project-fan:not(.nx-project-fan) {
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -342,75 +342,27 @@
   border-radius: 50%;
 }
 
-/* Fullscreen Charakter-Cover (ersetzt role_reveal-Popup) */
-.role-cover {
-  position: fixed;
-  inset: 0;
+/* Role cover uses nx-screen HUD chrome */
+.role-cover.nx-screen {
   z-index: 60;
-  display: grid;
-  place-items: stretch;
-  padding: 0;
-  background:
-    radial-gradient(120% 80% at 12% 8%, color-mix(in srgb, var(--accent, #2f7fb5) 28%, transparent), transparent 55%),
-    radial-gradient(90% 70% at 88% 12%, color-mix(in srgb, #1fa83a 18%, transparent), transparent 50%),
-    linear-gradient(160deg, #0f1714 0%, #1a2420 42%, #24302b 100%);
-  color: #f4f7f4;
 }
 
 .role-cover[hidden] {
   display: none !important;
 }
 
-.role-cover-stage {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: clamp(1.1rem, 3vw, 2.4rem);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+.role-cover-stage.nx-screen-panel {
+  width: min(48rem, 100%);
 }
 
 .role-cover-header {
   display: grid;
   gap: 0.35rem;
-  max-width: 42rem;
-}
-
-.role-cover-kicker {
-  margin: 0;
-  font-family: Outfit, system-ui, sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.72;
-}
-
-.role-cover-title {
-  margin: 0;
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 650;
-  line-height: 1.05;
-}
-
-.role-cover-hint {
-  margin: 0;
-  max-width: 36rem;
-  font-size: 1rem;
-  line-height: 1.45;
-  opacity: 0.84;
 }
 
 .role-cover-body {
   flex: 1 1 auto;
-  display: grid;
-  align-content: center;
-  margin: clamp(1rem, 3vh, 2rem) 0;
+  min-height: 0;
 }
 
 .role-cover-redact {
@@ -599,11 +551,8 @@
   opacity: 0.78;
 }
 
-.setup-dev-row {
-  justify-content: center;
-}
 
-.project-fan {
+.project-fan:not(.nx-project-fan) {
   position: fixed;
   left: 0.7rem;
   bottom: 3.55rem;
@@ -853,7 +802,7 @@ html[data-blur="off"] .settings-panel {
 
 .draw-pile { display: none; }
 
-.akte-fan-label {
+.akte-fan-label:not(.nx-rail-label) {
   width: 100%;
   margin: 0 0 0.2rem;
   font-size: 0.68rem;
@@ -869,7 +818,7 @@ html[data-blur="off"] .settings-panel {
   font-size: 0.78rem;
 }
 
-.hand-fan {
+.hand-fan:not(.nx-hand-host) {
   position: fixed;
   z-index: 24;
   left: 50%;
@@ -883,7 +832,7 @@ html[data-blur="off"] .settings-panel {
   border: 0;
   box-shadow: none;
 }
-.hand-fan .uno-card {
+.hand-fan:not(.nx-hand-host) .uno-card {
   width: 5.15rem;
   height: 8rem;
 }
@@ -1060,108 +1009,37 @@ html[data-blur="off"] .settings-panel {
 }
 .event-lesson { margin: 0.4rem 0 0.6rem; font-size: 0.92rem; }
 
-/* Setup fullscreen */
-.setup-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: grid;
-  place-items: stretch;
-  padding: 0;
-  background:
-    radial-gradient(120% 80% at 12% 8%, color-mix(in srgb, #2a6b5e 28%, transparent), transparent 55%),
-    radial-gradient(90% 70% at 88% 92%, color-mix(in srgb, #c8892f 18%, transparent), transparent 50%),
-    linear-gradient(165deg, #0f1a1c 0%, #1a2e2c 48%, #243836 100%);
-  color: #f3efe6;
+/* Setup — HUD look (tokens.css .nx-screen); keep layout helpers only */
+.setup-screen.nx-screen {
+  z-index: var(--nx-z-overlay-backdrop, 50);
+  place-items: center;
+  overflow: hidden;
 }
 .setup-screen[hidden] {
   display: none !important;
 }
-.setup-stage {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 1.25rem;
-  width: min(52rem, 100%);
-  max-width: 100%;
-  margin: 0 auto;
-  padding: clamp(1rem, 3vh, 2rem) clamp(1.1rem, 4vw, 2.4rem) clamp(1.2rem, 3vh, 2rem);
-  min-height: 100%;
-  box-sizing: border-box;
+.setup-stage.nx-screen-panel.nx-setup-stage {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
 }
-.setup-top {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.setup-brand {
-  margin: 0;
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1;
+
+.home-modal-card.nx-devices-panel {
+  width: min(96vw, 72rem);
+  max-width: none;
 }
 .setup-top .settings-wrap--card {
   position: relative;
   top: auto;
   right: auto;
 }
-.setup-hero h1 {
-  margin: 0 0 0.45rem;
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(1.55rem, 3.4vw, 2.15rem);
-  font-weight: 700;
-  line-height: 1.15;
-}
-.setup-lede {
-  margin: 0;
-  max-width: 34rem;
-  font-size: 1.02rem;
-  line-height: 1.45;
-  opacity: 0.88;
-}
-.setup-body {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-}
-.setup-block .setup-label {
-  margin: 0 0 0.4rem;
-  color: color-mix(in srgb, #f3efe6 72%, transparent);
-}
-.setup-screen .setup-choice {
-  background: color-mix(in srgb, #f3efe6 8%, transparent);
-  border-color: color-mix(in srgb, #f3efe6 22%, transparent);
-  color: #f3efe6;
-}
-.setup-screen .setup-choice.is-selected {
-  background: #e8c56a;
-  color: #1a1812;
-  border-color: transparent;
-}
 .setup-check {
   display: flex;
   align-items: center;
   gap: 0.45rem;
   font-size: 0.92rem;
-  opacity: 0.9;
-}
-.setup-screen .setup-actions {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: auto;
-}
-.setup-screen .setup-actions .btn {
-  width: auto;
-  min-width: 8.5rem;
-}
-.setup-screen .setup-actions .setup-start {
-  margin-top: 0;
-  flex: 1 1 12rem;
 }
 
 /* Lean settings */
@@ -1190,11 +1068,12 @@ html[data-blur="off"] .settings-panel {
   flex-wrap: wrap;
 }
 
-/* Brett FAB unten links */
+/* Brett FAB — über der Kartenleiste, vor den Aktionsbuttons */
 .board-view-fab {
   position: fixed;
-  left: 0.7rem;
-  bottom: 0.7rem;
+  right: max(15rem, 28vw);
+  bottom: calc(var(--nx-hand-card-h, 8.6rem) + 1.1rem);
+  left: auto;
   z-index: 26;
   min-width: 5.2rem;
 }
@@ -1430,8 +1309,12 @@ html[data-blur="off"] .settings-panel {
   justify-content: space-between;
   gap: 0.75rem;
 }
-.setup-check.nx-switch {
-  margin: 0.35rem 0 0.15rem;
+.setup-check.nx-flat-toggle {
+  margin: 0.35em 0 0.1em;
+}
+
+.setup-dev-row {
+  display: none;
 }
 
 /* Tray: Aktionsbuttons vs. Karten getrennt */

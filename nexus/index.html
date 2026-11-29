@@ -19,14 +19,15 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="transitions.css?v=76" />
-    <link rel="stylesheet" href="style.css?v=109" />
-    <link rel="stylesheet" href="overhaul.css?v=102" />
+    <link rel="stylesheet" href="style.css?v=110" />
+    <link rel="stylesheet" href="tokens.css?v=20" />
+    <link rel="stylesheet" href="overhaul.css?v=116" />
   </head>
   <body>
-    <div class="setup-screen t-modal-backdrop" id="setup-screen" role="dialog" aria-modal="true" aria-labelledby="setup-title">
-      <div class="setup-stage t-modal">
-        <div class="setup-top">
-          <p class="setup-brand">NEXUS</p>
+    <div class="setup-screen nx-screen nx-setup t-modal-backdrop" id="setup-screen" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+      <div class="setup-stage nx-screen-panel nx-setup-stage t-modal">
+        <div class="setup-top nx-setup-top">
+          <p class="setup-brand nx-screen-brand">NEXUS</p>
           <div class="settings-wrap settings-wrap--card">
             <button type="button" class="btn icon-btn js-settings-btn" title="Darstellung" aria-label="Darstellung">⚙</button>
             <div class="settings-panel settings-panel--lean" hidden>
@@ -68,53 +69,98 @@
           </div>
         </div>
 
-        <div class="setup-hero">
-          <h1 id="setup-title">Stadtteil starten</h1>
-          <p class="setup-lede">Hot-Seat am selben Gerät. Nur wer sein Wahlversprechen erfüllt, kommt als Bürgermeisterin in Betracht — deshalb zählt nur diese Punktart.</p>
-        </div>
+        <div class="setup-split nx-setup-split">
+          <div class="setup-controls nx-setup-controls">
+            <div class="setup-hero">
+              <p class="nx-screen-kicker">Spielvorbereitung</p>
+              <h1 id="setup-title" class="nx-screen-title">Willkommen im Pilotprojekt</h1>
+              <p class="setup-lede nx-screen-lede">
+                Zu Beginn wählt ihr, wie viele Personen mitspielen und wie viele Wochen die
+                Probezeit dauert. Jede Runde stellt dabei eine Woche dar. Anschließend werden die
+                Rollen zugelost — und ihr gestaltet Speeshain nach euren Werten.
+              </p>
+            </div>
 
-        <div class="setup-body">
-          <div class="setup-block">
-            <p class="setup-label">Personen</p>
-            <div class="pick-row" id="setup-player-count">
-              <button type="button" class="btn setup-choice" data-count="2">2</button>
-              <button type="button" class="btn setup-choice is-selected" data-count="3">3</button>
+            <div class="setup-body nx-setup-body">
+              <div class="setup-block nx-setup-block">
+                <p class="setup-label nx-field-label">Personen am Tisch</p>
+                <div class="pick-row nx-choice-row" id="setup-player-count">
+                  <button type="button" class="btn setup-choice nx-choice" data-count="2">2</button>
+                  <button type="button" class="btn setup-choice nx-choice is-selected" data-count="3">3</button>
+                </div>
+              </div>
+              <div class="setup-block nx-setup-block">
+                <p class="setup-label nx-field-label">Probezeit</p>
+                <div class="pick-row nx-choice-row" id="setup-length">
+                  <button type="button" class="btn setup-choice nx-choice" data-length="short">3 Monate · 12 Wochen</button>
+                  <button type="button" class="btn setup-choice nx-choice is-selected" data-length="standard">4 Monate · 16 Wochen</button>
+                </div>
+              </div>
+              <div class="setup-block nx-setup-block">
+                <p class="setup-label nx-field-label">Startressourcen</p>
+                <div class="pick-row nx-choice-row" id="setup-difficulty">
+                  <button type="button" class="btn setup-choice nx-choice" data-difficulty="easy" title="Start 5/5/5">Großzügig</button>
+                  <button type="button" class="btn setup-choice nx-choice is-selected" data-difficulty="normal" title="Start 3/3/3">Ausgewogen</button>
+                  <button type="button" class="btn setup-choice nx-choice" data-difficulty="hard" title="Start 2/2/2">Knapp</button>
+                </div>
+              </div>
+              <label class="nx-flat-toggle setup-check" title="Einsteigerhilfen">
+                <input type="checkbox" id="setup-beginner" />
+                <span class="nx-flat-toggle-track" aria-hidden="true">
+                  <span class="nx-flat-toggle-thumb"></span>
+                </span>
+                <span class="nx-flat-toggle-label">Spielerklärung mitdenken</span>
+              </label>
+              <button type="button" class="nx-dev-run" id="btn-dev-run" aria-pressed="false">Dev Run</button>
             </div>
-          </div>
-          <div class="setup-block">
-            <p class="setup-label">Probephase</p>
-            <div class="pick-row" id="setup-length">
-              <button type="button" class="btn setup-choice" data-length="short">3 Monate · 12 Wochen</button>
-              <button type="button" class="btn setup-choice is-selected" data-length="standard">4 Monate · 16 Wochen</button>
-            </div>
-          </div>
-          <div class="setup-block">
-            <p class="setup-label">Tempo</p>
-            <div class="pick-row" id="setup-difficulty">
-              <button type="button" class="btn setup-choice" data-difficulty="easy">Leicht</button>
-              <button type="button" class="btn setup-choice is-selected" data-difficulty="normal">Normal</button>
-              <button type="button" class="btn setup-choice" data-difficulty="hard">Schwer</button>
-            </div>
-          </div>
-          <label class="nx-switch setup-check" title="Einsteigerhilfen">
-            <input type="checkbox" id="setup-beginner" />
-            <span class="nx-switch-case">
-              <span class="nx-switch-button">
-                <span class="nx-switch-light"></span>
-                <span class="nx-switch-shine"></span>
-                <span class="nx-switch-shadow"></span>
-              </span>
-            </span>
-            <span class="nx-switch-label">Einsteigerhilfen</span>
-          </label>
-          <div class="pick-row setup-dev-row">
-            <button type="button" class="btn setup-choice" id="btn-dev-run" aria-pressed="false">Dev Run</button>
-          </div>
-        </div>
 
-        <div class="setup-actions">
-          <button type="button" class="btn" id="btn-tutorial">Anleitung</button>
-          <button type="button" class="btn primary setup-start" id="btn-start-game">Partie starten</button>
+            <div class="setup-actions nx-screen-footer">
+              <button type="button" class="nx-btn is-ghost" id="btn-tutorial">Spielerklärung</button>
+              <button type="button" class="nx-btn primary-grow" id="btn-start-game">Probezeit beginnen</button>
+            </div>
+          </div>
+
+          <aside class="setup-framing nx-setup-framing" aria-label="Hintergrundgeschichte">
+            <p class="nx-screen-kicker">Spielerklärung</p>
+            <h2 class="nx-setup-framing-title">Hintergrundgeschichte</h2>
+            <div class="nx-setup-framing-prose">
+              <p>
+                Nach einer langen Amtszeit von Bürgermeister Günter Grottgrüber wurde die Initiative
+                #GünterGehWeg — oder auch #GGW — gestartet. Da blieb dem 75-Jährigen leider nichts
+                anderes übrig, als nach dem Shitstorm zurückzutreten.
+              </p>
+              <p>
+                Nun braucht die Stadt Speeshain dringend einen Tapetenwechsel. Damit jedoch diesmal
+                nicht wieder viel versprochen, aber wenig umgesetzt wird, entscheidet sich die Stadt
+                für ein Pilotprojekt: Die neuen Kandidatinnen und Kandidaten für das Amt sollen
+                innerhalb mehrerer Monate beweisen, dass sie ihre Wahlversprechen auch aktiv
+                umsetzen. Glücklicherweise findet sich genau die richtige Anzahl an vermeintlich
+                kompetenten Bewerberinnen und Bewerbern, die in ihren jeweils zugelosten Stadtteilen
+                ihr Können beweisen sollen.
+              </p>
+              <p>
+                In der Probezeit könnt ihr Wohnsiedlungen, Infrastruktur, Energieversorgung,
+                Cybersicherheit und Sozialpolitik euren Werten nach gestalten und der Stadt zeigen,
+                wie das Leben unter eurer Politik aussieht. Auch wenn ihr euch in Grundwerten und
+                Zielen unterscheidet, müsst ihr mit den anderen Kandidatinnen und Kandidaten
+                kooperieren. Diskurs und Kompromissfindungen sind schließlich die wichtigsten
+                Bestandteile einer guten Demokratie. Das Kernziel aller soll sich allein auf das
+                Wohl und die Verbesserung der Stadt beschränken.
+              </p>
+              <p>
+                Alle kennen zwar die Parteizugehörigkeit der anderen und dadurch grob deren
+                Wahlversprechen — jedoch noch nicht, welche Strategie die anderen für einen Sieg
+                verfolgen werden.
+              </p>
+              <p>
+                Am Ende der Probezeit erfolgt eine Auswertung: Umsetzungen, Wahlversprechen und die
+                Zufriedenheit der Bewohnerinnen und Bewohner. Wer zuerst 10 der eigenen
+                Parteipunkte sammelt — Sozial, Komfort, Öko, Verlässlichkeit, Finanz oder Innovation —
+                hat das eigene Versprechen verwirklicht. Bei Gleichstand entscheiden die
+                Karmapunkte über das Amt des Stadtoberhaupts.
+              </p>
+            </div>
+          </aside>
         </div>
       </div>
     </div>
@@ -204,13 +250,7 @@
         </div>
 
         <div class="topbar-row topbar-row--meters">
-          <div class="karma-pill" id="karma-pill" title="Karma">
-            <span class="meter-label">Karma</span>
-            <div id="karma-meter" class="karma-meter" style="--karma: 0"></div>
-            <strong id="stat-karma" class="t-digit-group">0</strong>
-            <span class="karma-cause" id="karma-cause"></span>
-            <span class="karma-gate" id="karma-gate">−5…+5</span>
-          </div>
+          <div class="karma-pill nx-karma" id="karma-pill" title="Karma"></div>
 
           <div class="goal-pill" id="goal-pill" hidden>
             <span class="meter-label">Siegpunkte</span>
@@ -272,7 +312,7 @@
 
           <section id="stall-panel" class="dock-card stall-panel" hidden>
             <div class="stall-panel-head">
-              <p class="dock-card-title">Markt · Stall</p>
+              <p class="dock-card-title">Markt</p>
               <span id="stall-accept-count" class="stall-accept-count">Annahmen 0/2</span>
             </div>
             <div id="stall-board" class="stall-board"></div>
@@ -352,14 +392,22 @@
       </div>
     </div>
 
-    <div id="home-modal" class="modal-shell t-modal-backdrop" hidden>
-      <div class="modal-card t-modal piece home-modal-card" role="dialog" aria-modal="true">
-        <p class="modal-kicker">Kontrollbüro</p>
-        <h2 id="home-modal-title">Geräte</h2>
+    <div id="home-modal" class="modal-shell nx-screen t-modal-backdrop" hidden>
+      <div class="modal-card t-modal piece home-modal-card nx-screen-panel nx-devices-panel" role="dialog" aria-modal="true" aria-labelledby="home-modal-title">
+        <div class="nx-devices-top">
+          <div>
+            <p class="modal-kicker nx-screen-kicker">Kontrollbüro Speeshain</p>
+            <h2 id="home-modal-title" class="nx-screen-title">Geräte am Leitstand</h2>
+            <p class="nx-devices-lede">
+              Cloud = Innovation und Datenrisiko. Lokal = Verlässlichkeit und Invest — ohne Daten-Upkeep.
+            </p>
+          </div>
+          <button type="button" class="btn ghost nx-btn is-ghost" id="btn-home-close">Schließen</button>
+        </div>
         <p id="build-flags" class="build-flags"></p>
         <div id="home-upgrade-wrap" class="home-upgrade-wrap"></div>
-        <div id="device-list" class="hotbar"></div>
-        <div id="inspect-card" class="inspect sheet" hidden>
+        <div id="device-list" class="nx-device-board"></div>
+        <div id="inspect-card" class="inspect sheet nx-device-inspect" hidden>
           <div class="inspect-top">
             <span id="inspect-icon" class="inspect-icon"></span>
             <div>
@@ -382,7 +430,6 @@
             </button>
           </div>
         </div>
-        <button type="button" class="btn ghost" id="btn-home-close">Schließen</button>
       </div>
     </div>
 
@@ -421,26 +468,28 @@
       </div>
     </div>
 
-    <div id="role-reveal-modal" class="role-cover t-modal-backdrop" hidden>
-      <div class="role-cover-stage t-modal" role="dialog" aria-modal="true" aria-labelledby="role-reveal-player">
+    <div id="role-reveal-modal" class="role-cover nx-screen t-modal-backdrop" hidden>
+      <div class="role-cover-stage nx-screen-panel t-modal" role="dialog" aria-modal="true" aria-labelledby="role-reveal-player">
         <header class="role-cover-header">
-          <p class="role-cover-kicker">Wahlversprechen</p>
-          <h2 id="role-reveal-player" class="role-cover-title"></h2>
-          <p id="role-reveal-hint" class="role-cover-hint"></p>
+          <p class="role-cover-kicker nx-screen-kicker">Wahlversprechen</p>
+          <h2 id="role-reveal-player" class="role-cover-title nx-screen-title"></h2>
+          <p id="role-reveal-hint" class="role-cover-hint nx-screen-lede"></p>
         </header>
         <div id="role-reveal-body" class="role-cover-body"></div>
-        <footer class="role-cover-footer">
-          <button type="button" class="btn primary role-cover-cta" id="btn-role-reveal-ok">Los</button>
+        <footer class="role-cover-footer nx-screen-footer">
+          <button type="button" class="btn primary role-cover-cta nx-btn primary-grow" id="btn-role-reveal-ok">Los</button>
         </footer>
       </div>
     </div>
 
-    <div id="handoff-modal" class="modal-shell t-modal-backdrop" hidden>
-      <div class="modal-card t-modal piece handoff-card" role="dialog" aria-modal="true">
-        <p class="modal-kicker">Zugübergabe</p>
-        <h2 id="handoff-player"></h2>
-        <p id="handoff-hint" class="role-reveal-hint"></p>
-        <button type="button" class="btn primary" id="btn-handoff-ok">Ich bin dran</button>
+    <div id="handoff-modal" class="modal-shell nx-screen t-modal-backdrop" hidden>
+      <div class="modal-card t-modal piece handoff-card nx-screen-panel nx-handoff-panel" role="dialog" aria-modal="true">
+        <p class="modal-kicker nx-screen-kicker">Zugübergabe</p>
+        <div class="nx-handoff-gesture" aria-hidden="true">↔</div>
+        <h2 id="handoff-player" class="nx-handoff-name"></h2>
+        <div id="handoff-chips" class="nx-handoff-chips"></div>
+        <p id="handoff-hint" class="role-reveal-hint visually-hidden"></p>
+        <button type="button" class="btn primary nx-btn primary-grow" id="btn-handoff-ok">Ich bin dran</button>
       </div>
     </div>
 
@@ -495,29 +544,34 @@
       </div>
     </div>
 
-    <div id="end-screen" class="modal-shell t-modal-backdrop" hidden>
-      <div class="modal-card t-modal piece end-card" role="dialog" aria-modal="true">
-        <h2 id="end-screen-title">Spiel beendet</h2>
-        <p id="end-screen-reason" class="end-reason"></p>
-        <div id="score-players" class="score-players"></div>
-        <button type="button" class="btn primary" id="btn-restart">Neue Partie</button>
+    <div id="end-screen" class="modal-shell nx-screen t-modal-backdrop" hidden>
+      <div class="modal-card t-modal piece end-card nx-screen-panel nx-end-panel" role="dialog" aria-modal="true">
+        <p class="nx-screen-kicker">Ergebnis</p>
+        <h2 id="end-screen-title" class="nx-screen-title">Spiel beendet</h2>
+        <div id="winner-hero" class="nx-winner-hero" hidden></div>
+        <p id="end-screen-reason" class="end-reason nx-screen-lede"></p>
+        <ul id="score-players" class="score-players nx-rank-list"></ul>
+        <div id="end-eval" class="end-eval"></div>
+        <div class="nx-screen-footer">
+          <button type="button" class="btn primary nx-btn primary-grow" id="btn-restart">Neue Partie</button>
+        </div>
       </div>
     </div>
 
     <script src="vendor/three.min.js?v=75"></script>
     <script src="vendor/GLTFLoader.js?v=2"></script>
-    <script src="js/data/constants.js?v=107"></script>
+    <script src="js/data/constants.js?v=109"></script>
     <script src="js/data/neutral-sites.js?v=98"></script>
     <script src="js/data/tiles.js?v=75"></script>
-    <script src="js/data/devices.js?v=76"></script>
-    <script src="js/data/events.js?v=103"></script>
-    <script src="js/data/stadtakten.js?v=2"></script>
+    <script src="js/data/devices.js?v=77"></script>
+    <script src="js/data/events.js?v=105"></script>
+    <script src="js/data/stadtakten.js?v=3"></script>
     <script src="js/data/cards.js?v=101"></script>
     <script src="js/data/build-tiles.js?v=2"></script>
-    <script src="js/data/karma-events.js?v=1"></script>
-    <script src="js/data/contracts.js?v=1"></script>
-    <script src="js/data/roles.js?v=102"></script>
-    <script src="js/data/tutorial.js?v=107"></script>
+    <script src="js/data/karma-events.js?v=3"></script>
+    <script src="js/data/contracts.js?v=3"></script>
+    <script src="js/data/roles.js?v=103"></script>
+    <script src="js/data/tutorial.js?v=113"></script>
     <script src="js/icons.js?v=76"></script>
     <script src="js/glossary.js?v=105"></script>
     <script src="js/dice.js?v=75"></script>
@@ -528,20 +582,33 @@
     <script src="js/arc.js?v=103"></script>
     <script src="js/dialog.js?v=100"></script>
     <script src="js/field-actions.js?v=108"></script>
-    <script src="js/role-avatars.js?v=88"></script>
+    <script src="js/role-avatars.js?v=89"></script>
     <script src="js/roles.js?v=102"></script>
     <script src="js/goals.js?v=2"></script>
-    <script src="js/state.js?v=116"></script>
+    <script src="js/state.js?v=119"></script>
     <script src="js/board-look.js?v=75"></script>
     <script src="js/board-props.js?v=76"></script>
     <script src="js/board-kit.js?v=80"></script>
     <script src="js/kenney-buildings.js?v=31"></script>
     <script src="js/data/fillers.js?v=93"></script>
     <script src="js/board-edges.js?v=22"></script>
-    <script src="js/board3d.js?v=182"></script>
-    <script src="js/render.js?v=116"></script>
-    <script src="js/ui-overhaul.js?v=117"></script>
+    <script src="js/board3d.js?v=183"></script>
+    <script src="js/render.js?v=121"></script>
+    <script src="js/ui/overlay.js?v=1"></script>
+    <script src="js/ui/components.js?v=1"></script>
+    <script src="js/ui/karma.js?v=1"></script>
+    <script src="js/ui/stall.js?v=2"></script>
+    <script src="js/ui/goals.js?v=1"></script>
+    <script src="js/ui/hand.js?v=3"></script>
+    <script src="js/ui/events.js?v=1"></script>
+    <script src="js/ui/screens.js?v=2"></script>
+    <script src="js/ui/devices.js?v=1"></script>
+    <div id="nx-overlay" hidden>
+      <div id="nx-overlay-backdrop" aria-hidden="true"></div>
+      <div id="nx-overlay-slot" role="dialog" aria-modal="true"></div>
+    </div>
+    <script src="js/ui-overhaul.js?v=124"></script>
     <script src="js/phone.js?v=93"></script>
-    <script src="js/main.js?v=114"></script>
+    <script src="js/main.js?v=117"></script>
   </body>
 </html>

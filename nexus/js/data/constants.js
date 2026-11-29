@@ -23,7 +23,7 @@ Nexus.RESOURCE_COLORS = {
 Nexus.SCORE_KEYS = ["image", "comfort", "environment", "security"];
 
 Nexus.SCORE_LABELS = {
-  image: "Image",
+  image: "Sozial",
   comfort: "Komfort",
   environment: "Umwelt",
   security: "Sicherheit"
@@ -174,7 +174,7 @@ Nexus.CONSTANTS = {
   START_RESOURCES: 3,
   START_ZONE_COUNT: 1,
   EVENT_EVERY_N_TURNS: 2,
-  HAND_LIMIT: 5,
+  HAND_LIMIT: 7,
   LOCK_RISK_REDUCTION: 1,
   LOG_LIMIT: 40,
   HEX_RADIUS_BASE: 3,

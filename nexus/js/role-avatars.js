@@ -136,7 +136,7 @@ window.Nexus = window.Nexus || {};
   Nexus.GOAL_GLOSSARY = {
     spur: {
       title: "Spur",
-      text: "Image, Komfort, Umwelt oder Sicherheit. Die Zahl steht an der Person, die sie bekommt."
+      text: "Sozial, Komfort, Umwelt oder Sicherheit. Die Zahl steht an der Person, die sie bekommt."
     },
     stufe: {
       title: "Ziel",
@@ -179,8 +179,8 @@ window.Nexus = window.Nexus || {};
     },
     networker: {
       blurb: "Fremde Halte anbinden und handeln.",
-      strength: "Image 5, Handel 5",
-      special: "Ein fremder Halt gibt Image"
+      strength: "Sozial 5, Handel 5",
+      special: "Ein fremder Halt gibt Sozial"
     },
     controller: {
       blurb: "Parken und Linien, die den Alltag leicht machen.",

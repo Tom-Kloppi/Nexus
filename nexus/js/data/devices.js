@@ -1,18 +1,30 @@
 window.Nexus = window.Nexus || {};
 
-/* 9 Leitstand-Geräte: 6 Einzel-Metrik + 3 Doppel. Cloud günstig/riskant, Lokal teurer + Benefit. */
+/* 9 Leitstand-Geräte am Kontrollbüro Speeshain.
+   Cloud = günstig + Daten-Upkeep + Karma-Risiko (Innovation).
+   Lokal = teurer Invest, kein Upkeep, Karma+/Verlässlichkeit.
+   Pfade: Stufe n braucht Stufe n−1 gebaut (cloud oder lokal). */
 (function (Nexus) {
   function device(def) {
     return def;
   }
 
+  Nexus.DEVICE_PATHS = [
+    { id: "climate", label: "Wohnklima", steps: ["thermo", "hems", "facade"] },
+    { id: "security", label: "Sicherheit", steps: ["camera", "lock", "edge"] },
+    { id: "city", label: "Mobilität / Stadt", steps: ["charger", "ledger", "lab"] }
+  ];
+
   Nexus.DEVICES = [
     device({
       id: "thermo",
-      name: "Thermostat",
+      name: "Wohn-Thermostat",
       shortName: "Thermostat",
       metrics: ["comfort"],
-      effectText: "Cloud: −1 Energie/Runde. Lokal: −2 Energie und Karma+1 beim Bau.",
+      effectText:
+        "Cloud: −1 Energie/Zug, leichter Karma-Druck. Lokal: −2 Energie/Zug, Karma +1 beim Bau, kein Daten-Upkeep.",
+      cloudLine: "−1 Energie/Zug · Karma-Druck",
+      localLine: "−2 Energie/Zug · Karma +1 beim Bau · kein Upkeep",
       costs: {
         cloud: { money: 1 },
         local: { money: 2, energy: 1 }
@@ -26,10 +38,13 @@ window.Nexus = window.Nexus || {};
     }),
     device({
       id: "camera",
-      name: "Kamera-Netz",
-      shortName: "Kamera",
+      name: "Quartierskameras",
+      shortName: "Kameras",
       metrics: ["image"],
-      effectText: "Cloud: +1 Daten/Runde, Karma-Risiko. Lokal: +1 Daten ohne Leak-Risiko.",
+      effectText:
+        "Cloud: +1 Daten/Zug, Upkeep 1 Daten, Leak-Risiko. Lokal: +1 Daten ohne Leak, kein Upkeep.",
+      cloudLine: "+1 Daten/Zug · −1 Daten Upkeep · Leak-Risiko",
+      localLine: "+1 Daten/Zug · kein Leak · kein Upkeep",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
         local: { money: 3, energy: 1, bandwidth: 1 }
@@ -42,26 +57,32 @@ window.Nexus = window.Nexus || {};
     }),
     device({
       id: "lock",
-      name: "Smart-Schloss",
+      name: "Zugangsschutz",
       shortName: "Schloss",
       metrics: ["trust"],
-      effectText: "Cloud: günstig. Lokal: Karma+1 beim Bau.",
+      effectText:
+        "Cloud: günstig, Upkeep 1 Daten, Karma-Druck. Lokal: teurer, Karma +1 beim Bau, Verlässlichkeit-Flavor.",
+      cloudLine: "günstig · −1 Daten Upkeep · Karma-Druck",
+      localLine: "teurer · Karma +1 beim Bau · kein Upkeep",
       costs: {
         cloud: { money: 1, bandwidth: 1 },
         local: { money: 2, energy: 1, bandwidth: 1 }
       },
-      cloudKarmaRisk: 1,
-      cloudUpkeep: 0,
+      cloudKarmaRisk: 2,
+      cloudUpkeep: 1,
       energySave: 0,
       bandwidthGain: 0,
       localKarmaOnBuild: 1
     }),
     device({
       id: "hems",
-      name: "Öko-Manager",
-      shortName: "Öko-Mgr",
+      name: "Energie-Leitstand",
+      shortName: "Leitstand",
       metrics: ["eco"],
-      effectText: "Cloud: −1 Energie. Lokal: verdoppelt Energie-Sparen anderer Geräte.",
+      effectText:
+        "Cloud: −1 Energie/Zug, Upkeep 1 Daten. Lokal: verdoppelt Energie-Sparen anderer Geräte, kein Upkeep.",
+      cloudLine: "−1 Energie/Zug · −1 Daten Upkeep",
+      localLine: "verdoppelt Energie-Sparen · kein Upkeep",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
         local: { money: 3, energy: 2 }
@@ -74,16 +95,19 @@ window.Nexus = window.Nexus || {};
     }),
     device({
       id: "ledger",
-      name: "Abrechnungs-KI",
-      shortName: "Ledger",
+      name: "Stadt-Abrechnung",
+      shortName: "Abrechnung",
       metrics: ["finance"],
-      effectText: "Cloud: +1 Geld/Runde, schwankend. Lokal: +1 Geld stabil, weniger Karma-Swing.",
+      effectText:
+        "Cloud: +1 Geld/Zug, Upkeep 1 Daten, Karma-Druck. Lokal: +1 Geld stabil, kein Upkeep.",
+      cloudLine: "+1 Geld/Zug · −1 Daten Upkeep · Karma-Druck",
+      localLine: "+1 Geld stabil · kein Upkeep",
       costs: {
         cloud: { money: 2 },
         local: { money: 3, bandwidth: 1 }
       },
       cloudKarmaRisk: 2,
-      cloudUpkeep: 0,
+      cloudUpkeep: 1,
       moneyGain: 1,
       localMoneyGain: 1,
       energySave: 0,
@@ -94,7 +118,10 @@ window.Nexus = window.Nexus || {};
       name: "Sensorlabor",
       shortName: "Labor",
       metrics: ["innovation"],
-      effectText: "Cloud: Chance auf Akte. Lokal: beim Bau 1 Akte ziehen.",
+      effectText:
+        "Cloud: Chance auf Akte, Upkeep 1 Daten. Lokal: beim Bau 1 Akte ziehen, kein Upkeep.",
+      cloudLine: "Chance auf Akte · −1 Daten Upkeep",
+      localLine: "beim Bau 1 Akte · kein Upkeep",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
         local: { money: 3, energy: 1, bandwidth: 1 }
@@ -108,10 +135,13 @@ window.Nexus = window.Nexus || {};
     }),
     device({
       id: "charger",
-      name: "Ladesäule",
+      name: "E-Ladesäule",
       shortName: "Lader",
       metrics: ["comfort", "finance"],
-      effectText: "Beim Bau 1 Akte. Lokal: kein Cloud-Upkeep, Karma+0.",
+      effectText:
+        "Cloud: beim Bau 1 Akte, Upkeep 1 Daten. Lokal: beim Bau 1 Akte, kein Upkeep.",
+      cloudLine: "Bau: 1 Akte · −1 Daten Upkeep",
+      localLine: "Bau: 1 Akte · kein Upkeep",
       costs: {
         cloud: { energy: 2, money: 1, bandwidth: 1 },
         local: { energy: 3, money: 2, bandwidth: 1 }
@@ -124,10 +154,13 @@ window.Nexus = window.Nexus || {};
     }),
     device({
       id: "edge",
-      name: "Edge-Hub",
-      shortName: "Edge",
+      name: "Lokaler Datenknoten",
+      shortName: "Knoten",
       metrics: ["innovation", "trust"],
-      effectText: "Nächstes Gerät −1 Geld. Lokal bevorzugt: Cloud teurer und riskant.",
+      effectText:
+        "Nächstes Gerät −1 Geld. Cloud teuer und riskant (Upkeep 2). Lokal günstiger und sicherer.",
+      cloudLine: "nächstes Gerät −1 Geld · −2 Daten Upkeep · hohes Karma-Risiko",
+      localLine: "nächstes Gerät −1 Geld · günstiger · kein Upkeep",
       costs: {
         cloud: { money: 4, energy: 2, bandwidth: 2 },
         local: { money: 3, energy: 2 }
@@ -143,13 +176,16 @@ window.Nexus = window.Nexus || {};
       name: "Fassaden-Steuerung",
       shortName: "Fassade",
       metrics: ["eco", "image"],
-      effectText: "Cloud: −1 Energie. Lokal: −1 Energie und Karma+1 beim Bau.",
+      effectText:
+        "Cloud: −1 Energie/Zug, Upkeep 1 Daten. Lokal: −1 Energie und Karma +1 beim Bau, kein Upkeep.",
+      cloudLine: "−1 Energie/Zug · −1 Daten Upkeep",
+      localLine: "−1 Energie · Karma +1 beim Bau · kein Upkeep",
       costs: {
         cloud: { money: 1, bandwidth: 1 },
         local: { money: 2, energy: 1 }
       },
       cloudKarmaRisk: 1,
-      cloudUpkeep: 0,
+      cloudUpkeep: 1,
       energySave: 1,
       localEnergySave: 1,
       localKarmaOnBuild: 1,
@@ -161,4 +197,40 @@ window.Nexus = window.Nexus || {};
   Nexus.DEVICES.forEach(function (d) {
     Nexus.DEVICES_BY_ID[d.id] = d;
   });
+
+  Nexus.devicePathPrerequisite = function (deviceId) {
+    var paths = Nexus.DEVICE_PATHS || [];
+    for (var i = 0; i < paths.length; i++) {
+      var steps = paths[i].steps || [];
+      var idx = steps.indexOf(deviceId);
+      if (idx > 0) {
+        return steps[idx - 1];
+      }
+      if (idx === 0) {
+        return null;
+      }
+    }
+    return null;
+  };
+
+  Nexus.isDevicePathUnlocked = function (player, deviceId) {
+    if (!player || !player.devices) {
+      return false;
+    }
+    var prereq = Nexus.devicePathPrerequisite(deviceId);
+    if (!prereq) {
+      return true;
+    }
+    return !!player.devices[prereq];
+  };
+
+  Nexus.devicePathLabel = function (deviceId) {
+    var paths = Nexus.DEVICE_PATHS || [];
+    for (var i = 0; i < paths.length; i++) {
+      if ((paths[i].steps || []).indexOf(deviceId) >= 0) {
+        return paths[i].label;
+      }
+    }
+    return "";
+  };
 })(window.Nexus);

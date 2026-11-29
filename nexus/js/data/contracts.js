@@ -136,7 +136,7 @@ window.Nexus = window.Nexus || {};
     {
       id: "hand-image",
       type: "imageCare",
-      name: "Imagepflege",
+      name: "Sozialpflege",
       text: "Karma +2",
       effects: { karma: 2 }
     },
@@ -168,7 +168,7 @@ window.Nexus = window.Nexus || {};
     Nexus.HAND_CARD_DEFS_BY_ID[c.id] = c;
   });
 
-  Nexus.HAND_CARD_LIMIT = 5;
+  Nexus.HAND_CARD_LIMIT = 7;
   Nexus.REJECT_OFFER_COST = {
     karma: -1,
     resources: { money: 1 }

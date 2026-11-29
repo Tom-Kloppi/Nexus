@@ -57,7 +57,7 @@ Neu gebautes Feld produziert erst nächste Runde.
 
 ## Geräte
 
-Cloud vs. lokal (Kosten nur noch in den 3 Ressourcen). Lokal → Risiko runter / lokal-%. Upkeep in Bandbreite. **Sichtbarkeit:** jedes gebaute Gerät ist auf dem Brett und in der öffentlichen Spieleransicht sichtbar.
+Am Kontrollbüro: drei Pfade (Wohnklima / Sicherheit / Mobilität·Stadt), Stufe braucht Vorstufe. Cloud vs. lokal (3 Ressourcen). Cloud → Daten-Upkeep + Karma-Risiko; Lokal → teurer, kein Upkeep. **Sichtbarkeit:** jedes gebaute Gerät ist auf dem Brett und in der öffentlichen Spieleransicht sichtbar. Vertrag: DESIGN „Geräte / Leitstand“.
 
 ## Karten, Handel, Linien
 

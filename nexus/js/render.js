@@ -19,7 +19,7 @@ window.Nexus = window.Nexus || {};
   /* Nur Darstellung: Schienenlänge der Stadtspuren, keine Regelgrenze */
   var TRACK_RAIL_MAX = 20;
   var DEFAULT_SCORE_LABELS = {
-    image: "Image",
+    image: "Sozial",
     comfort: "Komfort",
     environment: "Umwelt",
     security: "Sicherheit"
@@ -921,7 +921,10 @@ window.Nexus = window.Nexus || {};
     gizmos = gizmos || {};
     anchor = anchor || {};
     var out = "";
-    if (kind === "residential" || kind === "home" || kind === "datacenter") {
+    if (kind === "home") {
+      return out;
+    }
+    if (kind === "residential" || kind === "datacenter") {
       if (gizmos.camera) {
         out += cameraPole(anchor.camX, anchor.camY);
       }
@@ -936,9 +939,6 @@ window.Nexus = window.Nexus || {};
       if (gizmos.hems) {
         out += roofNode(anchor.nodeX, anchor.nodeY);
       }
-    }
-    if (kind === "home" && gizmos.hub) {
-      out += mast(anchor.hubX, anchor.hubY, 18);
     }
     if (kind === "energy" && gizmos.storage_battery) {
       out += batteryCabinet(anchor.batX, anchor.batY);
@@ -1440,35 +1440,9 @@ window.Nexus = window.Nexus || {};
         windows: { cols: 2, rows: 3, lit: 0.4 }
       });
     }
-    out += dish(cx + 4, baseY - h);
     if (level >= 2) {
       out += penthouse(cx - 6, baseY - h + 2, 14, 8);
-      out += mast(cx + 8, baseY - h - 4, 16);
     }
-    out +=
-      '<path class="flag-pole" d="M' +
-      n(cx - 22) +
-      " " +
-      n(baseY - 2) +
-      "v-28" +
-      '"/>' +
-      poly(
-        pts([
-          [cx - 22, baseY - 30],
-          [cx - 10, baseY - 26],
-          [cx - 22, baseY - 22]
-        ]),
-        "flag-cloth"
-      );
-    out += hvacUnit(cx - 8, baseY - h - 4);
-    out += deviceDressing("home", gizmos, {
-      camX: cx - 16,
-      camY: baseY - 2,
-      lockX: cx + 2,
-      lockY: baseY - 10,
-      hubX: cx + 16,
-      hubY: baseY - h
-    });
     return out;
   }
 
@@ -2339,81 +2313,19 @@ window.Nexus = window.Nexus || {};
   }
 
   function renderStallPanel(state, ui) {
+    if (Nexus.UI && Nexus.UI.Stall && Nexus.UI.Stall.render) {
+      Nexus.UI.Stall.render(state, ui);
+      return;
+    }
     var panel = document.getElementById("stall-panel");
     var board = document.getElementById("stall-board");
-    var countEl = document.getElementById("stall-accept-count");
     if (!panel || !board) {
       return;
     }
     if (!state || state.screen !== "game") {
       panel.hidden = true;
       board.innerHTML = "";
-      return;
     }
-    panel.hidden = false;
-    var me = Nexus.currentPlayer(state);
-    var shield = Nexus.isHotSeatShield(state);
-    var redact = !!(ui && ui.tutorialRedact);
-    var maxAccept = (Nexus.STALL && Nexus.STALL.ACCEPTS_PER_TURN) || 2;
-    var accepts = me && !shield ? me.stallAcceptsThisTurn || 0 : 0;
-    if (countEl) {
-      countEl.textContent = shield || redact ? "Annahmen –/2" : "Annahmen " + accepts + "/" + maxAccept;
-    }
-    var canEdit = !shield && !redact && me && state.turnPhase === "build";
-    var canAccept = canEdit && accepts < maxAccept;
-    board.innerHTML = (state.players || [])
-      .map(function (person) {
-        var mine = me && person.id === me.id;
-        var slots = person.stallSlots || [null, null, null];
-        var accent = playerColor(person);
-        return (
-          '<article class="stall-player' +
-          (mine ? " is-self" : "") +
-          '" style="--stall-accent:' +
-          accent +
-          '">' +
-          '<p class="stall-player-name">' +
-          escapeAttr(person.name) +
-          (mine ? " · du" : "") +
-          "</p>" +
-          '<div class="stall-slots">' +
-          [0, 1, 2]
-            .map(function (idx) {
-              var slot = slots[idx];
-              var filled = !!(slot && slot.give && slot.want);
-              var line = filled
-                ? "gibt " + stallSideText(slot.give) + " · will " + stallSideText(slot.want)
-                : "leer";
-              var body =
-                mine && canEdit
-                  ? stallEditMarkup(idx, slot)
-                  : '<p class="stall-slot-line">' +
-                    escapeAttr(line) +
-                    "</p>" +
-                    (!mine && filled && canAccept
-                      ? '<div class="stall-slot-actions"><button type="button" class="btn" data-stall-accept="' +
-                        escapeAttr(person.id) +
-                        '" data-stall-slot="' +
-                        idx +
-                        '">Annehmen</button></div>'
-                      : "");
-              return (
-                '<div class="stall-slot' +
-                (filled ? " is-filled" : "") +
-                '" data-stall-owner="' +
-                escapeAttr(person.id) +
-                '" data-stall-index="' +
-                idx +
-                '">' +
-                body +
-                "</div>"
-              );
-            })
-            .join("") +
-          "</div></article>"
-        );
-      })
-      .join("");
   }
 
   function renderGoalPanel(state, ui) {
@@ -2486,7 +2398,9 @@ window.Nexus = window.Nexus || {};
 
     hideTracks();
 
-    if (redactGoals) {
+    if (Nexus.UI && Nexus.UI.Goals && Nexus.UI.Goals.render) {
+      Nexus.UI.Goals.render(state, ui);
+    } else if (redactGoals) {
       document.getElementById("goal-list").innerHTML =
         '<li class="goal-item"><p class="goal-meta">Dauerziele nur auf deinem Zug. In der Übung verdeckt.</p></li>';
     } else {
@@ -2575,66 +2489,8 @@ window.Nexus = window.Nexus || {};
       }
       return;
     }
-    document.getElementById("role-reveal-player").textContent = "Alle am Tisch";
-    document.getElementById("role-reveal-hint").textContent =
-      "Jeder sieht, worauf die anderen spielen. Danach ist " + state.players[0].name + " dran.";
-    document.getElementById("btn-role-reveal-ok").textContent = "Los";
-    if (ui && ui.tutorialRedact) {
-      document.getElementById("role-reveal-body").innerHTML =
-        '<p class="role-cover-redact">In der Übung bleiben die Ziele zu.</p>';
-    } else {
-      document.getElementById("role-reveal-body").innerHTML =
-        '<div class="role-cover-grid">' +
-        state.players
-          .map(function (person) {
-            var personRole = Nexus.ROLES_BY_ID[person.roleId];
-            var personProgress = personRole ? Nexus.computeRoleProgress(state, person) : null;
-            if (!personRole || !personProgress) {
-              return "";
-            }
-            var accent = playerColor(person);
-            var face = Nexus.roleAvatarSvg ? Nexus.roleAvatarSvg(personRole.id, 96) : "";
-            return (
-              '<article class="role-cover-panel" style="--role-accent:' +
-              accent +
-              '">' +
-              '<div class="role-cover-panel-accent" aria-hidden="true"></div>' +
-              '<div class="role-cover-panel-face">' +
-              face +
-              "</div>" +
-              '<p class="role-cover-panel-seat">' +
-              person.name +
-              "</p>" +
-              "<h3>" +
-              personRole.character +
-              "</h3>" +
-              '<p class="role-cover-panel-meta">' +
-              personRole.name +
-              " · " +
-              personRole.alignment +
-              "</p>" +
-              '<p class="role-cover-panel-pitch">' +
-              (personRole.pitch || "") +
-              "</p>" +
-              '<p class="role-cover-panel-how">' +
-              (personRole.how || "") +
-              "</p>" +
-              '<p class="role-cover-panel-points" style="--role-point-color:' +
-              (personRole.pointColor || accent) +
-              '"><span class="role-point-dot" aria-hidden="true"></span>' +
-              (personRole.pointLabel || "Rollenpunkte") +
-              " · Ziel " +
-              personProgress.target +
-              "</p>" +
-              '<p class="role-cover-panel-score"><strong>' +
-              personProgress.points +
-              "/" +
-              personProgress.target +
-              "</strong></p></article>"
-            );
-          })
-          .join("") +
-        "</div>";
+    if (Nexus.UI && Nexus.UI.Screens && Nexus.UI.Screens.renderRoleReveal) {
+      Nexus.UI.Screens.renderRoleReveal(state, ui);
     }
     if (shell.hidden || !shell.classList.contains("is-open")) {
       openModal(shell);
@@ -2653,31 +2509,9 @@ window.Nexus = window.Nexus || {};
       }
       return;
     }
-    var player = Nexus.currentPlayer(state);
-    if (!player) {
-      return;
+    if (Nexus.UI && Nexus.UI.Screens && Nexus.UI.Screens.renderHandoff) {
+      Nexus.UI.Screens.renderHandoff(state);
     }
-    var owned = Nexus.playerZones(state, player.id).length;
-    var factories = Nexus.playerFactoryZones(state, player.id).length;
-    document.getElementById("handoff-player").textContent = player.name + " ist dran";
-    var notices = player.pendingNotices || [];
-    var noticeLine = notices.length ? notices.join(" ") + " " : "";
-    if (state.tradeSession && state.tradeSession.phase === "to_partner") {
-      document.getElementById("handoff-hint").textContent =
-        noticeLine + "Ein Handel wartet. Menge und Kasse stehen offen.";
-    } else if (state.tradeSession && state.tradeSession.phase === "to_owner") {
-      document.getElementById("handoff-hint").textContent =
-        noticeLine + "Der Handel ist beantwortet. Weiter im Zug.";
-    } else {
-      document.getElementById("handoff-hint").textContent =
-        noticeLine +
-        (owned === 0
-          ? "Noch keine Felder. Die Produktion fällt aus."
-          : factories === 0
-            ? "Das Kontrollbüro liefert, danach das gratis Feld."
-            : "Produktion startet, sobald du weitergehst.");
-    }
-    document.getElementById("btn-handoff-ok").textContent = player.name + " ist dran";
     if (shell.hidden || !shell.classList.contains("is-open")) {
       openModal(shell);
     }
@@ -2866,43 +2700,17 @@ window.Nexus = window.Nexus || {};
       setDigitGroup(daysEl, daysLeft, false);
     }
     var karma = player.karma || 0;
-    var karmaChanged =
-      !lastResourceSnapshot || lastPlayerId !== player.id || lastResourceSnapshot.__karma !== karma;
-    var karmaEl = document.getElementById("stat-karma") || document.getElementById("stat-risk");
-    setDigitGroup(karmaEl, (karma > 0 ? "+" : "") + karma, karmaChanged);
-    var karmaMeter = document.getElementById("karma-meter") || document.getElementById("risk-meter");
-    if (karmaMeter) {
-      karmaMeter.style.setProperty("--karma", karma);
-    }
-    var karmaPill = document.getElementById("karma-pill") || document.getElementById("risk-pill");
-    var karmaCause = document.getElementById("karma-cause") || document.getElementById("risk-cause");
-    var karmaGateEl = document.getElementById("karma-gate") || document.getElementById("risk-gate");
-    if (karmaCause) {
-      karmaCause.textContent =
-        Math.abs(karma) >= 5
-          ? "Extrem"
-          : Math.abs(karma) >= 4
-            ? "Event sicher"
-            : Math.abs(karma) >= 2
-              ? "Event möglich"
-              : "neutral";
-      karmaCause.hidden = false;
-    }
-    if (karmaGateEl) {
-      karmaGateEl.textContent = "−5…+5";
-    }
-    if (karmaPill) {
-      karmaPill.classList.toggle("is-karma-low", karma <= -2 && karma > -5);
-      karmaPill.classList.toggle("is-karma-high", karma >= 2 && karma < 5);
-      karmaPill.classList.toggle("is-karma-extreme", Math.abs(karma) >= 5);
-      var tip =
-        "Karma " +
-        (karma > 0 ? "+" : "") +
-        karma +
-        ". Bei ±2/±3/±4 steigt die Chance auf ein Karma-Ereignis zu Zugbeginn. Tiebreak am Limit.";
-      karmaPill.title = tip;
-      karmaPill.setAttribute("data-help-title", "Karma " + ((karma > 0 ? "+" : "") + karma));
-      karmaPill.setAttribute("data-help", tip);
+    if (Nexus.UI && Nexus.UI.Karma && Nexus.UI.Karma.render) {
+      Nexus.UI.Karma.render(state);
+    } else {
+      var karmaChanged =
+        !lastResourceSnapshot || lastPlayerId !== player.id || lastResourceSnapshot.__karma !== karma;
+      var karmaEl = document.getElementById("stat-karma") || document.getElementById("stat-risk");
+      setDigitGroup(karmaEl, (karma > 0 ? "+" : "") + karma, karmaChanged);
+      var karmaMeter = document.getElementById("karma-meter") || document.getElementById("risk-meter");
+      if (karmaMeter) {
+        karmaMeter.style.setProperty("--karma", karma);
+      }
     }
     lastResourceSnapshot = Object.assign({}, player.resources);
     lastResourceSnapshot.__karma = karma;
@@ -3174,7 +2982,6 @@ window.Nexus = window.Nexus || {};
       }
       if (isHome) {
         art = artHome(cx, cy, sy, rand, level, gizmos);
-        overlay += homeDevicePips(owner, cx, cy + sy * 0.46);
       } else if (use === "residential") {
         art = artResidential(cx, cy, sy, rand, level, gizmos);
       } else if (use === "energy-solar") {
@@ -3679,7 +3486,9 @@ window.Nexus = window.Nexus || {};
     var tradeBtn = document.getElementById("btn-trade");
     if (tradeBtn) {
       tradeBtn.disabled = state.turnPhase !== "build";
-      tradeBtn.title = tradeBtn.disabled ? "Handel erst in der Bauphase." : "Menge anbieten. Der andere sagt ja oder nein.";
+      tradeBtn.title = tradeBtn.disabled
+        ? "Markt erst in der Bauphase."
+        : "Markt: Stall-Angebote setzen oder annehmen (max. 2/Zug).";
     }
 
     /* Dauer-Coach raus — Idle-Vorschläge setzt main.js. */
@@ -3863,67 +3672,16 @@ window.Nexus = window.Nexus || {};
       }
     }
 
-    var visibleDevices = Nexus.DEVICES;
     var canBuildDevices = state.turnPhase === "build" && !Nexus.isHotSeatShield(state);
-
-    list.innerHTML = visibleDevices
-      .map(function (device) {
-      var mode = player.devices[device.id];
-      var buyable = canBuildDevices && Nexus.canBuyDevice(state, device.id);
-      var classes = ["room", "t-tt-wrap"];
-      if (mode === "cloud") {
-        classes.push("is-cloud");
-      }
-      if (mode === "local") {
-        classes.push("is-local");
-      }
-      if (!mode) {
-        classes.push("is-empty");
-      }
-      if (buyable) {
-        classes.push("is-buyable");
-      }
-      if (inspected === device.id) {
-        classes.push("is-open");
-      }
-      return (
-        '<button type="button" class="' +
-        classes.join(" ") +
-        '" data-device="' +
-        device.id +
-        '" aria-label="' +
-        device.name +
-        '">' +
-        '<span class="room-icon">' +
-        Nexus.DEVICE_ICONS[device.id] +
-        "</span>" +
-        (mode
-          ? '<span class="mode-badge t-icon-swap" data-state="' +
-            (mode === "cloud" ? "a" : "b") +
-            '"><span class="t-icon" data-icon="a">' +
-            Nexus.MODE_ICONS.cloud +
-            '</span><span class="t-icon" data-icon="b">' +
-            Nexus.MODE_ICONS.local +
-            "</span></span>"
-          : "") +
-        (buyable ? '<span class="buy-dot"></span>' : "") +
-        (device.metrics && device.metrics.length
-          ? '<span class="special-tag">' +
-            device.metrics
-              .map(function (m) {
-                var pt = Nexus.ROLE_POINT_TYPES && Nexus.ROLE_POINT_TYPES[m];
-                return (pt && pt.short) || (Nexus.SCORE_LABELS && Nexus.SCORE_LABELS[m]) || m;
-              })
-              .join("·") +
-            "</span>"
-          : "") +
-        '<span class="t-tt" role="tooltip">' +
-        device.shortName +
-        "</span>" +
-        "</button>"
-      );
-    })
-      .join("");
+    if (Nexus.UI && Nexus.UI.Devices && Nexus.UI.Devices.renderPathBoard) {
+      Nexus.UI.Devices.renderPathBoard(state, ui, {
+        host: list,
+        canBuild: canBuildDevices,
+        inspected: inspected
+      });
+    } else {
+      list.innerHTML = "";
+    }
 
     var standardsBar = document.getElementById("standards-bar");
     if (standardsBar) {
@@ -3955,7 +3713,7 @@ window.Nexus = window.Nexus || {};
     }
     var homeKicker = document.querySelector("#home-modal .modal-kicker");
     if (homeKicker) {
-      homeKicker.textContent = "Kontrollbüro";
+      homeKicker.textContent = "Kontrollbüro Speeshain";
     }
     var homeUpWrap = document.getElementById("home-upgrade-wrap");
     if (homeUpWrap) {
@@ -4310,7 +4068,7 @@ window.Nexus = window.Nexus || {};
             "<p><b>Fabrik:</b> Geld + Wohn-Nachbarn · <b>Unternehmen:</b> Aufbau 1→3→5, Reife 5→3→1 je Stück.</p>";
         } else if (pendingType === "server" || pendingType === "residential") {
           impactEl.innerHTML =
-            "<p>Datenfelder erzeugen Bandbreite ohne Datenzentrum. Wohnen = Image, Serverfarm = Finanz.</p>";
+            "<p>Datenfelder erzeugen Bandbreite ohne Datenzentrum. Wohnen = Sozial, Serverfarm = Finanz.</p>";
         } else {
           impactEl.innerHTML =
             "<p>Vor- und Nachteile stehen auf den Kacheln. Ausbau später macht das Gebäude größer und den Ertrag höher.</p>";
@@ -4534,6 +4292,13 @@ window.Nexus = window.Nexus || {};
 
   function renderEventModal(state, ui) {
     var shell = document.getElementById("event-modal");
+    if (Nexus.UI && Nexus.UI.Events && Nexus.UI.Events.render) {
+      if (shell && !shell.hidden) {
+        hideModalNow(shell);
+      }
+      Nexus.UI.Events.render(state, ui);
+      return;
+    }
     var player = Nexus.currentPlayer(state);
     var event = player && player.pendingEvent;
     var shouldOpen = state.turnPhase === "event" && event;
@@ -4662,66 +4427,9 @@ window.Nexus = window.Nexus || {};
     if (!state.finalScores) {
       return;
     }
-    var best = state.finalScores.reduce(function (max, entry) {
-      return entry.totalPercent > max ? entry.totalPercent : max;
-    }, -Infinity);
-    var winner = state.players.filter(function (p) {
-      return p.id === state.winnerId;
-    })[0];
-    var title = document.getElementById("end-screen-title");
-    var reason = document.getElementById("end-screen-reason");
-    if (title) {
-      title.textContent =
-        state.winReason === "instant" ? "Sofortsieg!" : "Spiel beendet";
+    if (Nexus.UI && Nexus.UI.Screens && Nexus.UI.Screens.renderEnd) {
+      Nexus.UI.Screens.renderEnd(state, ui);
     }
-    if (reason) {
-      reason.textContent = winner
-        ? state.winReason === "instant"
-          ? winner.name + " hat 10 Siegpunkte der eigenen Metrik erreicht."
-          : winner.name +
-            " führt bei den eigenen Siegpunkten" +
-            (best != null ? " (" + best + ")" : "") +
-            (state.winReason === "fallback" ? " · Tiebreak Karma/Reihenfolge." : ".")
-        : "";
-    }
-    document.getElementById("score-players").innerHTML = state.finalScores
-      .map(function (entry) {
-        var player = state.players.filter(function (p) {
-          return p.id === entry.playerId;
-        })[0];
-        var role = Nexus.ROLES_BY_ID[player.roleId];
-        var isWinner = entry.playerId === state.winnerId;
-        var redactScores = !!(ui && ui.tutorialRedact);
-        var goalsHtml = redactScores
-          ? "<span>Unterziele in der Übung verdeckt</span>"
-          : entry.subGoals
-              .map(function (goal) {
-                return "<span>" + goal.label + " <b>" + goal.currentPercent + "%</b></span>";
-              })
-              .join("");
-        return (
-          '<div class="score-player' +
-          (isWinner ? " is-winner" : "") +
-          '" style="--player-color:' +
-          playerColor(player) +
-          '">' +
-          '<div class="score-player-head"><span><span class="dot"></span>' +
-          entry.playerName +
-          " · " +
-          (role ? role.alignment : "") +
-          "</span><span>" +
-          (isWinner ? "🏆 " : "") +
-          entry.totalPercent +
-          "%</span></div>" +
-          '<p class="score-role-name">' +
-          (redactScores ? "Versprechen verdeckt" : role ? role.name : "") +
-          "</p>" +
-          '<div class="score-player-rows">' +
-          goalsHtml +
-          "</div></div>"
-        );
-      })
-      .join("");
     if (shell.hidden || !shell.classList.contains("is-open")) {
       openModal(shell);
     }
@@ -4729,214 +4437,19 @@ window.Nexus = window.Nexus || {};
 
   function renderTradeModal(state, ui) {
     var shell = document.getElementById("trade-modal");
-    var open = !!(ui && ui.tradeOpen && state.turnPhase === "build");
-    if (!open) {
-      if (shell && !shell.hidden) {
-        closeModal(shell);
-      }
-      return;
+    /* Partner-Trade ersetzt durch Stall-Markt — Modal bleibt im DOM, öffnet nie. */
+    if (ui) {
+      ui.tradeOpen = false;
     }
-    var player = Nexus.currentPlayer(state);
-    var pick = ui.tradePick || { partnerId: null, giveKey: null, giveAmount: 1, wantKey: null, wantAmount: 1 };
-    pick.giveAmount = pick.giveAmount || 1;
-    pick.wantAmount = pick.wantAmount || 1;
-    function walletLine(person) {
-      if (!person) {
-        return "";
-      }
-      return (
-        person.name +
-        " " +
-        (person.resources.energy || 0) +
-        " Energie, " +
-        (person.resources.money || 0) +
-        " Geld, " +
-        (person.resources.bandwidth || 0) +
-        " Bandbreite"
-      );
-    }
-    var hint = walletLine(player) + ".";
-    var offer = null;
-    if (pick.partnerId && pick.giveKey && pick.wantKey) {
-      offer = Nexus.getTradeOffer(
-        state,
-        pick.partnerId,
-        pick.giveKey,
-        pick.giveAmount,
-        pick.wantKey,
-        pick.wantAmount
-      );
-      if (!offer.allowed) {
-        hint = tradeReasonText(offer.reason);
-      } else {
-        var bits = [];
-        var partner = state.players.filter(function (p) {
-          return p.id === pick.partnerId;
-        })[0];
-        bits.push(
-          "Du gibst " +
-            offer.giveCost +
-            " " +
-            Nexus.RESOURCE_SHORT[pick.giveKey] +
-            ", du bekommst " +
-            offer.wantGain +
-            " " +
-            Nexus.RESOURCE_SHORT[pick.wantKey] +
-            ". " +
-            walletLine(player) +
-            ". " +
-            walletLine(partner) +
-            "."
-        );
-        hint = bits.join(" ");
-      }
-    }
-    document.getElementById("trade-hint").textContent = hint;
-    document.getElementById("trade-partners").innerHTML = state.players
-      .filter(function (p) {
-        return p.id !== player.id;
-      })
-      .map(function (p) {
-        return (
-          '<button type="button" class="btn setup-choice' +
-          (pick.partnerId === p.id ? " is-selected" : "") +
-          '" data-partner="' +
-          p.id +
-          '">' +
-          p.name +
-          " · " +
-          (p.resources.energy || 0) +
-          " Energie, " +
-          (p.resources.money || 0) +
-          " Geld, " +
-          (p.resources.bandwidth || 0) +
-          " Bandbreite</button>"
-        );
-      })
-      .join("");
-    function resourceButtons(selectedKey, dataAttr) {
-      return Nexus.RESOURCE_KEYS.map(function (key) {
-        var shortLabel =
-          (Nexus.RESOURCE_SHORT && Nexus.RESOURCE_SHORT[key]) ||
-          (Nexus.RESOURCE_LABELS && Nexus.RESOURCE_LABELS[key]) ||
-          key;
-        return (
-          '<button type="button" class="tile-pick chip-' +
-          key +
-          (selectedKey === key ? " is-selected" : "") +
-          '" data-' +
-          dataAttr +
-          '="' +
-          key +
-          '">' +
-          (Nexus.RESOURCE_ICONS[key] || "") +
-          "<small>" +
-          shortLabel +
-          "</small></button>"
-        );
-      }).join("");
-    }
-    document.getElementById("trade-give").innerHTML = resourceButtons(pick.giveKey, "give");
-    document.getElementById("trade-want").innerHTML = resourceButtons(pick.wantKey, "want");
-    var giveAmt = document.getElementById("trade-give-amount");
-    var wantAmt = document.getElementById("trade-want-amount");
-    if (giveAmt) {
-      giveAmt.value = String(pick.giveAmount);
-    }
-    if (wantAmt) {
-      wantAmt.value = String(pick.wantAmount);
-    }
-    var impact = document.getElementById("trade-impact");
-    if (impact) {
-      if (offer && offer.allowed) {
-        impact.innerHTML =
-          '<span class="pick-pro">bei Annahme: +' +
-          offer.wantGain +
-          " " +
-          Nexus.RESOURCE_SHORT[pick.wantKey] +
-          "</span> " +
-          '<span class="pick-con">−' +
-          offer.giveCost +
-          " " +
-          Nexus.RESOURCE_SHORT[pick.giveKey] +
-          "</span>";
-      } else {
-        impact.innerHTML = '<span class="pick-con">Noch kein gültiges Angebot</span>';
-      }
-    }
-    var confirm = document.getElementById("btn-trade-confirm");
-    var interrupt = document.getElementById("btn-trade-interrupt");
-    var lastOffer = (state.tradeOffers || []).filter(function (item) {
-      return item.status === "pending" && item.fromId === player.id;
-    }).slice(-1)[0];
-    if (confirm) {
-      confirm.disabled = !(offer && offer.allowed);
-      confirm.textContent = "Angebot senden";
-    }
-    if (interrupt) {
-      interrupt.disabled = !lastOffer;
-      interrupt.hidden = false;
-    }
-    if (shell.hidden || !shell.classList.contains("is-open")) {
-      openModal(shell);
+    if (shell && !shell.hidden) {
+      closeModal(shell);
     }
   }
 
   function renderTradeRespondModal(state, ui) {
     var shell = document.getElementById("trade-respond-modal");
-    if (!shell) {
-      return;
-    }
-    var player = Nexus.currentPlayer(state);
-    var incoming = [];
-    if (player && Nexus.pendingTradeOffersFor) {
-      incoming = Nexus.pendingTradeOffersFor(state, player.id);
-    }
-    var shouldOpen =
-      (state.turnPhase === "trade_respond" && incoming.length) ||
-      (state.turnPhase === "build" && incoming.length && !(ui && ui.tradeOpen) && !(ui && ui.expandSlot));
-    if (!shouldOpen) {
-      if (!shell.hidden) {
-        closeModal(shell);
-      }
-      return;
-    }
-    var offer = incoming[0];
-    var from = state.players.filter(function (p) {
-      return p.id === offer.fromId;
-    })[0];
-    document.getElementById("trade-respond-title").textContent =
-      "Angebot von " + (from ? from.name : "Mitspieler");
-    document.getElementById("trade-respond-body").innerHTML =
-      "<p>Du erhältst <b>" +
-      offer.giveCost +
-      " " +
-      Nexus.RESOURCE_SHORT[offer.giveKey] +
-      "</b> und gibst <b>" +
-      offer.wantAmount +
-      " " +
-      Nexus.RESOURCE_SHORT[offer.wantKey] +
-      "</b>.</p>" +
-      '<p class="expand-impact"><span class="pick-pro">+' +
-      offer.giveCost +
-      " " +
-      Nexus.RESOURCE_SHORT[offer.giveKey] +
-      '</span> <span class="pick-con">−' +
-      offer.wantAmount +
-      " " +
-      Nexus.RESOURCE_SHORT[offer.wantKey] +
-      "</span></p>" +
-      "<p>Wahlversprechen bleiben verdeckt. Nur dieses Angebot ist sichtbar.</p>";
-    var accept = document.getElementById("btn-trade-accept");
-    var decline = document.getElementById("btn-trade-decline");
-    if (accept) {
-      accept.setAttribute("data-offer", offer.id);
-    }
-    if (decline) {
-      decline.setAttribute("data-offer", offer.id);
-    }
-    if (shell.hidden || !shell.classList.contains("is-open")) {
-      openModal(shell);
+    if (shell && !shell.hidden) {
+      closeModal(shell);
     }
   }
 

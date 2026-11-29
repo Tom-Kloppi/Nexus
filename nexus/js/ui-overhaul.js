@@ -352,7 +352,7 @@ window.Nexus = window.Nexus || {};
     menu.innerHTML = "";
     var choices = [
       { mode: "diesel", label: "Diesel", fx: [{ key: "comfort", amount: 1 }], why: "Gibt der Linie +1 Komfort." },
-      { mode: "electric", label: "Elektro", fx: [{ key: "image", amount: 1 }], why: "Gibt +1 Image. Braucht Stromfläche, Ladesäule oder Parkhaus." },
+      { mode: "electric", label: "Elektro", fx: [{ key: "image", amount: 1 }], why: "Gibt +1 Sozial. Braucht Stromfläche, Ladesäule oder Parkhaus." },
       { mode: "renewable", label: "Öko-Linie", fx: [{ key: "environment", amount: 1 }], why: "Gibt +1 Umwelt. Braucht Solar oder Speicher. Halte zählen für Mira." }
     ];
     choices.forEach(function (choice) {
@@ -746,35 +746,54 @@ window.Nexus = window.Nexus || {};
   }
 
   function renderFan(state) {
+    fan.classList.add("nx-project-fan");
     fan.innerHTML = "";
-    var marketLabel = document.createElement("p");
-    marketLabel.className = "akte-fan-label";
-    marketLabel.textContent = "Ausschreibungen";
-    fan.appendChild(marketLabel);
-    var market = state.projectMarket || [];
+    if (state && state.screen === "game") {
+      var marketLabel = document.createElement("p");
+      marketLabel.className = "akte-fan-label nx-rail-label";
+      marketLabel.textContent = "Ausschreibungen";
+      fan.appendChild(marketLabel);
+    }
+    var market = (state && state.projectMarket) || [];
+    var UI = Nexus.UI || {};
+    var projectRow = document.createElement("div");
+    projectRow.className = "nx-project-row";
     market.forEach(function (card, index) {
       var offer = Nexus.Projects ? Nexus.Projects.offer(state, index) : { allowed: false, cost: {}, reason: "" };
       var button = document.createElement("button");
-      button.style.setProperty("--tilt", (index - 1) * 4 + "deg");
-      button.disabled = !offer.allowed || !!state.pendingPressure;
+      button.type = "button";
       var costFx = [];
       Object.keys(offer.cost || {}).forEach(function (key) {
         if (offer.cost[key]) {
           costFx.push({ key: key, amount: -offer.cost[key] });
         }
       });
-      button.className =
-        "project-card dossier-card kind-briefing cat-" + (card.category || "general");
-      button.innerHTML =
-        '<span class="card-kind">' +
-        kindLabel("briefing") +
-        '</span><span class="card-title">' +
-        card.name +
-        '</span><span class="card-cost">' +
-        fxMarkup(costFx) +
-        '</span><span class="card-fx">' +
-        fxMarkup(cardFxList(card)) +
-        "</span>";
+      var effectFx = cardFxList(card);
+      var dimmed = !offer.allowed || !!state.pendingPressure;
+      if (UI.cardShellHtml) {
+        button.className = "nx-card is-briefing" + (dimmed ? " is-dimmed" : "");
+        button.innerHTML =
+          '<span class="nx-card-corner" aria-hidden="true"></span>' +
+          '<span class="nx-card-kind"><span class="nx-card-kind-icon is-briefing"></span>' +
+          (UI.escapeHtml ? UI.escapeHtml(kindLabel("briefing")) : kindLabel("briefing")) +
+          '</span><h3 class="nx-card-title">' +
+          (UI.escapeHtml ? UI.escapeHtml(card.name) : card.name) +
+          "</h3>" +
+          '<div class="nx-card-fx">' +
+          (UI.fxRow ? UI.fxRow(costFx.concat(effectFx)) : fxMarkup(costFx.concat(effectFx))) +
+          "</div>";
+      } else {
+        button.className = "project-card dossier-card kind-briefing";
+        button.innerHTML =
+          '<span class="card-kind">' +
+          kindLabel("briefing") +
+          '</span><span class="card-title">' +
+          card.name +
+          '</span><span class="card-fx">' +
+          fxMarkup(costFx.concat(effectFx)) +
+          "</span>";
+      }
+      button.disabled = dimmed;
       button.setAttribute("data-help-title", card.name);
       button.setAttribute(
         "data-help",
@@ -792,86 +811,27 @@ window.Nexus = window.Nexus || {};
           api.commit(next);
         }
       });
-      fan.appendChild(button);
+      projectRow.appendChild(button);
     });
+    if (market.length) {
+      fan.appendChild(projectRow);
+    }
     if (drawBtn) {
+      drawBtn.classList.add("nx-btn", "is-ghost");
       var drawOffer = Nexus.getInnovationDrawOffer ? Nexus.getInnovationDrawOffer(state) : { allowed: false };
       drawBtn.disabled = !drawOffer.allowed || !!state.pendingPressure;
       drawBtn.title = drawOffer.reason || "Stadtakte ziehen";
-      drawBtn.hidden = Nexus.isHotSeatShield(state) || state.screen !== "game";
+      drawBtn.hidden = Nexus.isHotSeatShield(state) || !state || state.screen !== "game";
+    }
+    if (Nexus.UI && Nexus.UI.Hand && Nexus.UI.Hand.render) {
+      Nexus.UI.Hand.render(state, api.getUi ? api.getUi() : null);
+      if (pressureHost) {
+        pressureHost.hidden = true;
+        pressureHost.innerHTML = "";
+      }
+      return;
     }
     inbox.innerHTML = "";
-    var shield = Nexus.isHotSeatShield(state);
-    var rawHand = shield ? [] : (Nexus.currentPlayer(state) && Nexus.currentPlayer(state).handCards) || [];
-    var catOrder = { green: 0, privacy: 1, mobility: 2, general: 3 };
-    var kindOrder = { briefing: 0, mandate: 1, pressure: 2 };
-    var hand = rawHand
-      .map(function (card, index) {
-        return { card: card, index: index };
-      })
-      .sort(function (a, b) {
-        var ca = catOrder[a.card.category] != null ? catOrder[a.card.category] : 9;
-        var cb = catOrder[b.card.category] != null ? catOrder[b.card.category] : 9;
-        if (ca !== cb) {
-          return ca - cb;
-        }
-        var ka = kindOrder[a.card.kind || "briefing"] != null ? kindOrder[a.card.kind || "briefing"] : 9;
-        var kb = kindOrder[b.card.kind || "briefing"] != null ? kindOrder[b.card.kind || "briefing"] : 9;
-        if (ka !== kb) {
-          return ka - kb;
-        }
-        return a.index - b.index;
-      });
-    var group = document.createElement("div");
-    group.className = "hand-group";
-    hand.forEach(function (entry) {
-      var card = entry.card;
-      var index = entry.index;
-      var button = document.createElement("button");
-      button.type = "button";
-      var kind = card.kind || "briefing";
-      button.className = "uno-card dossier-card kind-" + kind + " cat-" + (card.category || "general");
-      button.style.setProperty("--tilt", "0deg");
-      var meta = "";
-      if (kind === "mandate" && card.mandate && card.mandate.need) {
-        meta =
-          '<span class="card-meta">Ziel: ' +
-          ((card.mandate.need.count || 1) + "×") +
-          "</span>";
-      }
-      button.innerHTML =
-        '<span class="card-kind">' +
-        kindLabel(kind) +
-        '</span><span class="card-title">' +
-        card.name +
-        "</span>" +
-        meta +
-        '<span class="card-fx">' +
-        fxMarkup(cardFxList(card)) +
-        "</span>";
-      button.setAttribute("data-help-title", card.name);
-      button.setAttribute("data-help", card.text || "");
-      button.title = card.text || card.name;
-      button.addEventListener("click", function () {
-        if (api.getState().pendingPressure) {
-          Nexus.Sfx.play("error");
-          return;
-        }
-        if (kind === "pressure") {
-          openPressureTargetPicker(index, card);
-          return;
-        }
-        var next = Nexus.playInnovationCard(api.getState(), index);
-        if (next !== api.getState()) {
-          Nexus.Sfx.play("card");
-          api.commit(next);
-        }
-      });
-      group.appendChild(button);
-    });
-    if (hand.length) {
-      inbox.appendChild(group);
-    }
     renderPressure(state);
   }
 
@@ -1064,6 +1024,20 @@ window.Nexus = window.Nexus || {};
 
   function install(nextApi) {
     api = nextApi;
+    if (Nexus.UI) {
+      if (Nexus.UI.Stall && Nexus.UI.Stall.install) {
+        Nexus.UI.Stall.install(api);
+      }
+      if (Nexus.UI.Hand && Nexus.UI.Hand.install) {
+        Nexus.UI.Hand.install(api);
+      }
+      if (Nexus.UI.Events && Nexus.UI.Events.install) {
+        Nexus.UI.Events.install(api);
+      }
+    }
+    if (Nexus.Overlay && Nexus.Overlay.ensure) {
+      Nexus.Overlay.ensure();
+    }
     menu = el("div", "field-menu");
     menu.hidden = true;
     tip = el("div", "nx-tip");
@@ -1100,21 +1074,15 @@ window.Nexus = window.Nexus || {};
     document.body.appendChild(menu);
     document.body.appendChild(tip);
     document.body.appendChild(guide);
-    var cardsRail = document.getElementById("tray-cards-rail") || document.querySelector(".tray-cards-rail");
-    if (cardsRail) {
-      cardsRail.appendChild(drawBtn);
-      cardsRail.appendChild(fan);
-      cardsRail.appendChild(inbox);
-    } else {
-      var tray = document.querySelector(".tray-grid");
-      if (tray) {
-        tray.insertBefore(fan, tray.firstChild);
-        tray.insertBefore(drawBtn, fan.nextSibling);
-      } else {
-        document.body.appendChild(drawBtn);
-      }
-      document.body.appendChild(inbox);
+    var cardDock = document.getElementById("nx-card-dock");
+    if (!cardDock) {
+      cardDock = el("div", "nx-card-dock");
+      cardDock.id = "nx-card-dock";
+      document.body.appendChild(cardDock);
     }
+    cardDock.appendChild(drawBtn);
+    cardDock.appendChild(fan);
+    cardDock.appendChild(inbox);
     ensurePressureHost();
     var top = document.querySelector(".topbar-row--main");
     if (top) {
@@ -1137,12 +1105,7 @@ window.Nexus = window.Nexus || {};
       );
       dock.insertBefore(tabs, dock.firstChild);
     }
-    var end = document.querySelector(".end-card");
-    if (end) {
-      var evalNode = el("div", "end-eval");
-      evalNode.id = "end-eval";
-      end.insertBefore(evalNode, document.getElementById("btn-restart"));
-    }
+    /* #end-eval liegt fest in index.html */
     if (window.location.search.indexOf("debug") !== -1) {
       debugPanel = el("aside", "debug-panel");
       debugPanel.innerHTML =
@@ -1244,7 +1207,6 @@ window.Nexus = window.Nexus || {};
     });
     document.getElementById("btn-dev-run").addEventListener("click", function () {
       devRun = !devRun;
-      this.classList.toggle("is-selected", devRun);
       this.setAttribute("aria-pressed", devRun ? "true" : "false");
     });
     document.getElementById("setup-beginner").addEventListener("change", function (event) {

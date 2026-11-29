@@ -4,7 +4,7 @@ Nexus.EVENTS = [
   {
     id: "software-update",
     title: "Kritisches Software-Update",
-    text: "Ein Sicherheitspatch steht bereit. Sofort einspielen kostet Bandbreite, Aufschieben erhöht das Risiko.",
+    text: "Im Leitstand von Speeshain liegt ein Sicherheitspatch. Sofort einspielen kostet Daten — aufschieben erhöht das Risiko für den Stadtteil.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -25,7 +25,7 @@ Nexus.EVENTS = [
   {
     id: "power-outage",
     title: "Stromausfall",
-    text: "Das Netz bricht kurz weg. Cloud-Geräte liefern diese Runde keinen Effekt. Lokale Geräte laufen weiter.",
+    text: "Kurz fällt das Netz in Speeshain. Cloud-Geräte liefern diese Runde nichts. Lokale Geräte laufen weiter.",
     auto: true,
     requiresCloudCamera: false,
     choices: [
@@ -40,14 +40,14 @@ Nexus.EVENTS = [
   {
     id: "data-leak",
     title: "Datenleck bei ungesicherter Kamera",
-    text: "Aufnahmen aus der Cloud-Kamera sind nach außen gedrungen. Öffentlich machen oder vertuschen?",
+    text: "Aufnahmen aus einer Cloud-Kamera sind nach außen gedrungen. Die Bürgerinitiative #GGW schaut genau hin — öffentlich machen oder vertuschen?",
     auto: false,
     requiresCloudCamera: true,
     choices: [
       {
         id: "a",
         label: "Vorfall öffentlich machen",
-        summary: "−2 Bandbreite, −3 Risiko, −1 Image",
+        summary: "−2 Bandbreite, −3 Risiko, −1 Sozial",
         effects: { spend: { bandwidth: 2 }, risk: -3, image: -1 }
       },
       {
@@ -61,7 +61,7 @@ Nexus.EVENTS = [
   {
     id: "bandwidth",
     title: "Bandbreiten-Engpass",
-    text: "Das Netz ist überlastet. Du kannst Cloud-Dienste priorisieren oder die Drosselung hinnehmen.",
+    text: "Das Stadnetz ist überlastet. Cloud-Dienste priorisieren oder die Drosselung hinnehmen?",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -82,7 +82,7 @@ Nexus.EVENTS = [
   {
     id: "local-hub-funding",
     title: "Förderprogramm für lokale Hubs",
-    text: "Die Stadt fördert lokale Verarbeitung. Du kannst den Zuschuss annehmen oder eine Innovationskarte ziehen.",
+    text: "Die Stadt fördert lokale Verarbeitung im Pilotprojekt. Zuschuss annehmen oder eine Innovationskarte ziehen?",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -103,7 +103,7 @@ Nexus.EVENTS = [
   {
     id: "green-grant",
     title: "Grüne Innovationsförderung",
-    text: "Ein Energie-Startup bietet eine offene Innovationskarte für nachhaltige Smart-City-Lösungen.",
+    text: "Ein Energie-Startup aus Speeshain bietet eine offene Karte für nachhaltige Lösungen im Testgebiet.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -124,7 +124,7 @@ Nexus.EVENTS = [
   {
     id: "evasion-update",
     title: "Ausweichmanöver-Update",
-    text: "Ein Fahrassistenz-Update zwingt zur Priorität: Insassen oder alle Verkehrsteilnehmer?",
+    text: "Ein Fahrassistenz-Update zwingt zur Priorität: Insassen oder alle Verkehrsteilnehmer in Speeshain?",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -137,7 +137,7 @@ Nexus.EVENTS = [
       {
         id: "b",
         label: "Alle Verkehrsteilnehmer priorisieren",
-        summary: "−1 Umwelt, −1 Risiko, +1 Image",
+        summary: "−1 Umwelt, −1 Risiko, +1 Sozial",
         effects: { environment: -1, risk: -1, image: 1 }
       }
     ]
@@ -145,7 +145,7 @@ Nexus.EVENTS = [
   {
     id: "investor",
     title: "Investoren-Anfrage",
-    text: "Ein Konzern bietet Ressourcen im Tausch gegen mehr Cloud-Abhängigkeit.",
+    text: "Ein Konzern will im Pilotquartier investieren — Ressourcen gegen mehr Cloud-Abhängigkeit.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -168,7 +168,7 @@ Nexus.EVENTS = [
   {
     id: "maintenance",
     title: "Wartungsintervall",
-    text: "Geplante Wartung steht an. Durchführen kostet Energie, Aufschieben erhöht das Risiko.",
+    text: "Geplante Wartung am Kontrollbüro. Durchführen kostet Energie, Aufschieben erhöht das Risiko.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -189,7 +189,7 @@ Nexus.EVENTS = [
   {
     id: "overproduction",
     title: "Überproduktion",
-    text: "Ein Boom im Netz setzt Kapazität frei. Du kannst eine Innovationskarte ziehen oder die Energie puffern.",
+    text: "Ein Boom setzt Kapazität frei. Innovationskarte ziehen oder Energie puffern?",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -210,14 +210,14 @@ Nexus.EVENTS = [
   {
     id: "civic-hearing",
     title: "Bürgeranhörung",
-    text: "Das Quartier diskutiert Transparenz. Offene Daten oder geschützte Profile?",
+    text: "Das Quartier diskutiert Transparenz nach #GGW. Offene Daten oder geschützte Profile?",
     auto: false,
     requiresCloudCamera: false,
     choices: [
       {
         id: "a",
         label: "Daten offenlegen",
-        summary: "+1 Bandbreite, +1 Risiko, +1 Image",
+        summary: "+1 Bandbreite, +1 Risiko, +1 Sozial",
         effects: { bandwidth: 1, risk: 1, image: 1 }
       },
       {
@@ -250,7 +250,7 @@ Nexus.EVENTS = [
   {
     id: "major-breach",
     title: "Großereignis: Datenabfluss",
-    text: "Viele Cloud-Geräte ohne lokale Absicherung. Ein Abfluss trifft das Quartier.",
+    text: "Viele Cloud-Geräte ohne lokale Absicherung. Ein Abfluss trifft Speeshain.",
     cause: "Cyber-Exposition aus Cloud-Geräten und offenen Rechenzentren.",
     counter: "Geräte lokal stellen und das Rechenzentrum schließen.",
     family: "cyber",
@@ -286,7 +286,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Notlinien finanzieren",
-        summary: "−2 Geld, +1 Image",
+        summary: "−2 Geld, +1 Sozial",
         effects: { spend: { money: 2 }, image: 1 }
       },
       {
@@ -300,7 +300,7 @@ Nexus.EVENTS = [
   {
     id: "standard-split",
     title: "Protokoll-Zoff",
-    text: "Zwei Hersteller streiten ums Home-Board. Offen hält Partner, proprietär bringt Geld und Risiko.",
+    text: "Zwei Hersteller streiten ums Home-Board im Testgebiet. Offen hält Partner, proprietär bringt Geld und Risiko.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -321,7 +321,7 @@ Nexus.EVENTS = [
   {
     id: "role-eco-rain",
     title: "Regen-Dilemma (Öko)",
-    text: "Nasser Morgen. Auto wäre bequem, Rad und Bus sind sauberer. Kleine Entscheidung, sichtbare Ökopunkte.",
+    text: "Nasser Morgen in Speeshain. Auto wäre bequem, Rad und Bus sind sauberer — sichtbare Ökopunkte.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -342,7 +342,7 @@ Nexus.EVENTS = [
   {
     id: "role-trust-patch",
     title: "Hacker-Alarm",
-    text: "Ein Scan zeigt Lücken. Sofort patchen kostet Bandbreite und stärkt Verlässlichkeit.",
+    text: "Ein Scan zeigt Lücken im Stadtnetz. Sofort patchen kostet Daten und stärkt Verlässlichkeit.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -384,7 +384,7 @@ Nexus.EVENTS = [
   {
     id: "role-innovation-demo",
     title: "Technik-Demo",
-    text: "Die Presse will eine Zukunftsidee sehen. Linie oder Projekt zeigen = Innovationspunkt.",
+    text: "Die Presse will eine Zukunftsidee für Speeshain sehen. Zeigen = Innovationspunkt.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -397,7 +397,7 @@ Nexus.EVENTS = [
       {
         id: "b",
         label: "Absagen",
-        summary: "−1 Image",
+        summary: "−1 Sozial",
         effects: { image: -1 }
       }
     ]
@@ -405,20 +405,20 @@ Nexus.EVENTS = [
   {
     id: "role-image-hearing",
     title: "Bürgerversammlung",
-    text: "Minderheiten wollen gehört werden. Zuhören stärkt Imagepunkte.",
+    text: "Minderheiten wollen gehört werden. Zuhören stärkt Sozialpunkte — und den Ruf nach #GGW.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
       {
         id: "a",
         label: "Zuhören und einbinden",
-        summary: "+1 Imagepunkt",
+        summary: "+1 Sozialpunkt",
         effects: { pointKey: "image", rolePoints: 1, image: 1 }
       },
       {
         id: "b",
         label: "Übergehen",
-        summary: "−1 Imagepunkt",
+        summary: "−1 Sozialpunkt",
         effects: { pointKey: "image", rolePoints: -1 }
       }
     ]
@@ -426,7 +426,7 @@ Nexus.EVENTS = [
   {
     id: "role-comfort-lanes",
     title: "Spurstreit",
-    text: "Busspur oder mehr Parkraum? Komfort hängt davon ab, wen du bevorzugst.",
+    text: "Busspur oder mehr Parkraum? Komfort hängt davon ab, wen du in Speeshain bevorzugst.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -512,7 +512,7 @@ Nexus.EVENTS = [
   {
     id: "buergerprotest",
     title: "Bürgerprotest",
-    text: "Die Straße ist voll. Unausweichlich: jede Figur verliert einen Rollenpunkt. Zusätzlich gerät die Führende unter Extra-Druck, das Schlusslicht verliert Energie.",
+    text: "Die Straße ist voll — #GGW lässt grüßen. Unausweichlich: jede Figur verliert einen Rollenpunkt. Zusätzlich gerät die Führende unter Extra-Druck, das Schlusslicht verliert Energie.",
     auto: true,
     requiresCloudCamera: false,
     choices: [
@@ -571,7 +571,7 @@ Nexus.EVENTS = [
   {
     id: "lobby-upgrade",
     title: "Bauausschuss",
-    text: "Der Ausschuss will sichtbare Verdichtung. Zwei Ausbauten in drei Tagen — geheim belohnt. Scheiterst du, knallt es am eigenen Stand.",
+    text: "Der Ausschuss will sichtbare Verdichtung im Testgebiet. Zwei Ausbauten in drei Tagen — geheim belohnt. Scheiterst du, knallt es am eigenen Stand.",
     auto: false,
     requiresCloudCamera: false,
     sideDealOnly: true,
@@ -623,7 +623,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Sponsoring annehmen",
-        summary: "1× Elektro-Linie in 3 Tagen → Image-Ressourcen +1 Rollenpunkt",
+        summary: "1× Elektro-Linie in 3 Tagen → Sozial-Ressourcen +1 Rollenpunkt",
         effects: { acceptSideDeal: "lobby-line" }
       },
       {
@@ -721,17 +721,17 @@ Nexus.EVENT_DECK_SPEC = [
 ];
 
 Nexus.EVENT_LESSONS = {
-  "software-update": "Sofort patchen kostet Bandbreite, Warten lässt das Risiko im Netz.",
+  "software-update": "Sofort patchen kostet Daten, Warten lässt das Risiko im Stadtnetz.",
   "power-outage": "Cloud fällt mit dem Netz aus, lokal bleibt der Betrieb stehen.",
-  "data-leak": "Offenlegen schützt Vertrauen, Vertuschen spart Kosten und erhöht das Risiko.",
-  bandwidth: "Priorität hält Cloud am Laufen, Drosseln schont Energie und bremst Dienste.",
+  "data-leak": "Offenlegen schützt Vertrauen nach #GGW, Vertuschen spart Kosten und erhöht das Risiko.",
+  bandwidth: "Priorität hält Cloud am Laufen, Drosseln schont Energie und bremst Dienste in Speeshain.",
   "local-hub-funding": "Förderung verbilligt lokale Technik, die Karte stärkt Innovation statt Betrieb.",
-  "green-grant": "Eine grüne Karte verschiebt den Fortschritt, Ablehnen lässt die Chance liegen.",
+  "green-grant": "Eine grüne Karte verschiebt den Fortschritt im Pilotquartier, Ablehnen lässt die Chance liegen.",
   "evasion-update": "Insassenschutz und Rücksicht auf alle anderen lassen sich nicht gleichzeitig maximieren.",
   investor: "Fremdes Kapital bringt Ressourcen und mehr Abhängigkeit von der Cloud.",
-  maintenance: "Wartung kostet Energie jetzt, Aufschieben wird später teurer im Risiko.",
+  maintenance: "Wartung am Kontrollbüro kostet Energie jetzt, Aufschieben wird später teurer im Risiko.",
   overproduction: "Überschuss kann Innovation oder Speicher füttern, nicht beides.",
-  "civic-hearing": "Offene Daten bringen Image und Angriffsfläche, Schutz senkt das Risiko.",
+  "civic-hearing": "Offene Daten bringen Sozial und Angriffsfläche, Schutz senkt das Risiko.",
   "major-blackout": "Ohne eigene Erzeugung und Speicher fällt die Cloud aus, lokale Geräte nicht.",
   "major-breach": "Viele Cloud-Geräte ohne lokale Sicherung machen einen Abfluss teuer.",
   "major-jam": "Ohne Garagen und E-Taxis stauen sich die Ringe.",
@@ -739,7 +739,7 @@ Nexus.EVENT_LESSONS = {
   skandal: "Anprangern kostet Bandbreite und trifft nur einmal pro Tag. Der letzte Siegpunkt kommt nie aus Kontern.",
   "presse-deal": "Du zahlst mit dem eigenen Stand, um jemanden zurückzuwerfen — kein Abkürzungsweg zum Amt.",
   "field-sabotage": "Ein Tag ohne Ertrag trifft den Plan, zerstört aber keine Felder.",
-  buergerprotest: "Protest trifft alle. Wer führt, spürt mehr Druck; wer hinten liegt, verliert Ressourcen.",
+  buergerprotest: "Protest (#GGW) trifft alle. Wer führt, spürt mehr Druck; wer hinten liegt, verliert Ressourcen.",
   "lobby-solar": "Hinterzimmer: drei Solar in drei Tagen. Erfolg darf siegen, Fail trifft privat.",
   "lobby-trade": "Handel allein gibt keine Siegpunkte — dieser Deal schon.",
   "lobby-upgrade": "Zwei Ausbauten unter der Frist, sonst knallt der eigene Stand.",

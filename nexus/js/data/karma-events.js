@@ -24,7 +24,7 @@ window.Nexus = window.Nexus || {};
       id: "karma-weather-good",
       polarity: "good",
       title: "Sonniges Bürgerwetter",
-      text: "Die Stadt ist gut gelaunt. Spende oder nimm den Image-Schub.",
+      text: "Speeshain ist gut gelaunt. Spende oder nimm den Sozial-Schub.",
       choices: [
         choice("a", "Kleine Spende", "−1 Geld, Karma +1", { spend: { money: 1 }, karma: 1 }),
         choice("b", "Applaus mitnehmen", "+1 Geld", { money: 1 })
@@ -34,7 +34,7 @@ window.Nexus = window.Nexus || {};
       id: "karma-assembly-good",
       polarity: "good",
       title: "Bürgerversammlung",
-      text: "Offene Ohren im Saal. Du kannst Ressourcen teilen oder behalten.",
+      text: "Offene Ohren im Saal — nach #GGW wird genau hingehört. Teilen oder behalten?",
       choices: [
         choice("a", "Zuhören & helfen", "−1 Energie, Karma +1", { spend: { energy: 1 }, karma: 1 }),
         choice("b", "Kurz erscheinen", "+1 Daten", { bandwidth: 1 })
@@ -54,7 +54,7 @@ window.Nexus = window.Nexus || {};
       id: "karma-scandal-rumor",
       polarity: "bad",
       title: "Gerüchteküche",
-      text: "Halbwahrheiten kursieren. Klarstellen kostet, Schweigen schadet dem Karma.",
+      text: "Halbwahrheiten kursieren in Speeshain. Klarstellen kostet, Schweigen schadet dem Karma.",
       choices: [
         choice("a", "Klarstellen", "−2 Daten", { spend: { bandwidth: 2 } }),
         choice("b", "Ignorieren", "Karma −1", { karma: -1 })
@@ -206,7 +206,7 @@ window.Nexus = window.Nexus || {};
         id: "thomas-fest",
         polarity: "good",
         title: "Nachbarschaftsfest",
-        text: "Ein Fest stärkt das Image.",
+        text: "Ein Fest stärkt das Sozialprofil.",
         choices: [
           choice("a", "Fest finanzieren", "−2 Geld, Karma +1", { spend: { money: 2 }, karma: 1 }),
           choice("b", "Nur erscheinen", "+1 Energie", { energy: 1 })

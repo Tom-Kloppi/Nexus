@@ -857,6 +857,14 @@ window.Nexus = window.Nexus || {};
       offer.reason = "Benötigt Zone: " + (ZONE_TYPES[device.requiresZoneType] || {}).label + ".";
       return offer;
     }
+    if (Nexus.isDevicePathUnlocked && !Nexus.isDevicePathUnlocked(player, deviceId)) {
+      var prereqId = Nexus.devicePathPrerequisite ? Nexus.devicePathPrerequisite(deviceId) : null;
+      var prereq = prereqId && Nexus.DEVICES_BY_ID[prereqId];
+      offer.reason = prereq
+        ? "Pfad: zuerst " + (prereq.shortName || prereq.name) + " bauen."
+        : "Pfad noch gesperrt.";
+      return offer;
+    }
     if (device.localOnly && mode === "cloud") {
       offer.reason = "Nur lokal verfügbar.";
       return offer;
@@ -1701,7 +1709,7 @@ window.Nexus = window.Nexus || {};
     });
   }
 
-  /* Einmal pro Zug: neben fremdem Feld → +1 Image, Nachbar +1 Risiko. */
+  /* Einmal pro Zug: neben fremdem Feld → +1 Sozial, Nachbar +1 Risiko. */
   function applyNeighborhoodPressure(state, builderId, q, r) {
     var builder = null;
     (state.players || []).forEach(function (p) {
@@ -1756,7 +1764,7 @@ window.Nexus = window.Nexus || {};
     next.log = addLog(
       next,
       builder.name,
-      "Nachbarschaftsdruck: +1 Image · benachbarte Stadt +1 Risiko."
+      "Nachbarschaftsdruck: +1 Sozial · benachbarte Stadt +1 Risiko."
     );
     if (Nexus.Risk) {
       next = Nexus.Risk.syncState(next, { decay: false });
@@ -4167,7 +4175,7 @@ window.Nexus = window.Nexus || {};
       return null;
     }
     if (side.kind === "sp") {
-      return { kind: "sp", amount: Math.floor(side.amount) };
+      return { kind: "sp", amount: 1 };
     }
     var resource = side.resource || side.key;
     if (KEYS.indexOf(resource) === -1) {
@@ -4278,6 +4286,9 @@ window.Nexus = window.Nexus || {};
     }
     var nextSeller = payStallSide(seller, slot.give);
     nextSeller = gainStallSide(nextSeller, slot.want);
+    var clearedSlots = (nextSeller.stallSlots || emptyStallSlots()).slice();
+    clearedSlots[slotIndex] = null;
+    nextSeller = Object.assign({}, nextSeller, { stallSlots: clearedSlots });
     var nextBuyer = payStallSide(buyer, slot.want);
     nextBuyer = gainStallSide(nextBuyer, slot.give);
     nextBuyer = Object.assign({}, nextBuyer, {
@@ -5362,6 +5373,18 @@ window.Nexus = window.Nexus || {};
     state = Nexus.clearStallSlot(state, 0);
     if (state.players[0].stallSlots[0] !== null) {
       throw new Error("clearStallSlot");
+    }
+    state = Nexus.setStallSlot(state, 0, {
+      give: { kind: "resource", resource: "energy", amount: 1 },
+      want: { kind: "resource", resource: "money", amount: 1 }
+    });
+    state = Object.assign({}, state, { currentPlayerIndex: 1 });
+    state = Nexus.acceptStall(state, state.players[0].id, 0);
+    if (state.players[0].stallSlots[0] !== null) {
+      throw new Error("acceptStall should clear slot");
+    }
+    if ((state.players[1].stallAcceptsThisTurn || 0) < 1) {
+      throw new Error("acceptStall count");
     }
     if (
       !Nexus.KARMA_GENERIC_EVENTS ||

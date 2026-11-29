@@ -4,6 +4,14 @@ Neueste Welle zuerst. Das ist die **Geschichte** des spielbaren Stands — nicht
 
 Neue spielbare Welle: hier einen Block anlegen (Datum, Branch, Warum, Regeln, Grafik). DESIGN nur ändern, wenn sich der Vertrag ändert.
 
+## Leitstand-Geräte-Pfade (2026-11-28)
+
+**Warum.** Cloud vs. lokal wirkte wie „immer das Günstigere“; Konzept und Playtest wollten lesbare Folgen und einen roten Faden am Kontrollbüro.
+
+**Regeln.** Drei Pfade aus den bestehenden 9 Geräten (Wohnklima / Sicherheit / Mobilität·Stadt): Stufe n braucht Stufe n−1. Cloud = Daten-Upkeep + Karma-Risiko; Lokal = teurer, kein Upkeep. Alle Geräte bleiben öffentlich. Vertrag: DESIGN „Geräte / Leitstand“.
+
+**UI.** Geräte-Modal als Vollflächen-Leitstand mit Pfad-Spalten, Cloud/Lokal-Buttons und Prognose-Zeile. Speeshain-Copy. Anleitung angepasst.
+
 ## Grafik-Presets Niedrig / Mittel / Hoch (2026-11-24)
 
 **Warum.** Das Grafik-Menü mit Auto/Minimal…Ultra plus Toggles war zu breit; Schatten brachten kaum Nutzen.

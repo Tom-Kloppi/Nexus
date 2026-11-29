@@ -10,11 +10,12 @@ Anleitung für Coding-Agents. Workflow: [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WO
 4. **Geschichte / Wellen:** [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
 5. **Ownership-Phasen:** [`docs/AGENT_PLAN.md`](docs/AGENT_PLAN.md).
 6. **Figuren-Labels:** [`docs/CAST_22_9.md`](docs/CAST_22_9.md) — kein zweiter Vertrag.
-7. **Playtest-Briefing:** [`docs/PLAYTEST_AENDERUNGSLISTE.md`](docs/PLAYTEST_AENDERUNGSLISTE.md) — Teaser/Todo, nicht über DESIGN.
-8. **Concept-Review:** [`docs/UPDATE_CONCEPT.md`](docs/UPDATE_CONCEPT.md) — Begründung; Grafik-Nachzüge (Kanten-Straßen, Verkehr = Gebäude, später WebGL) nicht ausspielen.
-9. Motion-Skills (`.agents/skills/`) nur bei Animations-Aufgaben.
+7. **Flavor / Spielerklärung:** [`docs/KONZEPTPAPIER.md`](docs/KONZEPTPAPIER.md) — Speeshain, Setup-/Event-/Sieg-Copy; PDF unter `docs/concepts/` nur bei Bedarf. **Nicht über DESIGN.**
+8. **Playtest-Briefing:** [`docs/PLAYTEST_AENDERUNGSLISTE.md`](docs/PLAYTEST_AENDERUNGSLISTE.md) — Teaser/Todo, nicht über DESIGN.
+9. **Concept-Review:** [`docs/UPDATE_CONCEPT.md`](docs/UPDATE_CONCEPT.md) — Begründung; Grafik-Nachzüge (Kanten-Straßen, Verkehr = Gebäude, später WebGL) nicht ausspielen.
+10. Motion-Skills (`.agents/skills/`) nur bei Animations-Aufgaben.
 
-Nicht laden: PDFs unter `docs/concepts/` außer der Auftrag es verlangt.
+Nicht laden: PDFs unter `docs/concepts/` außer Copy/Layout aus dem Konzeptpapier verlangt — dann zuerst `docs/KONZEPTPAPIER.md`.
 
 ## Was das ist
 

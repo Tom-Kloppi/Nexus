@@ -10,7 +10,7 @@ Quelle: Charakter-PDF *Überarbeiteter Entwurf Charaktere (22.9.26)*. **Vertrag 
 | Isabella Roth (PPP) | `privacy` | Datenfestung | Sicherheit | Verlässlichkeit |
 | Maria Hinterberger (Wnd) | `investor` | Dealmacherin | Wirtschaft | Finanzpunkte |
 | Jürgen Weiß (PdZ) | `visionary` | Morgenstadt | Zukunft | Innovationspunkte |
-| Thomas Smurf | `networker` | Querverkehr | Image | Imagepunkte |
+| Thomas Smurf | `networker` | Querverkehr | Sozial | Sozialpunkte |
 | Heinz Kohle (AfAP) | `controller` | Komfortzone | Komfort | Komfortpunkte |
 
 Partei-Kürzel liegen als `party` / `character` auf dem Rollenobjekt (nur Reveal, nicht Turn-Chip).

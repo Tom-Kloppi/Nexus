@@ -1,7 +1,7 @@
 window.Nexus = window.Nexus || {};
 
 /* Schritttexte der Anleitung. Ablauf und Spotlight: main.js / render.js.
-   Lore: Graulstedde / #GGW — angepasst an sichtbare Rollen (kein Geheimhaltungsschild). */
+   Lore: Speeshain / #GGW — docs/KONZEPTPAPIER.md (kein Geheimhaltungsschild). */
 Nexus.TUTORIAL_SECTIONS = [
   { id: "story", title: "Geschichte" },
   { id: "setup", title: "Start" },
@@ -9,26 +9,26 @@ Nexus.TUTORIAL_SECTIONS = [
   { id: "district", title: "Distrikt & Ziele" },
   { id: "actions", title: "Zug & Karten" },
   { id: "build", title: "Bauen & Geräte" },
-  { id: "trade", title: "Handel & Ereignisse" },
+  { id: "trade", title: "Markt & Ereignisse" },
   { id: "hotseat", title: "Übergabe & Ende" }
 ];
 
 Nexus.TUTORIAL_STEPS = [
   {
-    id: "story-graulstedde",
+    id: "story-speeshain",
     section: "story",
     scene: "setup",
     target: "#setup-title",
-    title: "Graulstedde braucht Wechsel",
-    body: "Nach langer Amtszeit von Bürgermeister Günter Grotte-Wabenbauer startete #GünterGehWeg. Die Stadt wählt ein Pilotprojekt: Kandidatinnen und Kandidaten beweisen in zugelosten Stadtteilen, dass Wahlversprechen auch umgesetzt werden — Wohnen, Energie, Netze, Sicherheit und Alltag."
+    title: "Speeshain braucht Wechsel",
+    body: "Nach einer langen Amtszeit von Bürgermeister Günter Grottgrüber wurde #GünterGehWeg (#GGW) gestartet. Nun braucht Speeshain einen Tapetenwechsel: Ihr beweist in zugelosten Stadtteilen, dass Wahlversprechen auch aktiv umgesetzt werden."
   },
   {
     id: "story-coop",
     section: "story",
     scene: "setup",
     target: "#setup-screen .setup-lede",
-    title: "Diskurs am einen Tisch",
-    body: "Ihr teilt euch ein Gerät (Hot-Seat). Die Grundwerte unterscheiden sich, aber die Stadt braucht Kompromisse: handeln, Linien teilen, Risiken senken. Am Tisch sind Rolle, Ziele und Kasse sichtbar — damit Anfänger mitlernen können, nicht hinter Geheimnissen."
+    title: "Diskurs und Kompromiss",
+    body: "Auch wenn sich eure Grundwerte unterscheiden, müsst ihr mit den anderen Kandidatinnen und Kandidaten kooperieren. Am Tisch kennt ihr Parteizugehörigkeit und grobe Versprechen — nicht die genaue Siegstrategie."
   },
   {
     id: "story-win",
@@ -36,39 +36,39 @@ Nexus.TUTORIAL_STEPS = [
     scene: "setup",
     target: "#setup-length",
     title: "Probezeit und Auswertung",
-    body: "In der Probezeit sammelt jede Person Rollenpunkte der eigenen Art. Wer zuerst 10 Punkte nach einem vollen Tag hat, wird Bürgermeister. Sonst entscheiden die verbleibenden Tage: die meisten Punkte — nicht Würfelglück."
+    body: "Jede Runde ist eine Woche (3 oder 4 Monate). Wer zuerst 10 der eigenen Parteipunkte sammelt, hat sich das Stadtoberhaupt erkämpft. Bei Gleichstand entscheiden die Karmapunkte."
   },
   {
     id: "setup-welcome",
     section: "setup",
     scene: "setup",
     target: "#setup-title",
-    title: "Neue Partie",
-    body: "Hier startet jede Partie. Weiter, Zurück und Beenden — oder Pfeil rechts, Enter, Pfeil links und Escape. Inhalt springt zu einem Thema."
+    title: "Willkommen im Pilotprojekt",
+    body: "Zu Beginn wählt ihr, wie viele Personen mitspielen und wie viele Wochen die Probezeit dauert. Jede Runde ist eine Woche. Anschließend werden die Rollen zugelost."
   },
   {
     id: "setup-count",
     section: "setup",
     scene: "setup",
     target: "#setup-player-count",
-    title: "Spielerzahl",
-    body: "Zwei oder drei Personen am selben Gerät. Sechs Charaktere bleiben im Pool — pro Partie werden zufällig so viele Rollen gezogen, wie Personen mitspielen."
+    title: "Personen am Tisch",
+    body: "Zwei oder drei Personen am selben Gerät. Aus dem Pool von sechs Charakteren werden so viele Rollen zugelost, wie Personen mitspielen."
   },
   {
     id: "setup-length",
     section: "setup",
     scene: "setup",
     target: "#setup-length",
-    title: "Spiellänge",
-    body: "Kurz, Standard oder Lang legt die Probezeit in Tagen fest (10 / 14 / 18). Punkte kommen aus Entscheidungen — nicht aus Zufallssiegen."
+    title: "Probezeit",
+    body: "3 Monate (12 Wochen) oder 4 Monate (16 Wochen). Bleibt fokussiert auf eure eigenen Wahlversprechen — nur die eigenen Parteipunkte führen zum Sieg."
   },
   {
     id: "setup-table",
     section: "setup",
     scene: "setup",
     target: "#setup-screen .setup-lede",
-    title: "Was alle sehen",
-    body: "Rollen, Ziele, Kassen und gebaute Geräte sind am Tisch öffentlich. Die Übergabe sagt nur „du bist dran“. So bleibt NEXUS ein Lernspiel, kein Versteckspiel."
+    title: "Rollen und Versprechen",
+    body: "Nach dem Start werden die Rollen zugelost. Am Tisch kennt ihr Parteizugehörigkeit und grobe Wahlversprechen — nicht die genaue Siegstrategie der anderen."
   },
   {
     id: "setup-gear",
@@ -101,8 +101,8 @@ Nexus.TUTORIAL_STEPS = [
     section: "setup",
     scene: "setup",
     target: "#btn-start-game",
-    title: "Partie starten",
-    body: "Startet mit Spielerzahl und Länge. Weiter in der Anleitung öffnet nur einen Übungsdistrikt. Beenden legt ihn weg."
+    title: "Probezeit beginnen",
+    body: "Startet mit Teilnehmendenzahl und Probezeit. Weiter in der Spielerklärung öffnet nur einen Übungsdistrikt. Beenden legt ihn weg."
   },
   {
     id: "hud-round",
@@ -221,7 +221,7 @@ Nexus.TUTORIAL_STEPS = [
     dock: true,
     target: "#goal-panel",
     title: "Stadtwerte vs. Sieg",
-    body: "Image, Komfort, Umwelt und Sicherheit wirken weiter in Risiko und Events. Der Sieg läuft nur über deine Rollenpunkte — die Spurensumme gewinnt nicht."
+    body: "Sozial, Komfort, Umwelt und Sicherheit wirken weiter in Risiko und Events. Der Sieg läuft nur über deine Rollenpunkte — die Spurensumme gewinnt nicht."
   },
   {
     id: "zone",
@@ -245,8 +245,8 @@ Nexus.TUTORIAL_STEPS = [
     section: "actions",
     scene: "build",
     target: "#btn-trade",
-    title: "Handeln",
-    body: "Angebot mit Partner, Ressource und Menge. Beide Kassen sind vorher sichtbar. Getauscht wird erst bei Annahme."
+    title: "Markt",
+    body: "Öffnet den Stall-Markt: drei öffentliche Angebote pro Person. Fremde Annahmen sofort, höchstens zwei pro Zug."
   },
   {
     id: "end-btn",
@@ -277,34 +277,34 @@ Nexus.TUTORIAL_STEPS = [
     section: "build",
     scene: "home",
     target: "#device-list",
-    title: "Geräte",
-    body: "Cloud fällt bei Stromausfall aus und hebt Risiko. Lokal bleibt und stärkt Sicherheit. Alles Gebaute ist auf dem Brett sichtbar."
+    title: "Kontrollbüro: Cloud oder Lokal",
+    body: "Drei Pfade am Leitstand (Wohnklima, Sicherheit, Mobilität/Stadt). Stufe 2 braucht Stufe 1. Cloud = Innovation und Daten-Upkeep; Lokal = Verlässlichkeit ohne Upkeep. Alles Gebaute ist öffentlich."
   },
   {
     id: "device-modes",
     section: "build",
     scene: "home-device",
-    target: "#inspect-card",
+    target: "#device-list",
     title: "Cloud oder lokal",
-    body: "Cloud günstiger, braucht Bandbreite. Lokal teurer, läuft weiter. Jede Wahl braucht sichtbares Feedback am Gebäude."
+    body: "Cloud günstiger, zieht Daten und erhöht Karma-Druck. Lokal teurer, läuft bei Netzausfall weiter. Prognose steht auf der Karte."
   },
   {
     id: "trade-modal",
     section: "trade",
-    scene: "trade",
-    target: "#trade-modal .trade-actions",
-    fallback: "#trade-modal .modal-card",
-    title: "Handelsangebot",
-    body: "Partner, Gabe, Wunsch, Mengen. Angebot senden legt es hin. Abbrechen schließt nur das Fenster."
+    scene: "build",
+    target: "#stall-panel",
+    fallback: "#btn-trade",
+    title: "Stall setzen",
+    body: "Eigene Slots: was du gibst und was du willst (Ressourcen oder 1 Parteipunkt). Angebot bleibt liegen, bis jemand annimmt oder du es löschst."
   },
   {
     id: "trade-respond",
     section: "trade",
-    scene: "trade_respond",
-    target: "#trade-respond-modal .trade-actions",
-    fallback: "#trade-respond-modal .modal-card",
-    title: "Angebot prüfen",
-    body: "Annehmen tauscht 1:1. Ablehnen verwirft. Die getippte Menge ist die Menge — kein Aufpreis."
+    scene: "build",
+    target: "#stall-board",
+    fallback: "#stall-panel",
+    title: "Stall annehmen",
+    body: "Fremde Angebote antippen — Tausch sofort. Max. zwei Annahmen pro Zug. Danach ist der Slot leer."
   },
   {
     id: "event",

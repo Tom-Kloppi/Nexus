@@ -19,6 +19,7 @@ Kein npm/Node/Test-Runner nötig.
 | Was tut der Code? | `docs/GAME.md` |
 | Was hat sich wann geändert? | `docs/CHANGELOG.md` |
 | Wer ist welche Figur? | `docs/CAST_22_9.md` |
+| Flavor / Speeshain / Event-Copy | `docs/KONZEPTPAPIER.md` — kein Vertrag; PDF: `docs/concepts/Nexus_Konzeptpapier_fertig.pdf` |
 | Welche Grafik bewusst fehlt? | `docs/CITY_3D_CUTS.md` |
 | Playtest-Todo/Teaser | `docs/PLAYTEST_AENDERUNGSLISTE.md` — nicht über DESIGN |
 | Warum die Defaults? | `docs/UPDATE_CONCEPT.md` — kein Vertrag |
