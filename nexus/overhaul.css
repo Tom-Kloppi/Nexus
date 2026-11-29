@@ -340,6 +340,9 @@
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 /* Role cover uses nx-screen HUD chrome */
@@ -401,10 +404,14 @@
 }
 
 .role-cover-panel-face .role-avatar-svg,
-.role-cover-panel-face svg {
+.role-cover-panel-face svg,
+.role-cover-panel-face img {
   width: 4.2rem;
   height: 4.2rem;
   border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .role-cover-panel-seat {
