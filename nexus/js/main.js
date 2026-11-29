@@ -366,6 +366,9 @@ window.Nexus = window.Nexus || {};
     }
     var prev = state;
     state = next;
+    if (Nexus.syncCoach) {
+      state = Nexus.syncCoach(state, prev);
+    }
     notePlayerActivity();
     if (state.turnPhase !== "build") {
       ui.expandSlot = null;
@@ -989,7 +992,14 @@ window.Nexus = window.Nexus || {};
 document.getElementById("btn-end-round").addEventListener("click", function () {
     if (!Nexus.canEndTurn(state)) {
       triggerControlShake(document.getElementById("btn-end-round"));
-      Nexus.pushToast("Startcoupon: erst ein Nachbarfeld platzieren.");
+      if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state) && Nexus.currentCoachBeat) {
+        var beat = Nexus.currentCoachBeat(state);
+        if (beat && beat.id !== "end_turn") {
+          Nexus.pushToast(beat.title + ": " + beat.body);
+          return;
+        }
+      }
+      Nexus.pushToast("Lege zuerst dein kostenloses Nachbarfeld. Tippe ein leeres Feld neben deinem Start.");
       return;
     }
     clearHarvestTimer();
@@ -1481,6 +1491,9 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       }
       ui.homeOpen = true;
       ui.inspectedDevice = ui.inspectedDevice || "thermo";
+      if (Nexus.noteCoachUi && Nexus.isPracticeWeek && Nexus.isPracticeWeek(state)) {
+        state = Nexus.noteCoachUi(state, "devices");
+      }
       Nexus.render(state, ui);
     });
   }

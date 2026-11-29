@@ -2377,6 +2377,116 @@ window.Nexus = window.Nexus || {};
     return !isPracticeWeek(state);
   }
 
+  function coachBeats() {
+    return Nexus.COACH_BEATS || [];
+  }
+
+  function currentCoachBeat(state) {
+    if (!isPracticeWeek(state) || !state.coach || !state.coach.active) {
+      return null;
+    }
+    var beats = coachBeats();
+    var index = Math.max(0, Math.min(beats.length - 1, state.coach.beatIndex || 0));
+    return beats[index] || null;
+  }
+
+  function coachHintText(state) {
+    var beat = currentCoachBeat(state);
+    if (!beat) {
+      return "";
+    }
+    return "<b>" + beat.title + "</b> — " + beat.body;
+  }
+
+  function markCoachBeat(state, beatId) {
+    if (!isPracticeWeek(state) || !state.coach || !state.coach.active || !beatId) {
+      return state;
+    }
+    var beats = coachBeats();
+    var done = Object.assign({}, state.coach.doneBeats || {});
+    done[beatId] = true;
+    var index = state.coach.beatIndex || 0;
+    var i;
+    for (i = 0; i < beats.length; i++) {
+      if (!done[beats[i].id]) {
+        index = i;
+        break;
+      }
+      if (i === beats.length - 1) {
+        index = beats.length - 1;
+      }
+    }
+    return Object.assign({}, state, {
+      coach: Object.assign({}, state.coach, { doneBeats: done, beatIndex: index })
+    });
+  }
+
+  function advanceCoachBeat(state) {
+    if (!isPracticeWeek(state) || !state.coach || !state.coach.active) {
+      return state;
+    }
+    var beats = coachBeats();
+    var beat = currentCoachBeat(state);
+    if (beat) {
+      state = markCoachBeat(state, beat.id);
+    }
+    var nextIndex = Math.min(beats.length - 1, (state.coach.beatIndex || 0) + 1);
+    return Object.assign({}, state, {
+      coach: Object.assign({}, state.coach, { beatIndex: nextIndex })
+    });
+  }
+
+  /* Erkennt Fortschritt in der Übungswoche und schaltet Coach-Schritte weiter. */
+  function syncCoach(state, prev) {
+    if (!isPracticeWeek(state) || !state.coach || !state.coach.active) {
+      return state;
+    }
+    prev = prev || {};
+    var next = state;
+    if (prev.turnPhase === "role_reveal" && state.turnPhase !== "role_reveal") {
+      next = markCoachBeat(next, "goal");
+    }
+    if (
+      (prev.turnPhase === "produce" || prev.turnPhase === "spinning") &&
+      state.turnPhase === "build"
+    ) {
+      next = markCoachBeat(next, "harvest");
+    }
+    if ((prev.zones || []).length < (state.zones || []).length) {
+      next = markCoachBeat(next, "expand");
+      next = markCoachBeat(next, "build_menu");
+    }
+    var prevPlayer = prev.players && state.currentPlayerIndex != null ? prev.players[state.currentPlayerIndex] : null;
+    var curPlayer = state.players && state.currentPlayerIndex != null ? state.players[state.currentPlayerIndex] : null;
+    if (prevPlayer && curPlayer) {
+      var prevDevices = JSON.stringify(prevPlayer.devices || {});
+      var curDevices = JSON.stringify(curPlayer.devices || {});
+      if (prevDevices !== curDevices) {
+        next = markCoachBeat(next, "devices");
+      }
+      if (JSON.stringify(prevPlayer.stallSlots || null) !== JSON.stringify(curPlayer.stallSlots || null)) {
+        next = markCoachBeat(next, "market");
+      }
+      if ((prevPlayer.hand || []).length !== (curPlayer.hand || []).length) {
+        next = markCoachBeat(next, "cards");
+      }
+      if ((prevPlayer.activeContract || null) !== (curPlayer.activeContract || null)) {
+        next = markCoachBeat(next, "contracts");
+      }
+    }
+    if ((prev.pendingTransfers || []).length !== (state.pendingTransfers || []).length) {
+      next = markCoachBeat(next, "transfer");
+    }
+    if (prev.currentPlayerIndex === state.currentPlayerIndex && prev.turnPhase === "build" && state.turnPhase === "handoff") {
+      next = markCoachBeat(next, "end_turn");
+    }
+    return next;
+  }
+
+  function noteCoachUi(state, beatId) {
+    return markCoachBeat(state, beatId);
+  }
+
   function startGame(playerCount, gameLengthId, options) {
     options = options || {};
     playerCount = Math.max(C.MIN_PLAYERS, Math.min(C.MAX_PLAYERS, Number(playerCount) || 3));
@@ -3965,7 +4075,17 @@ window.Nexus = window.Nexus || {};
     if (state.pendingPressure) {
       return false;
     }
-    return (player.freeZoneClaims || 0) === 0;
+    if ((player.freeZoneClaims || 0) > 0) {
+      return false;
+    }
+    if (isPracticeWeek(state) && state.coach && state.coach.active) {
+      var beat = currentCoachBeat(state);
+      var done = (state.coach.doneBeats || {}).expand || (state.coach.doneBeats || {}).end_turn;
+      if (beat && beat.id !== "end_turn" && !done) {
+        return false;
+      }
+    }
+    return true;
   }
 
   function canBuyDevice(state, deviceId) {
@@ -4930,6 +5050,12 @@ window.Nexus = window.Nexus || {};
   Nexus.startGame = startGame;
   Nexus.isPracticeWeek = isPracticeWeek;
   Nexus.isScoredWeek = isScoredWeek;
+  Nexus.currentCoachBeat = currentCoachBeat;
+  Nexus.coachHintText = coachHintText;
+  Nexus.advanceCoachBeat = advanceCoachBeat;
+  Nexus.syncCoach = syncCoach;
+  Nexus.noteCoachUi = noteCoachUi;
+  Nexus.markCoachBeat = markCoachBeat;
   Nexus.tutorialView = tutorialView;
   Nexus.acknowledgeRoleReveal = acknowledgeRoleReveal;
   Nexus.acknowledgeHandoff = acknowledgeHandoff;

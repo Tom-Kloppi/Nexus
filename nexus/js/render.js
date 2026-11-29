@@ -3132,20 +3132,26 @@ window.Nexus = window.Nexus || {};
     if (Nexus.isHotSeatShield && Nexus.isHotSeatShield(state)) {
       return "";
     }
+    if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state) && Nexus.coachHintText) {
+      var coachText = Nexus.coachHintText(state);
+      if (coachText && state.turnPhase !== "handoff" && state.turnPhase !== "role_reveal") {
+        return coachText;
+      }
+    }
     if (state.turnPhase === "handoff") {
       return "<b>" + player.name + "</b> tippt weiter, wenn das Gerät da ist.";
     }
     if (state.turnPhase === "trade_respond") {
-      return "Handel prüfen: annehmen oder ablehnen.";
+      return "Handelsangebot prüfen: annehmen oder ablehnen.";
     }
     if (state.turnPhase === "role_reveal") {
-      return "Rollen lesen, dann starten.";
+      return "Lies die Kandidatinnen und Kandidaten, dann startet die Übungswoche.";
     }
     if (state.turnPhase === "event") {
-      return "Ereignis wählen — Vorzeichen stehen auf den Buttons.";
+      return "Wähle eine Option beim Ereignis. Die Buttons sagen, was passiert.";
     }
     if (state.turnPhase === "produce" || state.turnPhase === "spinning") {
-      return "Ernte läuft — kurz warten oder Skip tippen.";
+      return "Deine Felder liefern gerade. Kurz warten oder überspringen.";
     }
     if (state.turnPhase !== "build") {
       return "";
@@ -3175,18 +3181,18 @@ window.Nexus = window.Nexus || {};
       return "Noch ein <b>gratis</b> Nachbarfeld — tippe einen leeren Nachbarn.";
     }
     var path = learnPathStatus(state, player);
-    if (path.early) {
+    if (path.early && (!Nexus.isPracticeWeek || !Nexus.isPracticeWeek(state))) {
       var open = path.steps.filter(function (s) {
         return !s.done;
       })[0];
       if (open && open.id === "expand") {
-        return "Erste Tage · Schritt 1: <b>Nachbarfeld bauen</b> — leeres Feld tippen.";
+        return "Anfang · Schritt 1: Tippe ein leeres Feld neben deinem Startfeld.";
       }
       if (open && open.id === "dc") {
-        return "Erste Tage · Schritt 2: <b>Datenzentrum</b> — sonst bleibt Wohn-Bandbreite 0.";
+        return "Anfang · Schritt 2: Baue etwas mit Daten, damit Wohnfelder liefern.";
       }
       if (open && open.id === "next") {
-        return "Erste Tage · Schritt 3: Später Linie (mit Bahnhof) oder Hinterzimmer — Kern zuerst.";
+        return "Anfang · Schritt 3: Schau in Markt oder Geräte, wenn du magst — dein Ziel zuerst.";
       }
     }
     var pendingXfer = (state.pendingTransfers || []).filter(function (item) {
@@ -4512,6 +4518,9 @@ window.Nexus = window.Nexus || {};
     renderHandoffModal(state);
     renderPublicPlayerModal(state, ui);
     renderEndScreen(state, ui);
+    if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state) && Nexus.showIdleSuggestion) {
+      Nexus.showIdleSuggestion(state);
+    }
   };
 
   function tutorialSheetMode() {
