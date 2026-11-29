@@ -24,7 +24,7 @@ window.Nexus = window.Nexus || {};
       kind: "briefing",
       name: "Grünstrom-Deal",
       category: "green",
-      text: "Langfristig Ökostrom — planbar für den Leitstand.",
+      text: "Langfristig grüner Strom. Gut planbar für dein Startfeld.",
       effects: { energy: 2, money: 1 }
     },
     {
@@ -48,7 +48,7 @@ window.Nexus = window.Nexus || {};
       kind: "briefing",
       name: "Zero-Trust-Zaun",
       category: "privacy",
-      text: "Jeder Zugriff braucht Ausweis. Weniger Cloud-Druck.",
+      text: "Jeder Zugriff braucht einen Ausweis. Weniger laufende Datenkosten.",
       effects: { karma: 1, bandwidth: 1 }
     },
     {
@@ -120,7 +120,7 @@ window.Nexus = window.Nexus || {};
       kind: "briefing",
       name: "Skandal-Notiz",
       category: "general",
-      text: "Heikle Schlagzeile — du verlierst 1 own-SP (min 0) und Karma−1.",
+      text: "Heikle Schlagzeile. Du verlierst 1 Punkt (min. 0) und 1 Karma.",
       effects: { ownSp: -1, karma: -1 }
     },
     {
@@ -237,9 +237,9 @@ window.Nexus = window.Nexus || {};
   });
 
   Nexus.STADT_AKTE_KIND_LABELS = {
-    briefing: "Briefing",
-    mandate: "Mandat",
-    pressure: "Druckstück"
+    briefing: "Hinweis",
+    mandate: "Auftrag",
+    pressure: "Druck"
   };
 
   Nexus.INNOVATION_CARDS = AKTEN.filter(function (card) {

@@ -90,7 +90,7 @@ window.Nexus = window.Nexus || {};
         }
       });
       if (up.length) {
-        parts.push("Upkeep " + up.join(" "));
+        parts.push("Laufende Kosten " + up.join(" "));
       }
     }
     if (tile.karmaOnBuild) {
@@ -253,7 +253,7 @@ window.Nexus = window.Nexus || {};
       {
         wrong_phase: "Nur in der Bauphase.",
         missing_zone: "Feld fehlt.",
-        is_home: "Kontrollbüro nicht übertragbar.",
+        is_home: "Das Startfeld kannst du nicht weitergeben.",
         own_or_empty: "Kein fremdes Feld.",
         already_requested: "Diese Woche schon angefragt.",
         blocked: "Übertragung blockiert.",
@@ -356,7 +356,7 @@ window.Nexus = window.Nexus || {};
           "Abreißen",
           !!down.allowed,
           down.reason || "",
-          "Nur wenn das Netz zum Kontrollbüro verbunden bleibt. Geld zurück: " +
+          "Nur wenn der Weg zum Startfeld verbunden bleibt. Geld zurück: " +
             ((down.refund && down.refund.money) || 0) +
             ".",
           { zoneId: zone.id },

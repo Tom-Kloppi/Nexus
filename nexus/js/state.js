@@ -667,8 +667,8 @@ window.Nexus = window.Nexus || {};
       next,
       player.name,
       success
-        ? "Hinterzimmer-Deal erfüllt: " + deal.title + "."
-        : "Hinterzimmer-Deal geplatzt: " + deal.title + "."
+        ? "Geheimer Auftrag erfüllt: " + deal.title + "."
+        : "Geheimer Auftrag geplatzt: " + deal.title + "."
     );
     next.lastScoreCause = { kind: "sideDeal", label: deal.title };
     return next;
@@ -3436,7 +3436,7 @@ window.Nexus = window.Nexus || {};
       parts.push("+" + moneyGranted + " Geld");
     }
     if (karmaPressure > 0) {
-      parts.push("Cloud-Druck " + karmaPressure);
+      parts.push("Laufende Datenkosten " + karmaPressure);
     }
     if (parts.length === 0) {
       parts.push("keine Geräteeffekte");
@@ -3472,7 +3472,7 @@ window.Nexus = window.Nexus || {};
       var roll = Math.random();
       var chance = Math.min(0.85, 0.15 * pressure);
       if (roll < chance) {
-        next = applyKarma(next, player.id, -1, "Cloud-Druck");
+        next = applyKarma(next, player.id, -1, "Laufende Datenkosten");
         next = replacePlayer(
           next,
           player.id,
@@ -4369,7 +4369,7 @@ window.Nexus = window.Nexus || {};
       return Object.assign({}, player, {
         rolePoints: Math.max(0, (player.rolePoints || 0) - side.amount),
         lastRolePointDelta: -side.amount,
-        lastRolePointReason: "Stall"
+        lastRolePointReason: "Markt"
       });
     }
     var cost = {};
@@ -4386,7 +4386,7 @@ window.Nexus = window.Nexus || {};
       return Object.assign({}, player, {
         rolePoints: nextPts,
         lastRolePointDelta: nextPts - (player.rolePoints || 0),
-        lastRolePointReason: "Stall"
+        lastRolePointReason: "Markt"
       });
     }
     var res = cloneResources(player.resources);
@@ -4457,7 +4457,7 @@ window.Nexus = window.Nexus || {};
     next.log = addLog(
       next,
       buyer.name,
-      "Stall von " +
+      "Markt von " +
         seller.name +
         ": gibt " +
         stallSideLabel(slot.give) +
@@ -4466,7 +4466,7 @@ window.Nexus = window.Nexus || {};
         "."
     );
     if (slot.give.kind === "resource" && slot.want.kind === "resource") {
-      next = applyKarma(next, buyer.id, 1, "Fairer Stall-Tausch");
+      next = applyKarma(next, buyer.id, 1, "Fairer Markttausch");
     }
     if (Nexus.Goals && Nexus.Goals.onStallAccept) {
       var traded = Nexus.Goals.onStallAccept(next, buyer.id);
@@ -5492,7 +5492,7 @@ window.Nexus = window.Nexus || {};
     if (!fallback || fallback.winnerId !== state.players[0].id) {
       throw new Error("fallback own SP");
     }
-    if (ZONE_TYPES.home.label.indexOf("Kontroll") === -1) {
+    if (ZONE_TYPES.home.label.indexOf("Start") === -1) {
       throw new Error("home label");
     }
     if (C.MAX_PLAYERS !== 3 || Nexus.ALL_ROLE_IDS.length !== 6) {

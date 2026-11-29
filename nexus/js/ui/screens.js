@@ -23,9 +23,9 @@ window.Nexus = window.Nexus || {};
     var starter = state.players && state.players[0] ? state.players[0].name : "Spieler 1";
     if (hint) {
       hint.textContent =
-        "Jeder Charakter hat ein eigenes Ziel. Alle am Tisch sehen das. Danach ist " +
+        "Jede Person hat ein eigenes Ziel. Alle am Tisch sehen das. Danach ist " +
         starter +
-        " in der Übungswoche dran.";
+        " in der ersten Übungswoche dran.";
     }
     if (cta) {
       cta.textContent = "Weiter · " + starter;
@@ -62,7 +62,7 @@ window.Nexus = window.Nexus || {};
             esc(personRole.character) +
             "</h3>" +
             '<p class="nx-role-metric"><span class="nx-role-metric-dot" aria-hidden="true"></span>' +
-            esc(personRole.pointLabel || "Siegpunkte") +
+            esc(personRole.pointLabel || "Deine Punkte") +
             " · Ziel " +
             esc(personProgress.target) +
             "</p>" +
@@ -195,7 +195,7 @@ window.Nexus = window.Nexus || {};
 
     if (title) {
       title.textContent =
-        state.winReason === "instant" ? "Wahlversprechen erfüllt" : "Probezeit in Speeshain beendet";
+        state.winReason === "instant" ? "Dein Ziel erfüllt" : "Probezeit in Speeshain vorbei";
     }
     if (reason) {
       reason.textContent = winner
@@ -203,10 +203,10 @@ window.Nexus = window.Nexus || {};
           " · " +
           winner.name +
           (state.winReason === "instant"
-            ? " erreicht 10 Parteipunkte der eigenen Metrik."
+            ? " hat 10 Punkte in der eigenen Kategorie."
             : state.winReason === "fallback"
-              ? " führt bei den eigenen Punkten · Tiebreak Karma."
-              : " führt bei den eigenen Parteipunkten.")
+              ? " hat die meisten Punkte. Gleichstand: Karma entscheidet."
+              : " hat die meisten Punkte in der eigenen Kategorie.")
         : winLine;
     }
 
@@ -224,7 +224,7 @@ window.Nexus = window.Nexus || {};
           esc(winner.name) +
           "</p>" +
           '<p class="nx-winner-metric">' +
-          esc(winnerRole.pointLabel || "Siegpunkte") +
+          esc(winnerRole.pointLabel || "Deine Punkte") +
           " · " +
           esc(Nexus.ownVictoryPoints ? Nexus.ownVictoryPoints(winner) : "") +
           "/10</p>" +
@@ -274,12 +274,12 @@ window.Nexus = window.Nexus || {};
         esc(entry.playerName) +
         (role && !redact ? " · " + esc(role.character) : "") +
         '</span><span class="nx-rank-sp">' +
-        (redact ? "—" : ownSp(entry, player) + " SP") +
+        (redact ? "—" : ownSp(entry, player) + " P") +
         "</span>";
       var body = document.createElement("div");
       body.className = "nx-rank-body";
       if (redact) {
-        body.textContent = "Unterziele in der Übung verdeckt";
+        body.textContent = "Ziele in der Übung verdeckt";
       } else if (entry.subGoals && entry.subGoals.length) {
         body.innerHTML = entry.subGoals
           .map(function (goal) {

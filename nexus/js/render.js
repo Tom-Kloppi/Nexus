@@ -660,7 +660,7 @@ window.Nexus = window.Nexus || {};
     "datacenter-insecure": { key: "datacenter-insecure", label: "Datenzentrum · offen", swatch: "--lu-dcopen-top" },
     "datacenter-secure": { key: "datacenter-secure", label: "Datenzentrum · sicher", swatch: "--lu-dcsafe-top" },
     traffic: { key: "traffic", label: "Verkehrsinfrastruktur", swatch: "--lu-traffic-top" },
-    home: { key: "home", label: "Kontrollbüro", swatch: "--lu-home-top" }
+    home: { key: "home", label: "Startfeld", swatch: "--lu-home-top" }
   };
 
   /* Legende nach Materialfamilie: die Variante liest man am Bau, nicht am Boden */
@@ -669,7 +669,7 @@ window.Nexus = window.Nexus || {};
     { label: "Energie", note: "Solardach · Umspannwerk", top: "--lu-solar-top", side: "--lu-solar-side", glyph: "energy" },
     { label: "Datenzentrum", note: "Halle, Flügel, Kühltürme", top: "--lu-dcopen-top", side: "--lu-dcopen-side", glyph: "data" },
     { label: "Verkehr", note: "Garagen · E-Taxi", top: "--lu-traffic-top", side: "--lu-traffic-side", glyph: "bus" },
-    { label: "Kontrollbüro", note: "Leitstand · Startfeld", top: "--lu-home-top", side: "--lu-home-side", glyph: "home" },
+    { label: "Startfeld", note: "Dein Anfang · Basisertrag", top: "--lu-home-top", side: "--lu-home-side", glyph: "home" },
     { label: "Baulücke", note: "frei · Asphalt, kein Acker", top: "--lu-grass-top", side: "--lu-grass-side", glyph: "tree" },
     { label: "Stadtrand", note: "Gewerbe · Hügel · Berge", top: "--lu-farm-top", side: "--lu-farm-side", glyph: "tree" }
   ];
@@ -2377,7 +2377,7 @@ window.Nexus = window.Nexus || {};
     }
     var pillLabel = pill.querySelector(".meter-label");
     if (pillLabel) {
-      pillLabel.textContent = redactGoals ? "Siegpunkte" : role.pointLabel || "Siegpunkte";
+      pillLabel.textContent = redactGoals ? "Deine Punkte" : role.pointLabel || "Deine Punkte";
     }
     pill.style.setProperty("--goal-metric", metricColor);
     if (role.pointKey === "innovation") {
@@ -2402,7 +2402,7 @@ window.Nexus = window.Nexus || {};
       Nexus.UI.Goals.render(state, ui);
     } else if (redactGoals) {
       document.getElementById("goal-list").innerHTML =
-        '<li class="goal-item"><p class="goal-meta">Dauerziele nur auf deinem Zug. In der Übung verdeckt.</p></li>';
+        '<li class="goal-item"><p class="goal-meta">Kleine Aufgaben siehst du nur auf deinem Zug. In der Übung sind sie verdeckt.</p></li>';
     } else {
       document.getElementById("goal-list").innerHTML = standingGoalRows(player)
         .map(function (goal) {
@@ -2459,7 +2459,7 @@ window.Nexus = window.Nexus || {};
         var daysLeft = Math.max(0, (deal.deadlineRound || 0) - (state.round || 1) + 1);
         dealNote.hidden = false;
         dealNote.textContent =
-          "Hinterzimmer · " +
+          "Geheimer Auftrag · " +
           deal.title +
           ": " +
           (deal.progress || 0) +
@@ -2467,8 +2467,8 @@ window.Nexus = window.Nexus || {};
           (deal.need || 1) +
           " · noch " +
           daysLeft +
-          " Tag" +
-          (daysLeft === 1 ? "" : "e");
+          " Woche" +
+          (daysLeft === 1 ? "" : "n");
       } else {
         dealNote.hidden = true;
         dealNote.textContent = "";
@@ -3119,8 +3119,8 @@ window.Nexus = window.Nexus || {};
       early: (state.round || 1) <= 2,
       steps: [
         { id: "expand", label: "Nachbarfeld bauen", done: hasField },
-        { id: "dc", label: "Datenzentrum (Bandbreite)", done: hasDc },
-        { id: "next", label: "Später: Linie / Hinterzimmer", done: hasLine }
+        { id: "dc", label: "Rechenzentrum (für Daten)", done: hasDc },
+        { id: "next", label: "Später: Linie oder geheimer Auftrag", done: hasLine }
       ]
     };
   }
@@ -3164,7 +3164,7 @@ window.Nexus = window.Nexus || {};
       var deal = player.sideDeal;
       var left = Math.max(0, (deal.deadlineRound || 0) - (state.round || 1) + 1);
       return (
-        "Hinterzimmer: <b>" +
+        "Geheimer Auftrag: <b>" +
         deal.title +
         "</b> " +
         (deal.progress || 0) +
@@ -3172,8 +3172,8 @@ window.Nexus = window.Nexus || {};
         (deal.need || 1) +
         " · noch " +
         left +
-        " Tag" +
-        (left === 1 ? "" : "e") +
+        " Woche" +
+        (left === 1 ? "" : "n") +
         "."
       );
     }
@@ -3218,7 +3218,7 @@ window.Nexus = window.Nexus || {};
         "Karma " +
         (karma > 0 ? "+" : "") +
         karma +
-        ". Faire Trades und Metrik-Bauten helfen; Ablehnen kostet."
+        ". Faire Tauschgeschäfte und passende Bauten helfen. Ablehnen kostet."
       );
     }
     var leader = null;
@@ -3485,7 +3485,7 @@ window.Nexus = window.Nexus || {};
     var player = Nexus.currentPlayer(state);
     var seatNote = document.getElementById("cam-seat");
     if (seatNote && player) {
-      seatNote.textContent = player.name + " · Leitstand unten";
+      seatNote.textContent = player.name + " · Startfeld unten";
     }
 
     var frame = document.querySelector(".city-frame");
@@ -3515,7 +3515,7 @@ window.Nexus = window.Nexus || {};
       tradeBtn.disabled = state.turnPhase !== "build";
       tradeBtn.title = tradeBtn.disabled
         ? "Markt erst in der Bauphase."
-        : "Markt: Stall-Angebote setzen oder annehmen (max. 2/Zug).";
+        : "Am Markt: Angebot setzen oder annehmen (max. 2 pro Zug).";
     }
 
     /* Dauer-Coach raus — Idle-Vorschläge setzt main.js. */
@@ -3610,7 +3610,7 @@ window.Nexus = window.Nexus || {};
           : null;
         document.getElementById("zone-inspect-die").textContent =
           inspectedZone.type === "home"
-            ? "Kontrollbüro: fester Basisertrag"
+            ? "Startfeld: fester Basisertrag jede Woche"
             : inspectedZone.harvested
               ? "Diese Runde bereits geerntet"
               : "Ertrag zu Zugbeginn (fester Basiswert)";
@@ -3643,7 +3643,7 @@ window.Nexus = window.Nexus || {};
                   (upInspect.allowed ? "" : ' disabled title="' + escapeAttr(upgradeReasonText(upInspect.reason)) + '"') +
                   ">Ausbau" +
                   (upInspect.toLevel ? " · Stufe " + upInspect.toLevel : "") +
-                  (upPts ? '<span class="sp-badge">+' + upPts + " SP</span>" : "") +
+                  (upPts ? '<span class="sp-badge">+' + upPts + " P</span>" : "") +
                   "</button>"
               );
               if (inspectedZone.type !== "home") {
@@ -3736,11 +3736,11 @@ window.Nexus = window.Nexus || {};
 
     var homeTitle = document.getElementById("home-modal-title");
     if (homeTitle) {
-      homeTitle.textContent = "Geräte am Leitstand";
+      homeTitle.textContent = "Geräte am Startfeld";
     }
     var homeKicker = document.querySelector("#home-modal .modal-kicker");
     if (homeKicker) {
-      homeKicker.textContent = "Kontrollbüro Speeshain";
+      homeKicker.textContent = "Startfeld in Speeshain";
     }
     var homeUpWrap = document.getElementById("home-upgrade-wrap");
     if (homeUpWrap) {
@@ -3844,7 +3844,7 @@ window.Nexus = window.Nexus || {};
     var flags = [];
     var upkeep = Nexus.cloudUpkeepCost(player);
     if (upkeep > 0) {
-      flags.push("Cloud −" + upkeep + " Konnekt./Zug");
+      flags.push("Cloud kostet " + upkeep + " Daten pro Runde");
     }
     if (player.hubDiscountPending) {
       flags.push("Hub-Rabatt");
@@ -4016,7 +4016,7 @@ window.Nexus = window.Nexus || {};
     var map = {
       wrong_phase: "Abriss nur in der Bauphase.",
       not_owner: "Nur eigene Felder.",
-      is_home: "Das Kontrollbüro bleibt stehen.",
+      is_home: "Das Startfeld kann man nicht abreißen.",
       disconnects: "Würde andere Felder vom Netz abschneiden.",
       missing_zone: "Feld fehlt."
     };
@@ -4095,7 +4095,7 @@ window.Nexus = window.Nexus || {};
             "<p><b>Fabrik:</b> Geld + Wohn-Nachbarn · <b>Unternehmen:</b> Aufbau 1→3→5, Reife 5→3→1 je Stück.</p>";
         } else if (pendingType === "server" || pendingType === "residential") {
           impactEl.innerHTML =
-            "<p>Datenfelder erzeugen Bandbreite ohne Datenzentrum. Wohnen = Sozial, Serverfarm = Finanz.</p>";
+            "<p>Ohne Rechenzentrum liefern Wohnfelder keine Daten. Wohnen hilft Sozial. Serverfarm hilft Finanz.</p>";
         } else {
           impactEl.innerHTML =
             "<p>Vor- und Nachteile stehen auf den Kacheln. Ausbau später macht das Gebäude größer und den Ertrag höher.</p>";

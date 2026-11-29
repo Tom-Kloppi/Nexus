@@ -1,8 +1,8 @@
 window.Nexus = window.Nexus || {};
 
-/* 9 Leitstand-Geräte am Kontrollbüro Speeshain.
-   Cloud = günstig + Daten-Upkeep + Karma-Risiko (Innovation).
-   Lokal = teurer Invest, kein Upkeep, Karma+/Verlässlichkeit.
+/* 9 Geräte am Startfeld in Speeshain.
+   Cloud = günstig + laufende Datenkosten + Karma-Risiko (Innovation).
+   Lokal = teurer beim Bau, keine laufenden Datenkosten, Karma+/Verlässlichkeit.
    Pfade: Stufe n braucht Stufe n−1 gebaut (cloud oder lokal). */
 (function (Nexus) {
   function device(def) {
@@ -22,9 +22,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Thermostat",
       metrics: ["comfort"],
       effectText:
-        "Cloud: −1 Energie/Zug, leichter Karma-Druck. Lokal: −2 Energie/Zug, Karma +1 beim Bau, kein Daten-Upkeep.",
+        "Cloud: spart 1 Energie pro Zug, aber es gibt Karma-Druck. Lokal: spart 2 Energie pro Zug, Karma +1 beim Bau, keine laufenden Datenkosten.",
       cloudLine: "−1 Energie/Zug · Karma-Druck",
-      localLine: "−2 Energie/Zug · Karma +1 beim Bau · kein Upkeep",
+      localLine: "−2 Energie/Zug · Karma +1 beim Bau · keine Datenkosten",
       costs: {
         cloud: { money: 1 },
         local: { money: 2, energy: 1 }
@@ -42,9 +42,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Kameras",
       metrics: ["image"],
       effectText:
-        "Cloud: +1 Daten/Zug, Upkeep 1 Daten, Leak-Risiko. Lokal: +1 Daten ohne Leak, kein Upkeep.",
-      cloudLine: "+1 Daten/Zug · −1 Daten Upkeep · Leak-Risiko",
-      localLine: "+1 Daten/Zug · kein Leak · kein Upkeep",
+        "Cloud: +1 Daten pro Zug, aber −1 Daten jede Runde und Leak-Risiko. Lokal: +1 Daten pro Zug, ohne Leak und ohne laufende Kosten.",
+      cloudLine: "+1 Daten/Zug · −1 Daten pro Runde · Leak-Risiko",
+      localLine: "+1 Daten/Zug · kein Leak · keine Datenkosten",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
         local: { money: 3, energy: 1, bandwidth: 1 }
@@ -61,9 +61,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Schloss",
       metrics: ["trust"],
       effectText:
-        "Cloud: günstig, Upkeep 1 Daten, Karma-Druck. Lokal: teurer, Karma +1 beim Bau, Verlässlichkeit-Flavor.",
-      cloudLine: "günstig · −1 Daten Upkeep · Karma-Druck",
-      localLine: "teurer · Karma +1 beim Bau · kein Upkeep",
+        "Cloud: günstig, −1 Daten pro Runde, Karma-Druck. Lokal: teurer, Karma +1 beim Bau, wirkt verlässlich.",
+      cloudLine: "günstig · −1 Daten pro Runde · Karma-Druck",
+      localLine: "teurer · Karma +1 beim Bau · keine Datenkosten",
       costs: {
         cloud: { money: 1, bandwidth: 1 },
         local: { money: 2, energy: 1, bandwidth: 1 }
@@ -76,13 +76,13 @@ window.Nexus = window.Nexus || {};
     }),
     device({
       id: "hems",
-      name: "Energie-Leitstand",
-      shortName: "Leitstand",
+      name: "Energie-Zentrale",
+      shortName: "Energie",
       metrics: ["eco"],
       effectText:
-        "Cloud: −1 Energie/Zug, Upkeep 1 Daten. Lokal: verdoppelt Energie-Sparen anderer Geräte, kein Upkeep.",
-      cloudLine: "−1 Energie/Zug · −1 Daten Upkeep",
-      localLine: "verdoppelt Energie-Sparen · kein Upkeep",
+        "Cloud: −1 Energie pro Zug, −1 Daten pro Runde. Lokal: andere Geräte sparen doppelt Energie, keine laufenden Datenkosten.",
+      cloudLine: "−1 Energie/Zug · −1 Daten pro Runde",
+      localLine: "verdoppelt Energie-Sparen · keine Datenkosten",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
         local: { money: 3, energy: 2 }
@@ -99,9 +99,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Abrechnung",
       metrics: ["finance"],
       effectText:
-        "Cloud: +1 Geld/Zug, Upkeep 1 Daten, Karma-Druck. Lokal: +1 Geld stabil, kein Upkeep.",
-      cloudLine: "+1 Geld/Zug · −1 Daten Upkeep · Karma-Druck",
-      localLine: "+1 Geld stabil · kein Upkeep",
+        "Cloud: +1 Geld pro Zug, −1 Daten pro Runde, Karma-Druck. Lokal: +1 Geld stabil, keine laufenden Datenkosten.",
+      cloudLine: "+1 Geld/Zug · −1 Daten pro Runde · Karma-Druck",
+      localLine: "+1 Geld stabil · keine Datenkosten",
       costs: {
         cloud: { money: 2 },
         local: { money: 3, bandwidth: 1 }
@@ -119,9 +119,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Labor",
       metrics: ["innovation"],
       effectText:
-        "Cloud: Chance auf Akte, Upkeep 1 Daten. Lokal: beim Bau 1 Akte ziehen, kein Upkeep.",
-      cloudLine: "Chance auf Akte · −1 Daten Upkeep",
-      localLine: "beim Bau 1 Akte · kein Upkeep",
+        "Cloud: manchmal eine Stadtakte, −1 Daten pro Runde. Lokal: beim Bau eine Stadtakte, keine laufenden Datenkosten.",
+      cloudLine: "Chance auf Akte · −1 Daten pro Runde",
+      localLine: "beim Bau 1 Akte · keine Datenkosten",
       costs: {
         cloud: { money: 2, bandwidth: 1 },
         local: { money: 3, energy: 1, bandwidth: 1 }
@@ -139,9 +139,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Lader",
       metrics: ["comfort", "finance"],
       effectText:
-        "Cloud: beim Bau 1 Akte, Upkeep 1 Daten. Lokal: beim Bau 1 Akte, kein Upkeep.",
-      cloudLine: "Bau: 1 Akte · −1 Daten Upkeep",
-      localLine: "Bau: 1 Akte · kein Upkeep",
+        "Cloud: beim Bau eine Stadtakte, danach −1 Daten pro Runde. Lokal: beim Bau eine Stadtakte, ohne laufende Datenkosten.",
+      cloudLine: "Bau: 1 Akte · −1 Daten pro Runde",
+      localLine: "Bau: 1 Akte · keine Datenkosten",
       costs: {
         cloud: { energy: 2, money: 1, bandwidth: 1 },
         local: { energy: 3, money: 2, bandwidth: 1 }
@@ -158,9 +158,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Knoten",
       metrics: ["innovation", "trust"],
       effectText:
-        "Nächstes Gerät −1 Geld. Cloud teuer und riskant (Upkeep 2). Lokal günstiger und sicherer.",
-      cloudLine: "nächstes Gerät −1 Geld · −2 Daten Upkeep · hohes Karma-Risiko",
-      localLine: "nächstes Gerät −1 Geld · günstiger · kein Upkeep",
+        "Das nächste Gerät kostet 1 Geld weniger. Cloud: teuer und −2 Daten pro Runde. Lokal: günstiger und sicherer.",
+      cloudLine: "nächstes Gerät −1 Geld · −2 Daten pro Runde · hohes Karma-Risiko",
+      localLine: "nächstes Gerät −1 Geld · günstiger · keine Datenkosten",
       costs: {
         cloud: { money: 4, energy: 2, bandwidth: 2 },
         local: { money: 3, energy: 2 }
@@ -177,9 +177,9 @@ window.Nexus = window.Nexus || {};
       shortName: "Fassade",
       metrics: ["eco", "image"],
       effectText:
-        "Cloud: −1 Energie/Zug, Upkeep 1 Daten. Lokal: −1 Energie und Karma +1 beim Bau, kein Upkeep.",
-      cloudLine: "−1 Energie/Zug · −1 Daten Upkeep",
-      localLine: "−1 Energie · Karma +1 beim Bau · kein Upkeep",
+        "Cloud: −1 Energie pro Zug, −1 Daten pro Runde. Lokal: −1 Energie, Karma +1 beim Bau, keine laufenden Datenkosten.",
+      cloudLine: "−1 Energie/Zug · −1 Daten pro Runde",
+      localLine: "−1 Energie · Karma +1 beim Bau · keine Datenkosten",
       costs: {
         cloud: { money: 1, bandwidth: 1 },
         local: { money: 2, energy: 1 }

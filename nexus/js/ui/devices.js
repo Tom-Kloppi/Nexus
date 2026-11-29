@@ -35,14 +35,14 @@ window.Nexus = window.Nexus || {};
       if (up) {
         bits.push("nächste Ernte: −" + up + " Daten");
       } else {
-        bits.push("kein Daten-Upkeep");
+        bits.push("keine laufenden Datenkosten");
       }
       if (risk) {
         bits.push("Karma-Druck " + risk);
       }
       return bits.join(" · ");
     }
-    return "kein Daten-Upkeep · läuft bei Cloud-Ausfall weiter";
+    return "keine laufenden Datenkosten · läuft weiter, wenn Cloud ausfällt";
   }
 
   function renderPathBoard(state, ui, options) {

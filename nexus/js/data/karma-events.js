@@ -24,7 +24,7 @@ window.Nexus = window.Nexus || {};
       id: "karma-weather-good",
       polarity: "good",
       title: "Sonniges Bürgerwetter",
-      text: "Speeshain ist gut gelaunt. Spende oder nimm den Sozial-Schub.",
+      text: "In Speeshain ist gute Laune. Du kannst spenden oder ein Geschenk annehmen.",
       choices: [
         choice("a", "Kleine Spende", "−1 Geld, Karma +1", { spend: { money: 1 }, karma: 1 }),
         choice("b", "Applaus mitnehmen", "+1 Geld", { money: 1 })
@@ -34,7 +34,7 @@ window.Nexus = window.Nexus || {};
       id: "karma-assembly-good",
       polarity: "good",
       title: "Bürgerversammlung",
-      text: "Offene Ohren im Saal — nach #GGW wird genau hingehört. Teilen oder behalten?",
+      text: "Bürger treffen sich im Saal. Nach #GGW hört man genau zu. Hilfst du oder bleibst du neutral?",
       choices: [
         choice("a", "Zuhören & helfen", "−1 Energie, Karma +1", { spend: { energy: 1 }, karma: 1 }),
         choice("b", "Kurz erscheinen", "+1 Daten", { bandwidth: 1 })
@@ -54,7 +54,7 @@ window.Nexus = window.Nexus || {};
       id: "karma-scandal-rumor",
       polarity: "bad",
       title: "Gerüchteküche",
-      text: "Halbwahrheiten kursieren in Speeshain. Klarstellen kostet, Schweigen schadet dem Karma.",
+      text: "Gerüchte laufen in Speeshain. Aufklären kostet Daten. Ignorieren schadet deinem Karma.",
       choices: [
         choice("a", "Klarstellen", "−2 Daten", { spend: { bandwidth: 2 } }),
         choice("b", "Ignorieren", "Karma −1", { karma: -1 })
@@ -279,9 +279,9 @@ window.Nexus = window.Nexus || {};
     extreme: true,
     auto: true,
     title: "Leak / Erpressung",
-    text: "Ein Leak droht. Bei Siegnähe werden Punkte auf 9 gedrückt; solange Karma −5 gilt Anzeige-Malus.",
+    text: "Ein Datenleck droht. Hast du schon 10 Punkte, sinken sie auf 9. Bei Karma −5 zeigt die Anzeige weniger Punkte.",
     choices: [
-      choice("ok", "Zur Kenntnis", "Blackmail falls ≥10 SP; Anzeige −1 solange Karma −5", {
+      choice("ok", "Verstanden", "Bei 10 Punkten: Druck auf 9. Anzeige −1 solange Karma −5.", {
         blackmail: true
       })
     ]

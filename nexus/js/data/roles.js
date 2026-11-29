@@ -33,7 +33,7 @@ function nexusRoleSheet(pointKey, how) {
     subGoals: [
       {
         id: "role_points",
-        label: pt.label + " auf 10",
+        label: "10 Punkte: " + pt.label,
         maxContribution: 100,
         higherIsBetter: true,
         metricKey: "rolePoints",
@@ -53,9 +53,9 @@ Nexus.ROLES = {
       alignment: "Umwelt",
       character: "Mira Blüte",
       party: "ÖZP",
-      pitch: "Wind, Recycling und Parks — saubere Entscheidungen."
+      pitch: "Du setzt auf Wind, Recycling und Parks. Saubere Energie und grüne Felder zählen."
     },
-    nexusRoleSheet("eco", "Öko-Punkte über Windkraft, Recycling, Parks und grüne Aufträge.")
+    nexusRoleSheet("eco", "Sammle Öko-Punkte mit Windkraft, Recycling, Parks und grünen Aufträgen.")
   ),
   privacy: Object.assign(
     {
@@ -64,9 +64,9 @@ Nexus.ROLES = {
       alignment: "Sicherheit",
       character: "Isabella Roth",
       party: "PPP",
-      pitch: "Verwaltung, Kohle-Stabilität und verlässliche Strukturen."
+      pitch: "Du baust sichere Verwaltung, Kohlekraft und Bahnhöfe. Die Stadt soll auf dich zählen können."
     },
-    nexusRoleSheet("trust", "Verlässlichkeit über Verwaltungsbüro, Kohlekraftwerk, Bahnhof und Sicherheits-Events.")
+    nexusRoleSheet("trust", "Sammle Verlässlichkeit mit Verwaltung, Kohlekraft, Bahnhof und Sicherheits-Events.")
   ),
   investor: Object.assign(
     {
@@ -75,9 +75,9 @@ Nexus.ROLES = {
       alignment: "Wirtschaft",
       character: "Maria Hinterberger",
       party: "Wnd",
-      pitch: "Großunternehmen, Serverfarm und Stall-Handel."
+      pitch: "Du setzt auf große Firmen, Serverfarmen und Handel am Markt. Geld soll fließen."
     },
-    nexusRoleSheet("finance", "Finanz-Punkte über Großunternehmen, Serverfarm, Lager und Handel.")
+    nexusRoleSheet("finance", "Sammle Finanz-Punkte mit Großunternehmen, Serverfarm, Lager und Markt.")
   ),
   visionary: Object.assign(
     {
@@ -86,9 +86,9 @@ Nexus.ROLES = {
       alignment: "Zukunft",
       character: "Jürgen Weiß",
       party: "PdZ",
-      pitch: "Atom, Fabrik und Bahnhof — Technik sichtbar machen."
+      pitch: "Du zeigst Technik: Atom, Fabrik und Bahnhof. Innovation soll man sehen."
     },
-    nexusRoleSheet("innovation", "Innovation über Atom, Fabrik, Bahnhof und Tech-Events.")
+    nexusRoleSheet("innovation", "Sammle Innovations-Punkte mit Atom, Fabrik, Bahnhof und Tech-Events.")
   ),
   networker: Object.assign(
     {
@@ -97,9 +97,9 @@ Nexus.ROLES = {
       alignment: "Sozial",
       character: "Thomas Smurf",
       party: "—",
-      pitch: "Wohnen, Kleinunternehmen und Parks — sichtbar bleiben."
+      pitch: "Du baust Wohnen, kleine Läden und Parks. Die Menschen sollen mitreden und mitziehen."
     },
-    nexusRoleSheet("image", "Sozial über Wohnen, Kleinunternehmen, Parks und Kooperation.")
+    nexusRoleSheet("image", "Sammle Sozial-Punkte mit Wohnen, Kleinunternehmen, Parks und Zusammenarbeit.")
   ),
   controller: Object.assign(
     {
@@ -108,9 +108,9 @@ Nexus.ROLES = {
       alignment: "Komfort",
       character: "Heinz Kohle",
       party: "AfAP",
-      pitch: "Solar, E-Taxi und Lager — Alltag erleichtern."
+      pitch: "Du erleichterst den Alltag: Solar, E-Taxi und Lager. Bequem soll es werden."
     },
-    nexusRoleSheet("comfort", "Komfort über Solar, E-Taxistand, Lagerfläche und Alltags-Events.")
+    nexusRoleSheet("comfort", "Sammle Komfort-Punkte mit Solar, E-Taxi, Lager und Alltags-Events.")
   )
 };
 

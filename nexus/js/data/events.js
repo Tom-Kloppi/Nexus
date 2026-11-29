@@ -4,14 +4,14 @@ Nexus.EVENTS = [
   {
     id: "software-update",
     title: "Kritisches Software-Update",
-    text: "Im Leitstand von Speeshain liegt ein Sicherheitspatch. Sofort einspielen kostet Daten — aufschieben erhöht das Risiko für den Stadtteil.",
+    text: "Am Startfeld in Speeshain liegt ein Sicherheits-Update. Sofort einspielen kostet Daten. Wenn du wartest, steigt das Risiko im Stadtteil.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
       {
         id: "a",
         label: "Sofort einspielen",
-        summary: "−1 Bandbreite, −1 Risiko, +1 Sicherheit",
+        summary: "−1 Daten, −1 Risiko, +1 Sicherheit",
         effects: { spend: { bandwidth: 1 }, risk: -1, security: 1 }
       },
       {
@@ -47,7 +47,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Vorfall öffentlich machen",
-        summary: "−2 Bandbreite, −3 Risiko, −1 Sozial",
+        summary: "−2 Daten, −3 Risiko, −1 Sozial",
         effects: { spend: { bandwidth: 2 }, risk: -3, image: -1 }
       },
       {
@@ -60,14 +60,14 @@ Nexus.EVENTS = [
   },
   {
     id: "bandwidth",
-    title: "Bandbreiten-Engpass",
+    title: "Daten-Engpass",
     text: "Das Stadnetz ist überlastet. Cloud-Dienste priorisieren oder die Drosselung hinnehmen?",
     auto: false,
     requiresCloudCamera: false,
     choices: [
       {
         id: "a",
-        label: "Bandbreite priorisieren",
+        label: "Daten priorisieren",
         summary: "−1 Energie, Cloud läuft normal",
         effects: { spend: { energy: 1 } }
       },
@@ -168,7 +168,7 @@ Nexus.EVENTS = [
   {
     id: "maintenance",
     title: "Wartungsintervall",
-    text: "Geplante Wartung am Kontrollbüro. Durchführen kostet Energie, Aufschieben erhöht das Risiko.",
+    text: "Am Startfeld steht Wartung an. Jetzt machen kostet Energie. Aufschieben macht das Risiko größer.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -217,7 +217,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Daten offenlegen",
-        summary: "+1 Bandbreite, +1 Risiko, +1 Sozial",
+        summary: "+1 Daten, +1 Risiko, +1 Sozial",
         effects: { bandwidth: 1, risk: 1, image: 1 }
       },
       {
@@ -261,7 +261,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Offenlegen und abdichten",
-        summary: "−2 Bandbreite, −2 Schock, +1 Sicherheit",
+        summary: "−2 Daten, −2 Schock, +1 Sicherheit",
         effects: { spend: { bandwidth: 2 }, risk: -2, security: 1 }
       },
       {
@@ -307,7 +307,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Offen bleiben",
-        summary: "+1 Bandbreite",
+        summary: "+1 Daten",
         effects: { bandwidth: 1 }
       },
       {
@@ -349,7 +349,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Sofort härten",
-        summary: "−1 Bandbreite, +1 Verlässlichkeit",
+        summary: "−1 Daten, +1 Verlässlichkeit",
         effects: { spend: { bandwidth: 1 }, pointKey: "trust", rolePoints: 1, security: 1 }
       },
       {
@@ -447,14 +447,14 @@ Nexus.EVENTS = [
   {
     id: "skandal",
     title: "Skandal-Schlagzeile",
-    text: "Die Lokalpresse wittert Blut. Du kannst eine Gegenkandidatin anprangern — höchstens ein Rollenpunktverlust pro Person und Tag. So etwas bringt dich nicht auf 10.",
+    text: "Die Lokalpresse sucht eine Story. Du kannst eine andere Person anprangern — höchstens 1 Punkt Verlust pro Person und Woche. So kommst du nicht auf 10 Punkte.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
       {
         id: "a",
         label: "Anprangern",
-        summary: "−1 Bandbreite; Ziel −1 Rollenpunkt",
+        summary: "−1 Daten; Ziel −1 Punkt",
         needsPlayerPick: true,
         effects: { spend: { bandwidth: 1 }, contestStripTarget: 1 }
       },
@@ -469,7 +469,7 @@ Nexus.EVENTS = [
   {
     id: "presse-deal",
     title: "Presse-Deal",
-    text: "Ein Blatt bietet dir eine Story: Du opferst einen eigenen Rollenpunkt, eine andere Person verliert einen. Teuer, kein Siegpunkt daraus.",
+    text: "Ein Blatt bietet dir eine Story: Du gibst 1 eigenen Punkt ab, eine andere Person verliert 1. Teuer — du gewinnst damit nicht das Spiel.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -491,7 +491,7 @@ Nexus.EVENTS = [
   {
     id: "field-sabotage",
     title: "Baustellen-Blockade",
-    text: "Irgendwo im Distrikt hängt eine Lieferung. Ein zufälliges fremdes Feld liefert den nächsten Tag nichts — kein Abriss, nur Pause.",
+    text: "Irgendwo hängt eine Lieferung. Ein zufälliges fremdes Feld liefert in der nächsten Woche nichts. Es wird nicht abgerissen, nur pausiert.",
     auto: false,
     requiresCloudCamera: false,
     choices: [
@@ -527,7 +527,7 @@ Nexus.EVENTS = [
   {
     id: "lobby-solar",
     title: "Solar-Lobby",
-    text: "Ein Energieverband winkt mit Förderung — geheim, nur für dich. Drei neue Solarfelder in drei Tagen, dann fließt die Prämie. Schon ein Deal aktiv? Dann gibt’s dieses Angebot nicht.",
+    text: "Ein Energieverband bietet dir heimlich Geld. Baue in drei Wochen drei Solarfelder — dann gibt es die Prämie. Hast du schon einen geheimen Auftrag? Dann kommt dieses Angebot nicht.",
     auto: false,
     requiresCloudCamera: false,
     sideDealOnly: true,
@@ -535,7 +535,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Deal annehmen",
-        summary: "3× Solar in 3 Tagen → Ressourcen +1 Rollenpunkt",
+        summary: "3× Solar in 3 Wochen → Ressourcen +1 Punkt",
         effects: { acceptSideDeal: "lobby-solar" }
       },
       {
@@ -549,7 +549,7 @@ Nexus.EVENTS = [
   {
     id: "lobby-trade",
     title: "Makler-Tipp",
-    text: "Ein Zwischenhändler will Bewegung sehen. Schließe innerhalb von zwei Tagen einen Handel ab — die Prämie ist privat. Handel allein gibt sonst keine Siegpunkte.",
+    text: "Ein Händler will einen Tausch sehen. Schließe in zwei Wochen einen Markt-Tausch ab — die Belohnung bleibt geheim. Normaler Handel bringt keine Extra-Punkte.",
     auto: false,
     requiresCloudCamera: false,
     sideDealOnly: true,
@@ -557,7 +557,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Tipp annehmen",
-        summary: "1× Handel in 2 Tagen → Geld +1 Rollenpunkt",
+        summary: "1× Markt in 2 Wochen → Geld +1 Punkt",
         effects: { acceptSideDeal: "lobby-trade" }
       },
       {
@@ -571,7 +571,7 @@ Nexus.EVENTS = [
   {
     id: "lobby-upgrade",
     title: "Bauausschuss",
-    text: "Der Ausschuss will sichtbare Verdichtung im Testgebiet. Zwei Ausbauten in drei Tagen — geheim belohnt. Scheiterst du, knallt es am eigenen Stand.",
+    text: "Der Bauausschuss will Fortschritt. Zwei Felder in drei Wochen ausbauen — nur du kennst die Belohnung. Schaffst du es nicht, verlierst du Punkte.",
     auto: false,
     requiresCloudCamera: false,
     sideDealOnly: true,
@@ -579,7 +579,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Auftrag annehmen",
-        summary: "2× Ausbau in 3 Tagen → Bandbreite +1 Rollenpunkt",
+        summary: "2× Ausbau in 3 Wochen → Daten +1 Punkt",
         effects: { acceptSideDeal: "lobby-upgrade" }
       },
       {
@@ -593,7 +593,7 @@ Nexus.EVENTS = [
   {
     id: "lobby-housing",
     title: "Wohnungsinitiative",
-    text: "Eine Bürgerinitiative will Quartiere. Zwei neue Wohnfelder in drei Tagen — privat. Erfolg füllt die Kasse und den Stand.",
+    text: "Eine Gruppe will mehr Wohnen. Baue in drei Wochen zwei neue Wohnfelder. Nur du kennst die Belohnung.",
     auto: false,
     requiresCloudCamera: false,
     sideDealOnly: true,
@@ -601,7 +601,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Initiative stützen",
-        summary: "2× Wohnen in 3 Tagen → Bandbreite +1 Rollenpunkt",
+        summary: "2× Wohnen in 3 Wochen → Daten +1 Punkt",
         effects: { acceptSideDeal: "lobby-housing" }
       },
       {
@@ -615,7 +615,7 @@ Nexus.EVENTS = [
   {
     id: "lobby-line",
     title: "Elektro-Sponsor",
-    text: "Ein Sponsor will eine Elektro-Linie im Distrikt. Eine in drei Tagen — und du darfst damit sogar auf 10 Punkte kommen.",
+    text: "Ein Sponsor will eine Elektro-Linie. Baue sie in drei Wochen — der Auftrag darf dich bis auf 10 Punkte bringen.",
     auto: false,
     requiresCloudCamera: false,
     sideDealOnly: true,
@@ -623,7 +623,7 @@ Nexus.EVENTS = [
       {
         id: "a",
         label: "Sponsoring annehmen",
-        summary: "1× Elektro-Linie in 3 Tagen → Sozial-Ressourcen +1 Rollenpunkt",
+        summary: "1× Elektro-Linie in 3 Wochen → Ressourcen +1 Punkt",
         effects: { acceptSideDeal: "lobby-line" }
       },
       {
@@ -729,19 +729,19 @@ Nexus.EVENT_LESSONS = {
   "green-grant": "Eine grüne Karte verschiebt den Fortschritt im Pilotquartier, Ablehnen lässt die Chance liegen.",
   "evasion-update": "Insassenschutz und Rücksicht auf alle anderen lassen sich nicht gleichzeitig maximieren.",
   investor: "Fremdes Kapital bringt Ressourcen und mehr Abhängigkeit von der Cloud.",
-  maintenance: "Wartung am Kontrollbüro kostet Energie jetzt, Aufschieben wird später teurer im Risiko.",
+  maintenance: "Wartung am Startfeld kostet jetzt Energie. Warten macht das Risiko später größer.",
   overproduction: "Überschuss kann Innovation oder Speicher füttern, nicht beides.",
   "civic-hearing": "Offene Daten bringen Sozial und Angriffsfläche, Schutz senkt das Risiko.",
   "major-blackout": "Ohne eigene Erzeugung und Speicher fällt die Cloud aus, lokale Geräte nicht.",
   "major-breach": "Viele Cloud-Geräte ohne lokale Sicherung machen einen Abfluss teuer.",
   "major-jam": "Ohne Garagen und E-Taxis stauen sich die Ringe.",
   "standard-split": "Offen verbindet Partner, proprietär bringt Geld und schließt andere aus.",
-  skandal: "Anprangern kostet Bandbreite und trifft nur einmal pro Tag. Der letzte Siegpunkt kommt nie aus Kontern.",
+  skandal: "Anprangern kostet Daten und wirkt nur einmal pro Woche. Auf 10 kommst du so nicht.",
   "presse-deal": "Du zahlst mit dem eigenen Stand, um jemanden zurückzuwerfen — kein Abkürzungsweg zum Amt.",
-  "field-sabotage": "Ein Tag ohne Ertrag trifft den Plan, zerstört aber keine Felder.",
+  "field-sabotage": "Eine Woche ohne Ertrag stört den Plan, zerstört aber keine Felder.",
   buergerprotest: "Protest (#GGW) trifft alle. Wer führt, spürt mehr Druck; wer hinten liegt, verliert Ressourcen.",
-  "lobby-solar": "Hinterzimmer: drei Solar in drei Tagen. Erfolg darf siegen, Fail trifft privat.",
-  "lobby-trade": "Handel allein gibt keine Siegpunkte — dieser Deal schon.",
+  "lobby-solar": "Geheimer Auftrag: drei Solar in drei Wochen. Gelingt es, darfst du sogar gewinnen.",
+  "lobby-trade": "Normaler Markt bringt keine Extra-Punkte — dieser geheime Auftrag schon.",
   "lobby-upgrade": "Zwei Ausbauten unter der Frist, sonst knallt der eigene Stand.",
   "lobby-housing": "Zwei Wohnfelder für die Initiative — geheim belohnt.",
   "lobby-line": "Eine Elektro-Linie für den Sponsor. Deal-Punkte dürfen auf 10."

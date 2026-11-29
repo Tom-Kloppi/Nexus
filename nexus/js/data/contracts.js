@@ -41,7 +41,7 @@ window.Nexus = window.Nexus || {};
     {
       id: "build-metric-3",
       kind: "buildMetric",
-      label: "Baue 3 Felder deiner Metrik",
+      label: "Baue 3 Felder zu deinem Ziel",
       need: 3,
       weeks: 4,
       rewardSp: 1,
@@ -59,7 +59,7 @@ window.Nexus = window.Nexus || {};
     {
       id: "upgrade-2",
       kind: "upgradeMetric",
-      label: "Baue 2 Metrik-Felder aus",
+      label: "Baue 2 passende Felder aus",
       need: 2,
       weeks: 4,
       rewardSp: 1,
@@ -130,7 +130,7 @@ window.Nexus = window.Nexus || {};
       id: "hand-scandal",
       type: "scandal",
       name: "Skandal",
-      text: "Ziel −1 SP (min 0) und Karma −1; du Karma −1",
+      text: "Eine andere Person verliert 1 Punkt (min. 0). Du verlierst 1 Karma.",
       effects: { scandal: true }
     },
     {

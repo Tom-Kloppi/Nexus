@@ -75,9 +75,9 @@
               <p class="nx-screen-kicker">Spielvorbereitung</p>
               <h1 id="setup-title" class="nx-screen-title">Willkommen im Pilotprojekt</h1>
               <p class="setup-lede nx-screen-lede">
-                Zu Beginn wählt ihr, wie viele Personen mitspielen und wie viele Wochen die
-                Probezeit dauert. Jede Runde stellt dabei eine Woche dar. Anschließend werden die
-                Rollen zugelost — und ihr gestaltet Speeshain nach euren Werten.
+                Hier legt ihr fest, wie viele mitspielen und wie lang die Probezeit ist. Eine Runde
+                ist eine Woche. Danach werden die Rollen gemischt — und ihr baut Speeshain nach euren
+                Ideen.
               </p>
             </div>
 
@@ -128,39 +128,27 @@
             <h2 class="nx-setup-framing-title">Hintergrundgeschichte</h2>
             <div class="nx-setup-framing-prose">
               <p>
-                Nach einer langen Amtszeit von Bürgermeister Günter Grottgrüber wurde die Initiative
-                #GünterGehWeg — oder auch #GGW — gestartet. Da blieb dem 75-Jährigen leider nichts
-                anderes übrig, als nach dem Shitstorm zurückzutreten.
+                Bürgermeister Günter Grottgrüber regierte Speeshain sehr lange. Die Initiative
+                #GünterGehWeg (#GGW) brachte ihn nach viel Kritik schließlich zum Rücktritt.
               </p>
               <p>
-                Nun braucht die Stadt Speeshain dringend einen Tapetenwechsel. Damit jedoch diesmal
-                nicht wieder viel versprochen, aber wenig umgesetzt wird, entscheidet sich die Stadt
-                für ein Pilotprojekt: Die neuen Kandidatinnen und Kandidaten für das Amt sollen
-                innerhalb mehrerer Monate beweisen, dass sie ihre Wahlversprechen auch aktiv
-                umsetzen. Glücklicherweise findet sich genau die richtige Anzahl an vermeintlich
-                kompetenten Bewerberinnen und Bewerbern, die in ihren jeweils zugelosten Stadtteilen
-                ihr Können beweisen sollen.
+                Die Stadt will neu starten. Nicht wieder viel versprechen und wenig tun. Deshalb gibt
+                es ein Pilotprojekt: Ihr seid Kandidatinnen und Kandidaten. In der Probezeit baut
+                ihr in euren Stadtteilen und zeigt, dass ihr euer Ziel ernst meint.
               </p>
               <p>
-                In der Probezeit könnt ihr Wohnsiedlungen, Infrastruktur, Energieversorgung,
-                Cybersicherheit und Sozialpolitik euren Werten nach gestalten und der Stadt zeigen,
-                wie das Leben unter eurer Politik aussieht. Auch wenn ihr euch in Grundwerten und
-                Zielen unterscheidet, müsst ihr mit den anderen Kandidatinnen und Kandidaten
-                kooperieren. Diskurs und Kompromissfindungen sind schließlich die wichtigsten
-                Bestandteile einer guten Demokratie. Das Kernziel aller soll sich allein auf das
-                Wohl und die Verbesserung der Stadt beschränken.
+                Ihr könnt Wohnen, Strom, Daten, Verkehr und Sicherheit mitgestalten. Ihr seid nicht
+                einer Meinung — trotzdem müsst ihr zusammenarbeiten. Fair miteinander reden gehört
+                dazu. Am Ende soll die Stadt besser werden, nicht nur einer gewinnen.
               </p>
               <p>
-                Alle kennen zwar die Parteizugehörigkeit der anderen und dadurch grob deren
-                Wahlversprechen — jedoch noch nicht, welche Strategie die anderen für einen Sieg
-                verfolgen werden.
+                Ihr seht, welcher Partei jemand angehört und grob, welches Ziel die Person hat. Ihr
+                wisst aber nicht genau, wie die anderen vorgehen wollen.
               </p>
               <p>
-                Am Ende der Probezeit erfolgt eine Auswertung: Umsetzungen, Wahlversprechen und die
-                Zufriedenheit der Bewohnerinnen und Bewohner. Wer zuerst 10 der eigenen
-                Parteipunkte sammelt — Sozial, Komfort, Öko, Verlässlichkeit, Finanz oder Innovation —
-                hat das eigene Versprechen verwirklicht. Bei Gleichstand entscheiden die
-                Karmapunkte über das Amt des Stadtoberhaupts.
+                Am Ende zählt, was ihr umgesetzt habt. Wer zuerst 10 Punkte in der eigenen Kategorie
+                hat — Öko, Komfort, Sozial, Verlässlichkeit, Finanz oder Innovation — hat gewonnen.
+                Bei Gleichstand entscheidet das Karma.
               </p>
             </div>
           </aside>
@@ -257,7 +245,7 @@
           <div class="karma-pill nx-karma" id="karma-pill" title="Karma"></div>
 
           <div class="goal-pill" id="goal-pill" hidden>
-            <span class="meter-label">Siegpunkte</span>
+            <span class="meter-label">Deine Punkte</span>
             <div class="goal-pill-bar"><span id="goal-pill-fill" style="width: 0%"></span></div>
             <strong id="stat-goal-total">0</strong><span class="goal-max">/10</span>
           </div>
@@ -300,7 +288,7 @@
           <section id="goal-panel" class="dock-card goal-panel" hidden>
             <div class="goal-panel-head">
               <div class="goal-panel-title">
-                <p class="goal-kicker">Wahlversprechen</p>
+                <p class="goal-kicker">Dein Ziel</p>
                 <h2 id="goal-role-name"></h2>
               </div>
               <div class="goal-total-ring" id="goal-total-ring" style="--pct: 0">
@@ -360,7 +348,7 @@
             </div>
           </div>
           <div class="action-buttons">
-            <button type="button" class="btn" id="btn-devices" title="Geräte am Kontrollbüro">Geräte</button>
+            <button type="button" class="btn" id="btn-devices" title="Geräte am Startfeld">Geräte</button>
             <button type="button" class="btn" id="btn-trade" disabled>Markt</button>
             <button type="button" class="btn ghost" id="btn-flow-skip" hidden>Überspringen</button>
             <button type="button" class="btn" id="btn-guide">Überblick</button>
@@ -400,10 +388,11 @@
       <div class="modal-card t-modal piece home-modal-card nx-screen-panel nx-devices-panel" role="dialog" aria-modal="true" aria-labelledby="home-modal-title">
         <div class="nx-devices-top">
           <div>
-            <p class="modal-kicker nx-screen-kicker">Kontrollbüro Speeshain</p>
-            <h2 id="home-modal-title" class="nx-screen-title">Geräte am Leitstand</h2>
+            <p class="modal-kicker nx-screen-kicker">Startfeld in Speeshain</p>
+            <h2 id="home-modal-title" class="nx-screen-title">Geräte am Startfeld</h2>
             <p class="nx-devices-lede">
-              Cloud = Innovation und Datenrisiko. Lokal = Verlässlichkeit und Invest — ohne Daten-Upkeep.
+              Cloud ist günstiger, bringt aber laufende Datenkosten und mehr Risiko. Lokal kostet mehr
+              beim Bau, hat aber keine laufenden Datenkosten und wirkt verlässlicher.
             </p>
           </div>
           <button type="button" class="btn ghost nx-btn is-ghost" id="btn-home-close">Schließen</button>
@@ -475,7 +464,7 @@
     <div id="role-reveal-modal" class="role-cover nx-screen t-modal-backdrop" hidden>
       <div class="role-cover-stage nx-screen-panel t-modal" role="dialog" aria-modal="true" aria-labelledby="role-reveal-player">
         <header class="role-cover-header">
-          <p class="role-cover-kicker nx-screen-kicker">Wahlversprechen</p>
+          <p class="role-cover-kicker nx-screen-kicker">Dein Ziel</p>
           <h2 id="role-reveal-player" class="role-cover-title nx-screen-title"></h2>
           <p id="role-reveal-hint" class="role-cover-hint nx-screen-lede"></p>
         </header>
@@ -502,7 +491,7 @@
         <p class="modal-kicker">Öffentlich sichtbar</p>
         <h2 id="public-player-name"></h2>
         <p id="public-player-meta" class="role-reveal-hint"></p>
-        <p class="public-device-note">Rollen, Ziele, Kassen und Geräte sind am Tisch sichtbar.</p>
+        <p class="public-device-note">Rolle, Ziel, Geldbeutel und gebaute Geräte sieht jeder am Tisch.</p>
         <div id="public-player-devices" class="public-device-grid"></div>
         <button type="button" class="btn ghost" id="btn-public-player-close">Schließen</button>
       </div>
@@ -533,13 +522,13 @@
     <div id="goal-help-modal" class="modal-shell t-modal-backdrop" hidden>
       <div class="modal-card t-modal piece goal-help-card" role="dialog" aria-modal="true" aria-labelledby="goal-help-title">
         <p class="modal-kicker">Regelhilfe</p>
-        <h2 id="goal-help-title">Ziele am Tisch</h2>
+        <h2 id="goal-help-title">So gewinnst du</h2>
         <div class="goal-help-flow" aria-hidden="true">
-          <span>Eigene Metrik</span>
+          <span>Deine Kategorie</span>
           <span class="goal-help-arrow">→</span>
-          <span>Dauerziele</span>
+          <span>Kleine Aufgaben</span>
           <span class="goal-help-arrow">→</span>
-          <span>10 SP</span>
+          <span>10 Punkte</span>
           <span class="goal-help-arrow">→</span>
           <span>Sieg</span>
         </div>
@@ -564,17 +553,17 @@
 
     <script src="vendor/three.min.js?v=75"></script>
     <script src="vendor/GLTFLoader.js?v=2"></script>
-    <script src="js/data/constants.js?v=110"></script>
+    <script src="js/data/constants.js?v=111"></script>
     <script src="js/data/neutral-sites.js?v=98"></script>
     <script src="js/data/tiles.js?v=75"></script>
-    <script src="js/data/devices.js?v=77"></script>
-    <script src="js/data/events.js?v=105"></script>
-    <script src="js/data/stadtakten.js?v=3"></script>
+    <script src="js/data/devices.js?v=78"></script>
+    <script src="js/data/events.js?v=106"></script>
+    <script src="js/data/stadtakten.js?v=4"></script>
     <script src="js/data/cards.js?v=101"></script>
-    <script src="js/data/build-tiles.js?v=2"></script>
-    <script src="js/data/karma-events.js?v=3"></script>
-    <script src="js/data/contracts.js?v=3"></script>
-    <script src="js/data/roles.js?v=103"></script>
+    <script src="js/data/build-tiles.js?v=3"></script>
+    <script src="js/data/karma-events.js?v=4"></script>
+    <script src="js/data/contracts.js?v=4"></script>
+    <script src="js/data/roles.js?v=104"></script>
     <script src="js/data/tutorial.js?v=113"></script>
     <script src="js/data/coach-beats.js?v=1"></script>
     <script src="js/icons.js?v=76"></script>
@@ -586,11 +575,11 @@
     <script src="js/projects.js?v=90"></script>
     <script src="js/arc.js?v=103"></script>
     <script src="js/dialog.js?v=100"></script>
-    <script src="js/field-actions.js?v=108"></script>
+    <script src="js/field-actions.js?v=109"></script>
     <script src="js/role-avatars.js?v=89"></script>
     <script src="js/roles.js?v=102"></script>
     <script src="js/goals.js?v=2"></script>
-    <script src="js/state.js?v=121"></script>
+    <script src="js/state.js?v=122"></script>
     <script src="js/board-look.js?v=75"></script>
     <script src="js/board-props.js?v=76"></script>
     <script src="js/board-kit.js?v=80"></script>
@@ -598,7 +587,7 @@
     <script src="js/data/fillers.js?v=93"></script>
     <script src="js/board-edges.js?v=22"></script>
     <script src="js/board3d.js?v=183"></script>
-    <script src="js/render.js?v=123"></script>
+    <script src="js/render.js?v=124"></script>
     <script src="js/ui/overlay.js?v=1"></script>
     <script src="js/ui/components.js?v=1"></script>
     <script src="js/ui/karma.js?v=1"></script>
@@ -606,14 +595,14 @@
     <script src="js/ui/goals.js?v=1"></script>
     <script src="js/ui/hand.js?v=3"></script>
     <script src="js/ui/events.js?v=1"></script>
-    <script src="js/ui/screens.js?v=3"></script>
-    <script src="js/ui/devices.js?v=1"></script>
+    <script src="js/ui/screens.js?v=4"></script>
+    <script src="js/ui/devices.js?v=2"></script>
     <div id="nx-overlay" hidden>
       <div id="nx-overlay-backdrop" aria-hidden="true"></div>
       <div id="nx-overlay-slot" role="dialog" aria-modal="true"></div>
     </div>
-    <script src="js/ui-overhaul.js?v=124"></script>
+    <script src="js/ui-overhaul.js?v=125"></script>
     <script src="js/phone.js?v=93"></script>
-    <script src="js/main.js?v=118"></script>
+    <script src="js/main.js?v=119"></script>
   </body>
 </html>

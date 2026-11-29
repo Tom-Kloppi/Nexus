@@ -331,7 +331,7 @@ window.Nexus = window.Nexus || {};
     button.setAttribute("data-help", help);
     var badge =
       action.pointsPreview > 0
-        ? '<span class="sp-badge" title="Siegpunkte-Vorschau">+' + action.pointsPreview + " SP</span>"
+        ? '<span class="sp-badge" title="Vorschau: Punkte fürs Ziel">+' + action.pointsPreview + " P</span>"
         : "";
     button.innerHTML =
       "<strong>" +
@@ -598,7 +598,7 @@ window.Nexus = window.Nexus || {};
   function kindLabel(kind) {
     return (
       (Nexus.STADT_AKTE_KIND_LABELS && Nexus.STADT_AKTE_KIND_LABELS[kind]) ||
-      (kind === "mandate" ? "Mandat" : kind === "pressure" ? "Druckstück" : "Briefing")
+      (kind === "mandate" ? "Auftrag" : kind === "pressure" ? "Druck" : "Hinweis")
     );
   }
 

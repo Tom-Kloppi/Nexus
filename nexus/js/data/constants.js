@@ -162,8 +162,8 @@ Nexus.HOME_POSITIONS = [
 
 Nexus.ZONE_TYPES.home = {
   id: "home",
-  label: "Kontrollbüro",
-  shortLabel: "Leitstand",
+  label: "Startfeld",
+  shortLabel: "Start",
   isHome: true
 };
 

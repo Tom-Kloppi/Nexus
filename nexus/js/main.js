@@ -1247,7 +1247,7 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
         };
         var setNext = Nexus.setStallSlot(state, setIdx, offer);
         if (setNext === state) {
-          Nexus.pushToast("Stall-Angebot ungültig.");
+          Nexus.pushToast("Markt-Angebot ungültig.");
           return;
         }
         commit(setNext);
@@ -1270,7 +1270,7 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
           Nexus.pushToast("Annahme nicht möglich (Limit, Kasse oder Angebot).");
           return;
         }
-        Nexus.pushToast("Stall-Handel angenommen.");
+        Nexus.pushToast("Markt-Handel angenommen.");
         commit(acceptNext);
         return;
       }
