@@ -18,20 +18,20 @@ window.Nexus = window.Nexus || {};
       return;
     }
     if (title) {
-      title.textContent = "Kandidaturen in Speeshain";
+      title.textContent = "Wer spielt mit?";
     }
     var starter = state.players && state.players[0] ? state.players[0].name : "Spieler 1";
     if (hint) {
       hint.textContent =
-        "Parteizugehörigkeit und Wahlversprechen liegen offen. Die genaue Siegstrategie bleibt undeutlich. Danach ist " +
+        "Jeder Charakter hat ein eigenes Ziel. Alle am Tisch sehen das. Danach ist " +
         starter +
-        " dran.";
+        " in der Übungswoche dran.";
     }
     if (cta) {
-      cta.textContent = "Los · " + starter;
+      cta.textContent = "Weiter · " + starter;
     }
     if (ui && ui.tutorialRedact) {
-      body.innerHTML = '<p class="role-cover-redact">In der Übung bleiben die Ziele zu.</p>';
+      body.innerHTML = '<p class="role-cover-redact">In der Spielerklärung bleiben die Ziele zu.</p>';
       return;
     }
     body.innerHTML =

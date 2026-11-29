@@ -363,6 +363,7 @@
 .role-cover-body {
   flex: 1 1 auto;
   min-height: 0;
+  overflow: auto;
 }
 
 .role-cover-redact {
@@ -375,18 +376,8 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(0.85rem, 2vw, 1.35rem);
-}
-
-@media (min-width: 720px) {
-  .role-cover-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1080px) {
-  .role-cover-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  overflow: auto;
+  min-height: 0;
 }
 
 .role-cover-panel {

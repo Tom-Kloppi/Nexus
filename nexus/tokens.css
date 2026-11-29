@@ -1676,13 +1676,14 @@ body.is-overlay-lock #nx-overlay {
 /* Role reveal */
 .nx-role-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--nx-space-3);
   max-height: none;
-  overflow: hidden;
+  overflow: auto;
   align-items: stretch;
   flex: 1 1 auto;
   min-height: 0;
+  padding-right: 0.15rem;
 }
 
 .nx-role-card {
@@ -1769,10 +1770,9 @@ body.is-overlay-lock #nx-overlay {
   font-size: var(--nx-text-sm);
   color: var(--ink-dim);
   line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  overflow: visible;
+  white-space: normal;
 }
 
 .nx-role-more {
