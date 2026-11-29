@@ -1,12 +1,12 @@
 window.Nexus = window.Nexus || {};
 
 /* Schritttexte der Anleitung. Ablauf und Spotlight: main.js / render.js.
-   Lore: Speeshain / #GGW — docs/KONZEPTPAPIER.md (kein Geheimhaltungsschild). */
+   Lore: Speeshain / #GGW — docs/KONZEPTPAPIER.md (kein Regelvertrag). */
 Nexus.TUTORIAL_SECTIONS = [
   { id: "story", title: "Geschichte" },
   { id: "setup", title: "Start" },
   { id: "hud", title: "Oberfläche" },
-  { id: "district", title: "Distrikt & Ziele" },
+  { id: "district", title: "Stadt & Ziele" },
   { id: "actions", title: "Zug & Karten" },
   { id: "build", title: "Bauen & Geräte" },
   { id: "trade", title: "Markt & Ereignisse" },
@@ -20,31 +20,31 @@ Nexus.TUTORIAL_STEPS = [
     scene: "setup",
     target: "#setup-title",
     title: "Speeshain braucht Wechsel",
-    body: "Nach einer langen Amtszeit von Bürgermeister Günter Grottgrüber wurde #GünterGehWeg (#GGW) gestartet. Nun braucht Speeshain einen Tapetenwechsel: Ihr beweist in zugelosten Stadtteilen, dass Wahlversprechen auch aktiv umgesetzt werden."
+    body: "Bürgermeister Günter Grottgrüber regierte lange. Die Initiative #GünterGehWeg (#GGW) brachte ihn zum Rücktritt. Ihr zeigt in euren Stadtteilen, dass ihr euer Ziel wirklich umsetzt."
   },
   {
     id: "story-coop",
     section: "story",
     scene: "setup",
     target: "#setup-screen .setup-lede",
-    title: "Diskurs und Kompromiss",
-    body: "Auch wenn sich eure Grundwerte unterscheiden, müsst ihr mit den anderen Kandidatinnen und Kandidaten kooperieren. Am Tisch kennt ihr Parteizugehörigkeit und grobe Versprechen — nicht die genaue Siegstrategie."
+    title: "Zusammenarbeiten",
+    body: "Ihr habt unterschiedliche Ziele, müsst aber trotzdem zusammenarbeiten. Am Tisch seht ihr, wer welche Figur hat und grob welches Ziel — nicht den genauen Plan."
   },
   {
     id: "story-win",
     section: "story",
     scene: "setup",
     target: "#setup-length",
-    title: "Probezeit und Auswertung",
-    body: "Jede Runde ist eine Woche (3 oder 4 Monate). Wer zuerst 10 der eigenen Parteipunkte sammelt, hat sich das Stadtoberhaupt erkämpft. Bei Gleichstand entscheiden die Karmapunkte."
+    title: "Übung und Auswertung",
+    body: "Jede Runde ist eine Woche. Woche 1 ist Übung und zählt nicht. Danach 12 oder 16 Wertungswochen. Wer zuerst 10 eigene Punkte hat, gewinnt. Bei Gleichstand entscheidet das Karma."
   },
   {
     id: "setup-welcome",
     section: "setup",
     scene: "setup",
     target: "#setup-title",
-    title: "Willkommen im Pilotprojekt",
-    body: "Zu Beginn wählt ihr, wie viele Personen mitspielen und wie viele Wochen die Probezeit dauert. Jede Runde ist eine Woche. Anschließend werden die Rollen zugelost."
+    title: "Willkommen",
+    body: "Hier wählt ihr, wie viele mitspielen und wie lang das Spiel dauert. Danach werden die Rollen gemischt."
   },
   {
     id: "setup-count",
@@ -52,23 +52,23 @@ Nexus.TUTORIAL_STEPS = [
     scene: "setup",
     target: "#setup-player-count",
     title: "Personen am Tisch",
-    body: "Zwei oder drei Personen am selben Gerät. Aus dem Pool von sechs Charakteren werden so viele Rollen zugelost, wie Personen mitspielen."
+    body: "Zwei oder drei Personen am selben Gerät. Aus sechs Charakteren werden so viele gezogen, wie Personen mitspielen."
   },
   {
     id: "setup-length",
     section: "setup",
     scene: "setup",
     target: "#setup-length",
-    title: "Probezeit",
-    body: "3 Monate (12 Wochen) oder 4 Monate (16 Wochen). Bleibt fokussiert auf eure eigenen Wahlversprechen — nur die eigenen Parteipunkte führen zum Sieg."
+    title: "Spieldauer",
+    body: "3 Monate = Übung + 12 Wochen. 4 Monate = Übung + 16 Wochen. Nur deine eigenen Punkte führen zum Sieg."
   },
   {
     id: "setup-table",
     section: "setup",
     scene: "setup",
     target: "#setup-screen .setup-lede",
-    title: "Rollen und Versprechen",
-    body: "Nach dem Start werden die Rollen zugelost. Am Tisch kennt ihr Parteizugehörigkeit und grobe Wahlversprechen — nicht die genaue Siegstrategie der anderen."
+    title: "Rollen und Ziele",
+    body: "Nach dem Start werden die Figuren gezeigt. Alle sehen die Ziele. Die genaue Strategie bleibt offen."
   },
   {
     id: "setup-gear",
@@ -76,41 +76,32 @@ Nexus.TUTORIAL_STEPS = [
     scene: "setup",
     target: "#setup-screen .js-settings-btn",
     title: "Darstellung",
-    body: "Zahnrad: Tageslicht/Nachtstadt, UI-Größe, Grafik (Niedrig/Mittel/Hoch) und Biom. Einstellungen bleiben auf diesem Gerät gespeichert."
+    body: "Zahnrad: Nachtmodus, UI-Größe, Grafik und Boden. Die Einstellungen bleiben auf diesem Gerät."
   },
   {
     id: "setup-theme",
     section: "setup",
     scene: "setup",
     settings: "setup",
-    target: "#setup-screen .js-theme-pick",
-    title: "Licht",
-    body: "Tag und Nacht ändern Farben und Stadtlicht. Zahlen und Besitz bleiben lesbar."
-  },
-  {
-    id: "setup-scale",
-    section: "setup",
-    scene: "setup",
-    settings: "setup",
     target: "#setup-screen .settings-panel--lean",
-    title: "UI-Größe",
-    body: "Klein, Normal oder Groß skaliert Schriften und Knöpfe. Die Regeln ändern sich nicht."
+    title: "Licht und Größe",
+    body: "Nacht ändert Farben und Stadtlicht. Die UI-Größe skaliert Schriften und Knöpfe. Die Regeln bleiben gleich."
   },
   {
     id: "setup-start",
     section: "setup",
     scene: "setup",
     target: "#btn-start-game",
-    title: "Probezeit beginnen",
-    body: "Startet mit Teilnehmendenzahl und Probezeit. Weiter in der Spielerklärung öffnet nur einen Übungsdistrikt. Beenden legt ihn weg."
+    title: "Spiel starten",
+    body: "Startet mit eurer Auswahl. Die Spielerklärung zeigt nur einen Übungsdistrikt. Beenden schließt ihn wieder."
   },
   {
     id: "hud-round",
     section: "hud",
     scene: "build",
     target: ".brand",
-    title: "Verbleibende Tage",
-    body: "Oben links: wie viele Tage der Probezeit noch bleiben. Am letzten Tag wird ausgewertet, falls niemand vorher 10 Punkte hat."
+    title: "Verbleibende Wochen",
+    body: "Oben links siehst du die Übungswoche oder wie viele Wochen noch bleiben. Am Ende wird ausgewertet, falls niemand vorher 10 Punkte hat."
   },
   {
     id: "hud-turn",
@@ -118,7 +109,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#turn-row",
     title: "Wer dran ist",
-    body: "Jeder Chip zeigt Farbe und Figur. Der aktive Zug ist hervorgehoben. Fremde Chips zeigen öffentliche Daten — inklusive Fortschritt der Rolle."
+    body: "Jeder Chip zeigt Farbe und Figur. Wer aktiv ist, ist hervorgehoben. Fremde Chips zeigen öffentliche Infos und den Punktestand."
   },
   {
     id: "hud-wallet",
@@ -126,23 +117,23 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: ".wallet",
     title: "Ressourcen",
-    body: "Energie, Geld und Bandbreite. Große Zahl = Vorrat, kleine mit Plus = erwarteter Ertrag. Produktion kommt zu Zugbeginn als Flug von den Feldern."
+    body: "Energie, Geld und Daten. Die große Zahl ist dein Vorrat. Die kleine Zahl mit Plus ist der erwartete Ertrag zu Zugbeginn."
   },
   {
     id: "hud-risk",
     section: "hud",
     scene: "build",
     target: ".risk-pill",
-    title: "Risiko",
-    body: "Zahl plus Ursache (Cyber oder Netz) und Schwelle /8. Ab 8 kommt ein Ereignis. Bau-Kacheln zeigen Risiko-Delta; die Karte nennt Ursache und Gegensteuern."
+    title: "Karma",
+    body: "Karma geht von −5 bis +5. Es beeinflusst Ereignisse und entscheidet bei Gleichstand. Ablehnen von Angeboten kann Karma kosten."
   },
   {
     id: "hud-goal",
     section: "hud",
     scene: "build",
     target: "#goal-pill",
-    title: "Rollenpunkte",
-    body: "Dein Fortschritt in der eigenen Punktart (Farbe/Icon). Andere Arten siehst du nicht — nur was für deine Figur zählt."
+    title: "Deine Punkte",
+    body: "Hier siehst du deinen Stand in deiner Kategorie (Öko, Sozial, …). Andere Kategorien zählen für dich nicht."
   },
   {
     id: "dock-toggle",
@@ -158,8 +149,8 @@ Nexus.TUTORIAL_STEPS = [
     section: "district",
     scene: "build",
     target: "#map-viewport",
-    title: "Distrikt",
-    body: "Hex-Stadt. Straßen auf den Kanten, ein Hauptgebäude pro Feld. Rechtsziehen = Orbit, Linksziehen = Schieben, Rad = Zoom."
+    title: "Die Stadt",
+    body: "Hex-Felder. Straßen liegen auf den Kanten. Rechts ziehen dreht die Ansicht, links schiebt, Rad zoomt."
   },
   {
     id: "map-controls",
@@ -167,15 +158,15 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: ".map-controls",
     title: "Zoom",
-    body: "Plus/Minus und der Kreis setzen die Kamera zurück, damit Randfelder wieder im Bild sind."
+    body: "Plus, Minus und der Kreis setzen die Kamera zurück, damit Randfelder wieder sichtbar sind."
   },
   {
     id: "coach",
     section: "district",
     scene: "build",
     target: "#table-hint",
-    title: "Idle-Tipp",
-    body: "Bleibt die Hinweiszeile leer, bis du eine Weile nichts tippst — dann kommt ein konkreter Vorschlag zum Zug. Toasts darüber verschwinden von selbst."
+    title: "Tipp-Zeile",
+    body: "In der Übungswoche erklärt diese Zeile Schritt für Schritt, was du tun kannst. Später kommen kurze Tipps, wenn du eine Weile nichts tippst."
   },
   {
     id: "home-tile",
@@ -183,8 +174,8 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#district-canvas",
     fallback: "#map-viewport",
-    title: "Kontrollbüro",
-    body: "Dein Startfeld. Jede Runde etwas von allen drei Ressourcen. Antippen: Geräte am Leitstand."
+    title: "Dein Startfeld",
+    body: "Dein Startfeld liefert jede Runde etwas von allen drei Ressourcen. Antippen öffnet die Geräte."
   },
   {
     id: "expand-tile",
@@ -193,7 +184,7 @@ Nexus.TUTORIAL_STEPS = [
     target: "#district-canvas",
     fallback: "#map-viewport",
     title: "Nachbarfeld",
-    body: "Leere Nachbarn kannst du bebauen. Erstes Feld oft als Startcoupon gratis. Danach kosten Ressourcen. Jeder Typ hat einen Einzeiler, was er tut."
+    body: "Leere Felder neben deinem Netz kannst du bebauen. Das erste Feld ist oft kostenlos. Danach zahlst du Ressourcen."
   },
   {
     id: "legend",
@@ -202,8 +193,8 @@ Nexus.TUTORIAL_STEPS = [
     dock: true,
     legend: true,
     target: "#board-legend",
-    title: "Landnutzung",
-    body: "Wohnen, Energie, Rechenzentrum, Verkehr. Der farbige Rand zeigt Besitz. Gebäudetyp vor Besitzfarbe lesen."
+    title: "Was die Farben bedeuten",
+    body: "Wohnen, Strom, Daten, Verkehr und mehr. Der farbige Rand zeigt, wem ein Feld gehört."
   },
   {
     id: "goals",
@@ -211,8 +202,8 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     dock: true,
     target: "#goal-panel",
-    title: "Wahlversprechen",
-    body: "Figur, Punktart und Stand. Punkte entstehen an der Ursache (Bau, Karte, Ereignis, Handel) und fliegen zur Rolle. Bürgermeister = 10 Punkte oder beste Punktzahl am Limit."
+    title: "Dein Ziel",
+    body: "Figur, Punkteart und Stand. Punkte kommen von Bau, Karten, Ereignissen und Handel. Bürgermeister wird, wer 10 eigene Punkte hat — oder am Ende die meisten."
   },
   {
     id: "tracks",
@@ -220,8 +211,8 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     dock: true,
     target: "#goal-panel",
-    title: "Stadtwerte vs. Sieg",
-    body: "Sozial, Komfort, Umwelt und Sicherheit wirken weiter in Risiko und Events. Der Sieg läuft nur über deine Rollenpunkte — die Spurensumme gewinnt nicht."
+    title: "Nur deine Kategorie zählt",
+    body: "Stadtwerte können Events beeinflussen. Gewonnen wird aber nur mit deinen eigenen Punkten."
   },
   {
     id: "zone",
@@ -230,15 +221,15 @@ Nexus.TUTORIAL_STEPS = [
     dock: true,
     target: "#zone-inspect",
     title: "Feld prüfen",
-    body: "Typ, Besitzer, Ertrag. Eigene Felder: Aktionen im Feldmenü. Abriss nur, wenn das Netz zum Kontrollbüro verbunden bleibt. Das Büro selbst bleibt."
+    body: "Typ, Besitzer und Ertrag. Eigene Felder kannst du ausbauen oder abräumen, solange der Weg zum Startfeld bleibt."
   },
   {
     id: "hand",
     section: "actions",
     scene: "build",
     target: "#project-fan",
-    title: "Stadtakte",
-    body: "Ausschreibungen = drei Briefings (Kauf sofort). Hand = Briefing, Mandat oder Druckstück. Einmal pro Bauphase Akte ziehen."
+    title: "Karten",
+    body: "Hier liegen offene Angebote und deine Handkarten. Einmal pro Zug kannst du eine neue Akte ziehen."
   },
   {
     id: "trade-btn",
@@ -246,7 +237,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#btn-trade",
     title: "Markt",
-    body: "Öffnet den Stall-Markt: drei öffentliche Angebote pro Person. Fremde Annahmen sofort, höchstens zwei pro Zug."
+    body: "Drei öffentliche Angebote pro Person. Andere können sie sofort annehmen — höchstens zwei Mal pro Zug."
   },
   {
     id: "end-btn",
@@ -254,7 +245,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#btn-end-round",
     title: "Zug beenden",
-    body: "Schließt deinen Zug. In Runde 1 erst nach dem Startcoupon. Danach Übergabe an die nächste Person."
+    body: "Beendet deinen Zug. In der Übungswoche erst nach dem kostenlosen Nachbarfeld. Danach geht das Gerät weiter."
   },
   {
     id: "expand-types",
@@ -262,23 +253,23 @@ Nexus.TUTORIAL_STEPS = [
     scene: "expand",
     target: "#expand-choices",
     title: "Feldtyp",
-    body: "Wohnen (Bandbreite, braucht Rechenzentrum), Solar/Umspannwerk, ein Rechenzentrum (offen oder geschlossen), Parkplatz/Verkehr. Einzeiler auf der Kachel erklärt den Sinn."
+    body: "Strom, Geld, Daten oder Sonstiges. Grüne Einträge passen zu deinem Ziel. Kurze Texte auf den Kacheln erklären den Nutzen."
   },
   {
     id: "expand-variant",
     section: "build",
     scene: "expand-variant",
     target: "#expand-variants",
-    title: "Rechenzentrum",
-    body: "Pro Person nur eines. Offen = günstiger, mehr Risiko. Geschlossen = teurer, sicherer. Später kannst du den Modus gegen Kosten wechseln."
+    title: "Varianten",
+    body: "Manche Felder haben Varianten (zum Beispiel Wind oder Solar). Wähle, was zu deinem Ziel und deinen Ressourcen passt."
   },
   {
     id: "devices",
     section: "build",
     scene: "home",
     target: "#device-list",
-    title: "Kontrollbüro: Cloud oder Lokal",
-    body: "Drei Pfade am Leitstand (Wohnklima, Sicherheit, Mobilität/Stadt). Stufe 2 braucht Stufe 1. Cloud = Innovation und Daten-Upkeep; Lokal = Verlässlichkeit ohne Upkeep. Alles Gebaute ist öffentlich."
+    title: "Geräte am Startfeld",
+    body: "Drei Pfade: Wohnklima, Sicherheit, Mobilität. Die nächste Stufe braucht die vorherige. Cloud ist günstiger, kostet laufend Daten. Lokal ist teurer und robuster. Alles Gebaute ist öffentlich."
   },
   {
     id: "device-modes",
@@ -286,7 +277,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "home-device",
     target: "#device-list",
     title: "Cloud oder lokal",
-    body: "Cloud günstiger, zieht Daten und erhöht Karma-Druck. Lokal teurer, läuft bei Netzausfall weiter. Prognose steht auf der Karte."
+    body: "Cloud: günstiger Einstieg, laufende Datenkosten. Lokal: teurer, keine laufenden Datenkosten, läuft bei Netzproblemen weiter."
   },
   {
     id: "trade-modal",
@@ -294,8 +285,8 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#stall-panel",
     fallback: "#btn-trade",
-    title: "Stall setzen",
-    body: "Eigene Slots: was du gibst und was du willst (Ressourcen oder 1 Parteipunkt). Angebot bleibt liegen, bis jemand annimmt oder du es löschst."
+    title: "Markt-Angebot setzen",
+    body: "Trage ein, was du gibst und was du willst (Ressourcen oder 1 eigener Punkt). Das Angebot bleibt, bis jemand annimmt oder du es löschst."
   },
   {
     id: "trade-respond",
@@ -303,8 +294,8 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#stall-board",
     fallback: "#stall-panel",
-    title: "Stall annehmen",
-    body: "Fremde Angebote antippen — Tausch sofort. Max. zwei Annahmen pro Zug. Danach ist der Slot leer."
+    title: "Markt annehmen",
+    body: "Fremde Angebote antippen — der Tausch passiert sofort. Maximal zwei Annahmen pro Zug."
   },
   {
     id: "event",
@@ -313,7 +304,7 @@ Nexus.TUTORIAL_STEPS = [
     target: "#event-choices",
     fallback: "#event-modal .modal-card",
     title: "Ereignis",
-    body: "Karte nennt Ursache und Wahl. Effekte treffen Ressourcen, Spuren, Risiko oder Rollenpunkte — immer mit klarem Vorzeichen. Kein reiner Glückssieg."
+    body: "Die Karte sagt, was passiert. Die Buttons zeigen die Folgen. Es geht um Ressourcen, Punkte oder Karma — nicht um reines Glück."
   },
   {
     id: "role-reveal",
@@ -321,8 +312,8 @@ Nexus.TUTORIAL_STEPS = [
     scene: "role_reveal",
     target: "#btn-role-reveal-ok",
     fallback: "#role-reveal-modal .modal-card",
-    title: "Rollen zeigen",
-    body: "Zu Beginn erscheinen alle Figuren und Versprechen gemeinsam. Danach weiß der Tisch, wer worauf spielt."
+    title: "Figuren zeigen",
+    body: "Zu Beginn liegen alle Figuren und Ziele offen. Danach startet die Übungswoche."
   },
   {
     id: "handoff",
@@ -331,7 +322,7 @@ Nexus.TUTORIAL_STEPS = [
     target: "#btn-handoff-ok",
     fallback: "#handoff-modal .modal-card",
     title: "Zugübergabe",
-    body: "Nur „du bist dran“. Kein Verdunkeln von Rolle oder Kasse — das Brett bleibt lesbar."
+    body: "Nur „Ich bin dran“. Rolle und Kasse bleiben sichtbar — das Brett bleibt lesbar."
   },
   {
     id: "public-player",
@@ -339,8 +330,8 @@ Nexus.TUTORIAL_STEPS = [
     scene: "public",
     target: "#public-player-devices",
     fallback: "#public-player-modal .modal-card",
-    title: "Öffentliche Ansicht",
-    body: "Fremde Chips: Figur, Ausrichtung, Zonen, Geräte, Rollenfortschritt. So bleibt Kooperation und Konkurrenz nachvollziehbar."
+    title: "Andere ansehen",
+    body: "Fremde Chips zeigen Figur, Zielstand, Felder und Geräte. So bleibt klar, womit die anderen arbeiten."
   },
   {
     id: "end-screen",
@@ -349,7 +340,7 @@ Nexus.TUTORIAL_STEPS = [
     target: "#btn-restart",
     fallback: "#end-screen .modal-card",
     title: "Spielende",
-    body: "Sofortsieg bei 10 Punkten nach voller Runde, sonst die meisten Rollenpunkte am Limit. Neue Partie führt zurück zum Start."
+    body: "Sofortsieg bei 10 eigenen Punkten nach einer vollen Wertungswoche. Sonst gewinnt, wer am Limit die meisten eigenen Punkte hat. Danach könnt ihr neu starten."
   },
   {
     id: "hud-gear",
