@@ -10,16 +10,34 @@
 ## Setting
 
 Hot-Seat **2–3** Personen, ein Gerät. Sechs Charaktere im Pool (Zufall). Rollen, Kassen, Ziele, Fortschritt **öffentlich**.  
-Probephase: **12 Wochen** (3 Monate) oder **16 Wochen** (4 Monate). Setup-Hinweis: nur wer sein **Wahlversprechen** erfüllt, kommt als Bürgermeisterin in Betracht — deshalb zählen nur Punkte der eigenen Metrik.
+Probephase: **13 Wochen** (3 Monate: 1 Übung + 12 Wertung) oder **17 Wochen** (4 Monate: 1 Übung + 16 Wertung). Setup-Labels: „3 Monate · Übung + 12 Wochen“ / „4 Monate · Übung + 16 Wochen“.  
+Nur wer sein **Ziel** (eigene Metrik) erfüllt, kommt als Bürgermeisterin in Betracht — deshalb zählen nur Punkte der eigenen Metrik.
 
 Flavor (Stadt Speeshain, #GGW, Günter Grottgrüber): [`KONZEPTPAPIER.md`](KONZEPTPAPIER.md) — **kein Regelvertrag**.
+
+---
+
+## Sprache (UI)
+
+Spielertexte in **einfachen Sätzen** oder kurzen Stichpunkten. Kein Fachjargon ohne Erklärung. Texte setzen kein volles Spielverständnis voraus — Anfänger am Tisch sind der Normalfall.
+
+---
+
+## Übungswoche (Runde 1)
+
+- `state.round === 1` und noch nicht `practiceWeekDone` → **Übungswoche** (zählt nicht zur Wertung).
+- Jede Person spielt einen **normalen Zug**. Ein Coach (`state.coach`) zeigt Mechaniken **Stück für Stück** (Beats in `data/coach-beats.js`).
+- Ressourcen, Bauten und Punkte aus der Übung **bleiben**.
+- Am Ende der Übungswoche: **kein** Sofortsieg, **kein** Fallback-Sieg, **kein** `tickActiveContracts`. Dann `round = 2`, `practiceWeekDone`, Coach zu — Wertung beginnt.
+- Wertungswochen: `2` … `maxRounds`. Siegcheck nach voller Wertungswoche; Fallback wenn `newRound > maxRounds`.
+- Overlay-Anleitung (`data/tutorial.js`) bleibt zusätzlich; **keine** eigene `turnPhase` für Tutorial.
 
 ---
 
 ## Sieg
 
 - **10 Siegpunkte** der **eigenen** Metrik (`eco` / `trust` / `finance` / `innovation` / `image` / `comfort`).
-- Check nach voller Woche; am Limit: höchste eigene Punktzahl; **Tiebreak = höheres Karma**.
+- Check nach voller **Wertungswoche**; am Limit: höchste eigene Punktzahl; **Tiebreak = höheres Karma**.
 - Contest/Skandal: der **10.** eigene Punkt kommt nicht aus Kontern (Cap bei 9).
 
 ### Metrik-Farben
@@ -130,15 +148,15 @@ Limit 7. Typen u. a. Ressourcengeschenk, Umwandlung, Zufalls-Ausbau, Freifeld,
 2. Ernte automatisch  
 3. Bau / Ausbau / Abriss / Karten / Stall / Übertragung  
 4. Auftrags-Buttons  
-5. Zugende → nächste Person; nach allen: Woche+1, Fristen, Siegcheck  
+5. Zugende → nächste Person; nach allen: Woche+1, Fristen (nur Wertungswoche), Siegcheck (nur Wertungswoche)
 
 ---
 
 ## Geräte / Leitstand
 
-Am **Kontrollbüro**. 9 Geräte-IDs, öffentlich (Cloud und lokal).  
-**Cloud:** günstiger Einstieg, laufender **Daten-Upkeep**, höheres Karma-/Event-Risiko, Innovation-Flavor.  
-**Lokal:** höhere Kosten, kein Daten-Upkeep, Karma+/Verlässlichkeit beim Bau, läuft bei Cloud-Ausfall weiter.  
+Am **Kontrollbüro** (UI: Geräte am Startfeld). 9 Geräte-IDs, öffentlich (Cloud und lokal).  
+**Cloud:** günstiger Einstieg, laufende **Datenkosten**, höheres Karma-/Event-Risiko, Innovation-Flavor.  
+**Lokal:** höhere Kosten, keine laufenden Datenkosten, Karma+/Verlässlichkeit beim Bau, läuft bei Cloud-Ausfall weiter.  
 Upgrade Cloud→Lokal = Differenzkosten.
 
 **Pfade** (Stufe n braucht Stufe n−1 gebaut, Modus egal):
@@ -153,10 +171,17 @@ Daten: `nexus/js/data/devices.js`. Flavor: [`KONZEPTPAPIER.md`](KONZEPTPAPIER.md
 
 ---
 
+## Visuals / Dependencies
+
+- Board: vendored Three.js + Kenney-`.glb` unter `nexus/vendor/`.
+- **HUD / Setup:** UI-Hilfsbibliotheken erlaubt (vendored unter `nexus/vendor/` und/oder dokumentierter schlanker Build), solange Spielregeln DOM-frei in `state.js` bleiben. Neue Abhängigkeit kurz in CHANGELOG/DESIGN nennen; nach JS/CSS `?v=` erhöhen.
+
+---
+
 ## Was bewusst fehlt
 
-Koalition, Material-Transport, Online-Multiplayer, Catch-up, zweite Tutorial-Phase.
+Koalition, Material-Transport, Online-Multiplayer, Catch-up.
 
 ## Agent-Ownership
 
-Siehe `AGENTS.md`. Regeln nur `state.js` (+ risk/mobility/projects/arc ohne DOM). Nach JS/CSS `?v=` in `index.html`.
+Siehe `AGENTS.md`. Regeln nur `state.js` (+ risk/mobility/projects/arc ohne DOM). Nach JS/CSS `?v=` in `index.html`. Nach abgeschlossener Arbeitwelle committen und pushen.

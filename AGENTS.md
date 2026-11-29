@@ -43,14 +43,22 @@ Hot-Seat Smart-City (2–3 Spieler, ein Gerät; 6 Charaktere im Pool). Einstieg 
 
 ## Konventionen
 
-- UI: Deutsch.
+- UI: Deutsch, einfache Sätze/Stichpunkte für Anfänger (siehe DESIGN „Sprache“).
 - Prefs: `nexus-theme`, `nexus-ui-scale`, `nexus-cam-pitch`, `nexus-board-quality`, `nexus-biome`.
 - Nach JS/CSS: `?v=` in `nexus/index.html` erhöhen.
 - Gewinner / Ressourcen / Zonen / Sichtbarkeit: nur DESIGN, nicht hier.
 
+## Git-Wellen
+
+Nach **jeder abgeschlossenen Arbeitwelle** (sinnvoller Meilenstein: Verträge, Feature, UI-Pass, Copy): lokal **committen und pushen**. Viele kleine Wellen statt einem Monster-Commit. Kein force-push; keine Secrets; keine leeren Commits. Explizite Nutzer-Anweisung zum Commit ist **nicht** nötig, wenn die Welle fertig ist.
+
+## UI-Libraries
+
+HUD-/Setup-Hilfsbibliotheken sind **erlaubt** laut DESIGN „Visuals / Dependencies“ (vendored unter `nexus/vendor/` und/oder dokumentierter schlanker Build). Spielregeln bleiben DOM-frei in `state.js`. Board: weiter vendored Three.js + Kenney. Online-Multiplayer, Accounts, Persistenz, Test-Frameworks nur nach expliziter Anfrage.
+
 ## Nicht bauen ohne explizite Anfrage
 
-React/Vue, Bundler, npm, Test-Frameworks, Online-Multiplayer, Accounts, Persistenz, Voll-GLTF-Bibliothek. Three.js + `GLTFLoader` + wenige Kenney-`.glb` (Commercial/Industrial) nur vendored unter `nexus/vendor/` laut DESIGN. Lücken in DESIGN unter „fehlt“.
+Online-Multiplayer, Accounts, Persistenz, Voll-GLTF-Bibliothek jenseits DESIGN. Lücken in DESIGN unter „fehlt“.
 
 ## Fallen (Hot-Seat)
 
@@ -58,4 +66,4 @@ React/Vue, Bundler, npm, Test-Frameworks, Online-Multiplayer, Accounts, Persiste
 - Alle gebauten Geräte öffentlich; `Nexus.boardGadgetsFor`.
 - Produktion zu Zugbeginn; 2p- und 5–6p-Skalierung in `roles.js`.
 - Daten aus Wohnen ohne eigenes Datenzentrum = 0; DC-Limit je 7 eigene Felder.
-- Anleitung = Overlay, keine neue `turnPhase`.
+- Anleitung = Overlay, keine neue `turnPhase`. Übungswoche = `round === 1` + Coach, keine eigene Phase.

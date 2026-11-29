@@ -11,7 +11,7 @@ Agents: diese Datei für Setup-/Event-/Sieg-Copy und Speeshain-Kontext lesen. Da
 
 - **Stadt:** Speeshain.
 - **Vorgeschichte:** Lange Amtszeit von Bürgermeister Günter Grottgrüber → Bürgerinitiative **#GünterGehWeg / #GGW** → Rücktritt nach Shitstorm.
-- **Pilotprojekt:** Kandidat\*innen beweisen in einer Probezeit (12 oder 16 Wochen), dass sie ihre **Wahlversprechen** umsetzen.
+- **Pilotprojekt:** Kandidat\*innen beweisen in einer Probezeit (Übungswoche + 12 bzw. 16 Wertungswochen), dass sie ihre **Ziele** umsetzen. UI-Ton: einfache Sätze für Anfänger.
 - **Zugelosene Stadtteile** als Testgebiete. Am Tisch kennt man Parteizugehörigkeit / grobe Ausrichtung; die genaue Siegstrategie bleibt zunächst undeutlich.
 - **Kernziel:** Wohl und Verbesserung der Stadt; Kooperation trotz unterschiedlicher Werte.
 - **Auswertung:** Umsetzungen vs. Versprechen und Zufriedenheit. Bei sehr ähnlichen Erfolgen: genauere Analyse bis hin zu **Koalition** (Flavor; Code-Koalition nur wenn DESIGN sie vorsieht).
@@ -22,11 +22,11 @@ Agents: diese Datei für Setup-/Event-/Sieg-Copy und Speeshain-Kontext lesen. Da
 
 | Ort | Ton |
 | --- | --- |
-| Setup-Framing | Erzählton wie Anleitung: ihr-Ansprache, Günter/#GGW-Story, dann Parteipunkte/Karma — kein Telegramm-UI-Jargon |
-| Rollen-Reveal | Kandidatur / Wahlversprechen, öffentlich am Tisch |
+| Setup-Framing | Erzählton: ihr-Ansprache, Günter/#GGW-Story, dann eigene Punkte/Karma — einfache Sätze, kein UI-Jargon |
+| Rollen-Reveal | Kandidatur / Ziel, öffentlich am Tisch; Karten untereinander |
 | Events | Stadtpolitik Speeshain: Wetter, Netz, Presse, Protest, Lobby, Cyber — nicht generisches Tech-Demo |
-| Sieg-Copy | Versprechen durchgesetzt / Karma-Tiebreak / (Flavor) Koalition |
-| Anleitung / Tutorial | Wochen = Runden; Kontrollbüro; Felder; Karma-Balken |
+| Sieg-Copy | Ziel erreicht / Karma-Tiebreak / (Flavor) Koalition |
+| Anleitung / Übungswoche | Wochen = Runden; erste Woche üben mit Coach; Geräte am Startfeld; Felder; Karma |
 
 ---
 

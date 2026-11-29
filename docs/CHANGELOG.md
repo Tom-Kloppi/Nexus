@@ -4,6 +4,14 @@ Neueste Welle zuerst. Das ist die **Geschichte** des spielbaren Stands — nicht
 
 Neue spielbare Welle: hier einen Block anlegen (Datum, Branch, Warum, Regeln, Grafik). DESIGN nur ändern, wenn sich der Vertrag ändert.
 
+## Übungswoche · einfache Sprache · UI-Symmetrie (2026-11-29)
+
+**Warum.** Anfänger brauchten eine geführte erste Woche und lesbare UI ohne Jargon; Setup/HUD-Ausrichtung war uneinheitlich.
+
+**Regeln.** Probezeit 13 / 17 Wochen (1 Übung + 12 bzw. 16 Wertung). Übungswoche: echte Züge, Coach-Beats, kein Siegcheck/keine Fristen. Vertrag: DESIGN Setting, Übungswoche, Sprache, Visuals/Dependencies. Agent: Wellen-Commit/Push und UI-Libraries in AGENTS / cursor rules.
+
+**UI / Copy.** Setup- und HUD-Gruppen symmetrisch und skalierend; Charakterkarten vertikal; spielerseitige Texte in einfachen Sätzen/Stichpunkten.
+
 ## Leitstand-Geräte-Pfade (2026-11-28)
 
 **Warum.** Cloud vs. lokal wirkte wie „immer das Günstigere“; Konzept und Playtest wollten lesbare Folgen und einen roten Faden am Kontrollbüro.

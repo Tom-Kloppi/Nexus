@@ -8,7 +8,11 @@ Token sparen, richtige Datei zuerst, keine Tool-Fiktion.
 
 Optional: Cursor lädt `AGENTS.md` und `.cursor/rules/nexus.mdc`. Ignore: PDFs/Skills aus dem Standardkontext; **`AGENTS.md`, `docs/DESIGN.md`, `docs/CHANGELOG.md` nicht ignorieren.**
 
-Kein npm/Node/Test-Runner nötig.
+Spielregeln brauchen keinen Bundler. HUD-/Setup-UI-Libraries sind laut DESIGN erlaubt (vendored unter `nexus/vendor/` o. Ä.; `?v=` erhöhen; kurz in CHANGELOG nennen).
+
+## Git-Wellen
+
+Nach jeder abgeschlossenen Arbeitwelle: committen und pushen. Kleine Wellen; kein force-push; keine Secrets; keine leeren Commits. Details: `AGENTS.md`.
 
 ## Lesepfad
 
@@ -44,6 +48,8 @@ Skills unter `.agents/skills/` nur bei Motion-Tasks.
 ## Checkliste vor Commit
 
 - [ ] `nexus.mdc`: state/render/board3d-Trennung, `?v=` bei JS/CSS
-- [ ] Nur Dateien laut Auftrag
+- [ ] Nur Dateien der aktuellen Welle
 - [ ] Vertragsänderung? DESIGN + kurzer CHANGELOG-Block
+- [ ] Neue UI-Library? Vendor-Pfad / DESIGN Dependencies / CHANGELOG
 - [ ] Reine Doku: kein `?v=`
+- [ ] Push nach erfolgreichem Commit
