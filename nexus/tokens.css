@@ -1592,14 +1592,14 @@ body.is-overlay-lock #nx-overlay {
   margin-top: 0;
 }
 
-.nx-setup .setup-actions .nx-btn.is-ghost {
-  flex: 0 1 auto;
-  white-space: nowrap;
-}
-
+.nx-setup .setup-actions .nx-btn.is-ghost,
+.nx-setup .setup-actions .nx-btn.primary,
 .nx-setup .setup-actions .nx-btn.primary-grow {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
+  min-height: 2.75rem;
+  white-space: normal;
+  text-align: center;
 }
 
 .nx-setup .nx-setup-framing {
