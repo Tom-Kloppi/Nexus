@@ -114,10 +114,10 @@ Nexus.PLAYER_COLORS = ["#1FA83A", "#E02020", "#F0C000", "#F7F4EC", "#1560E0", "#
 Nexus.PLAYER_COLOR_NAMES = ["Grün", "Rot", "Gelb", "Weiß", "Blau", "Dunkelbraun"];
 Nexus.UNCLAIMED_GRAY = "#E2E2E2";
 
-/* Probephase in Wochen (3 bzw. 4 Monate). */
+/* Probephase in Wochen: 1 Übung + Wertung (3 bzw. 4 Monate). */
 Nexus.GAME_LENGTHS = [
-  { id: "short", label: "3 Monate · 12 Wochen", rounds: 12 },
-  { id: "standard", label: "4 Monate · 16 Wochen", rounds: 16 }
+  { id: "short", label: "3 Monate · Übung + 12 Wochen", rounds: 13, scoredRounds: 12 },
+  { id: "standard", label: "4 Monate · Übung + 16 Wochen", rounds: 17, scoredRounds: 16 }
 ];
 
 /* Sechs Hex-Ecken, Uhrzeigersinn ab Nordost. Fairer Spread: 2 gegenüber, 3 jeder zweite, 4 Raute, 5 eine Lücke, 6 alle. */

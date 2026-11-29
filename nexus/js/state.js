@@ -2369,6 +2369,14 @@ window.Nexus = window.Nexus || {};
     };
   }
 
+  function isPracticeWeek(state) {
+    return !!(state && state.round === 1 && !state.practiceWeekDone);
+  }
+
+  function isScoredWeek(state) {
+    return !isPracticeWeek(state);
+  }
+
   function startGame(playerCount, gameLengthId, options) {
     options = options || {};
     playerCount = Math.max(C.MIN_PLAYERS, Math.min(C.MAX_PLAYERS, Number(playerCount) || 3));
@@ -2425,7 +2433,15 @@ window.Nexus = window.Nexus || {};
       screen: "game",
       round: 1,
       maxRounds: gameLength.rounds || C.MAX_ROUNDS,
+      scoredRounds: gameLength.scoredRounds || Math.max(0, (gameLength.rounds || C.MAX_ROUNDS) - 1),
       gameLengthLabel: gameLength.label,
+      practiceWeekDone: false,
+      coach: {
+        active: true,
+        beatIndex: 0,
+        doneBeats: {},
+        playerDone: {}
+      },
       hexRadius: C.HEX_RADIUS,
       currentPlayerIndex: 0,
       turnPhase: "role_reveal",
@@ -2454,7 +2470,12 @@ window.Nexus = window.Nexus || {};
         {
           round: 1,
           playerName: null,
-          text: "Neues Spiel: " + playerCount + " Spieler, " + gameLength.rounds + " Wochen Probezeit. Jeder hat einen Startcoupon für ein kostenloses Feld."
+          text:
+            "Neues Spiel: " +
+            playerCount +
+            " Spieler. Woche 1 ist Übung (zählt nicht), danach " +
+            (gameLength.scoredRounds || gameLength.rounds - 1) +
+            " Wertungswochen. Jeder hat ein kostenloses erstes Feld."
         }
       ]
     };
@@ -3361,12 +3382,15 @@ window.Nexus = window.Nexus || {};
 
     var nextIndex = state.currentPlayerIndex + 1;
     if (nextIndex >= state.players.length) {
-      var instantWin = checkInstantWinAtRoundEnd(next);
-      if (instantWin) {
-        return instantWin;
+      var practice = isPracticeWeek(next);
+      if (!practice) {
+        var instantWin = checkInstantWinAtRoundEnd(next);
+        if (instantWin) {
+          return instantWin;
+        }
       }
       var newRound = state.round + 1;
-      if (newRound > state.maxRounds) {
+      if (!practice && newRound > state.maxRounds) {
         return resolveFallbackWinner(next);
       }
       next.round = newRound;
@@ -3380,8 +3404,22 @@ window.Nexus = window.Nexus || {};
           blockTransferThisRound: false
         });
       });
-      next = tickActiveContracts(next);
-      next.log = addLog(next, null, "Woche " + newRound + " beginnt. Gerät an " + next.players[0].name + " weitergeben.");
+      if (practice) {
+        next.practiceWeekDone = true;
+        next.coach = Object.assign({}, next.coach || {}, { active: false, beatIndex: 0 });
+        next.log = addLog(
+          next,
+          null,
+          "Übungswoche vorbei. Jetzt zählen die Wochen. Gerät an " + next.players[0].name + " weitergeben."
+        );
+      } else {
+        next = tickActiveContracts(next);
+        next.log = addLog(
+          next,
+          null,
+          "Woche " + newRound + " beginnt. Gerät an " + next.players[0].name + " weitergeben."
+        );
+      }
     } else {
       next.currentPlayerIndex = nextIndex;
       next.turnPhase = "handoff";
@@ -4890,6 +4928,8 @@ window.Nexus = window.Nexus || {};
 
   Nexus.createSetupState = createSetupState;
   Nexus.startGame = startGame;
+  Nexus.isPracticeWeek = isPracticeWeek;
+  Nexus.isScoredWeek = isScoredWeek;
   Nexus.tutorialView = tutorialView;
   Nexus.acknowledgeRoleReveal = acknowledgeRoleReveal;
   Nexus.acknowledgeHandoff = acknowledgeHandoff;
@@ -5179,12 +5219,12 @@ window.Nexus = window.Nexus || {};
       throw new Error("RESOURCE_KEYS length");
     }
     var state = startGame(2, "short");
-    if (state.maxRounds !== 12) {
-      throw new Error("short weeks 12");
+    if (state.maxRounds !== 13 || state.scoredRounds !== 12 || !isPracticeWeek(state)) {
+      throw new Error("short weeks 13 with practice");
     }
     var longGame = startGame(2, "standard");
-    if (longGame.maxRounds !== 16) {
-      throw new Error("standard weeks 16");
+    if (longGame.maxRounds !== 17 || longGame.scoredRounds !== 16) {
+      throw new Error("standard weeks 17 with practice");
     }
     var player = state.players[0];
     if (

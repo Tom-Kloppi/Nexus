@@ -92,8 +92,8 @@
               <div class="setup-block nx-setup-block">
                 <p class="setup-label nx-field-label">Probezeit</p>
                 <div class="pick-row nx-choice-row" id="setup-length">
-                  <button type="button" class="btn setup-choice nx-choice" data-length="short">3 Monate · 12 Wochen</button>
-                  <button type="button" class="btn setup-choice nx-choice is-selected" data-length="standard">4 Monate · 16 Wochen</button>
+                  <button type="button" class="btn setup-choice nx-choice" data-length="short">3 Monate · Übung + 12 Wochen</button>
+                  <button type="button" class="btn setup-choice nx-choice is-selected" data-length="standard">4 Monate · Übung + 16 Wochen</button>
                 </div>
               </div>
               <div class="setup-block nx-setup-block">
@@ -171,8 +171,9 @@
           <div class="brand">
             <h1>NEXUS</h1>
             <p class="day-line">
-              Noch <span id="stat-days-left" class="t-digit-group">14</span>
-              <span class="day-max">Tage</span>
+              <span id="stat-weeks-label">Noch</span>
+              <span id="stat-days-left" class="t-digit-group">13</span>
+              <span class="day-max" id="stat-weeks-unit">Wochen</span>
             </p>
           </div>
 
@@ -560,7 +561,7 @@
 
     <script src="vendor/three.min.js?v=75"></script>
     <script src="vendor/GLTFLoader.js?v=2"></script>
-    <script src="js/data/constants.js?v=109"></script>
+    <script src="js/data/constants.js?v=110"></script>
     <script src="js/data/neutral-sites.js?v=98"></script>
     <script src="js/data/tiles.js?v=75"></script>
     <script src="js/data/devices.js?v=77"></script>
@@ -585,7 +586,7 @@
     <script src="js/role-avatars.js?v=89"></script>
     <script src="js/roles.js?v=102"></script>
     <script src="js/goals.js?v=2"></script>
-    <script src="js/state.js?v=119"></script>
+    <script src="js/state.js?v=120"></script>
     <script src="js/board-look.js?v=75"></script>
     <script src="js/board-props.js?v=76"></script>
     <script src="js/board-kit.js?v=80"></script>
@@ -593,7 +594,7 @@
     <script src="js/data/fillers.js?v=93"></script>
     <script src="js/board-edges.js?v=22"></script>
     <script src="js/board3d.js?v=183"></script>
-    <script src="js/render.js?v=121"></script>
+    <script src="js/render.js?v=122"></script>
     <script src="js/ui/overlay.js?v=1"></script>
     <script src="js/ui/components.js?v=1"></script>
     <script src="js/ui/karma.js?v=1"></script>

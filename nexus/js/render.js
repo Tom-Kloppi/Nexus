@@ -2638,6 +2638,38 @@ window.Nexus = window.Nexus || {};
     walletItem.classList.add("is-res-flash");
   }
 
+  function renderWeekCounter(state) {
+    var labelEl = document.getElementById("stat-weeks-label");
+    var unitEl = document.getElementById("stat-weeks-unit") || document.querySelector(".day-max");
+    var daysEl = document.getElementById("stat-days-left");
+    var practice = Nexus.isPracticeWeek && Nexus.isPracticeWeek(state);
+    if (practice) {
+      if (labelEl) {
+        labelEl.textContent = "";
+      }
+      if (unitEl) {
+        unitEl.textContent = "Übungswoche";
+      }
+      if (daysEl) {
+        setDigitGroup(daysEl, "·", false);
+      }
+      return;
+    }
+    var left = Math.max(0, (state.maxRounds || 0) - (state.round || 1) + 1);
+    if (state.turnPhase === "gameover" || state.round > state.maxRounds) {
+      left = 0;
+    }
+    if (labelEl) {
+      labelEl.textContent = "Noch";
+    }
+    if (unitEl) {
+      unitEl.textContent = left === 1 ? "Woche" : "Wochen";
+    }
+    if (daysEl) {
+      setDigitGroup(daysEl, left, false);
+    }
+  }
+
   function renderWallet(state) {
     var player = Nexus.currentPlayer(state);
     if (Nexus.isHotSeatShield(state)) {
@@ -2648,11 +2680,7 @@ window.Nexus = window.Nexus || {};
           expect.textContent = "";
         }
       });
-      var leftEarly = Math.max(0, (state.maxRounds || 0) - (state.round || 1) + 1);
-      if (state.round > state.maxRounds) {
-        leftEarly = 0;
-      }
-      setDigitGroup(document.getElementById("stat-days-left"), leftEarly, false);
+      renderWeekCounter(state);
       var karmaEarly = document.getElementById("stat-karma") || document.getElementById("stat-risk");
       setDigitGroup(karmaEarly, "–", false);
       var causeEarly = document.getElementById("karma-cause") || document.getElementById("risk-cause");
@@ -2691,14 +2719,7 @@ window.Nexus = window.Nexus || {};
         expect.textContent = "+" + formatNumber(expected[key]);
       }
     });
-    var daysLeft = Math.max(0, (state.maxRounds || 0) - (state.round || 1) + 1);
-    if (state.turnPhase === "gameover" || state.round > state.maxRounds) {
-      daysLeft = 0;
-    }
-    var daysEl = document.getElementById("stat-days-left");
-    if (daysEl) {
-      setDigitGroup(daysEl, daysLeft, false);
-    }
+    renderWeekCounter(state);
     var karma = player.karma || 0;
     if (Nexus.UI && Nexus.UI.Karma && Nexus.UI.Karma.render) {
       Nexus.UI.Karma.render(state);
