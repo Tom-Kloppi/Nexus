@@ -167,11 +167,16 @@ window.Nexus = window.Nexus || {};
       hideTip();
     });
     document.body.addEventListener("pointerdown", function (event) {
-      if (menu && !menu.hidden && !menu.contains(event.target)) {
+      if (
+        menu &&
+        !menu.hidden &&
+        !menu.contains(event.target) &&
+        !event.target.closest("#map-viewport")
+      ) {
         closeMenu();
       }
       var host = event.target.closest("[data-gloss], [data-help]");
-      if (!host) {
+      if (!host || (menu && menu.contains(host))) {
         return;
       }
       window.clearTimeout(holdTimer);
@@ -331,7 +336,11 @@ window.Nexus = window.Nexus || {};
     button.setAttribute("data-help", help);
     var badge =
       action.pointsPreview > 0
-        ? '<span class="sp-badge" title="Vorschau: Punkte fürs Ziel">+' + action.pointsPreview + " P</span>"
+        ? '<span class="sp-badge" title="Punkte für dein Ziel"><span class="sp-badge-dot" aria-hidden="true"></span>+' +
+          action.pointsPreview +
+          " Punkt" +
+          (action.pointsPreview === 1 ? "" : "e") +
+          "</span>"
         : "";
     button.innerHTML =
       "<strong>" +
@@ -373,18 +382,17 @@ window.Nexus = window.Nexus || {};
   }
 
   function openDeviceMenu() {
-    var offers = Nexus.FieldActions.deviceOffers(api.getState());
-    menu.innerHTML = "";
-    if (!offers.length) {
-      closeMenu();
-      return;
+    closeMenu();
+    var ui = api.getUi && api.getUi();
+    if (ui) {
+      ui.homeOpen = true;
+      ui.inspectedZoneId = null;
     }
-    offers.forEach(function (action) {
-      paintAction(action, function () {
-        applyAction(action);
-      });
-    });
-    menu.hidden = false;
+    if (api.commit) {
+      api.commit(api.getState());
+    } else if (Nexus.render) {
+      Nexus.render(api.getState(), ui);
+    }
   }
 
   function openBuildTree(x, y, tree) {
@@ -751,7 +759,7 @@ window.Nexus = window.Nexus || {};
     if (state && state.screen === "game") {
       var marketLabel = document.createElement("p");
       marketLabel.className = "akte-fan-label nx-rail-label";
-      marketLabel.textContent = "Ausschreibungen";
+      marketLabel.textContent = "Offene Angebote";
       fan.appendChild(marketLabel);
     }
     var market = (state && state.projectMarket) || [];
@@ -1065,6 +1073,15 @@ window.Nexus = window.Nexus || {};
       if (next !== base) {
         Nexus.Sfx.play("card");
         api.commit(next);
+        var karmaPill = document.getElementById("karma-pill") || document.getElementById("risk-pill");
+        if (karmaPill) {
+          karmaPill.classList.remove("is-draw-pulse");
+          void karmaPill.offsetWidth;
+          karmaPill.classList.add("is-draw-pulse");
+        }
+        if (Nexus.pushToast) {
+          Nexus.pushToast("Neue Karte auf der Hand. Karma und Ereignisse können davon abhängen.");
+        }
       } else {
         Nexus.Sfx.play("error");
       }
@@ -1092,7 +1109,7 @@ window.Nexus = window.Nexus || {};
     if (dock) {
       dock.classList.add("is-tab-goals");
       var tabs = el("div", "dock-tabs");
-      [["goals", "Ziele"], ["market", "Markt"], ["field", "Feld"], ["city", "Stadt"]].forEach(
+      [["goals", "Ziele"], ["market", "Markt"], ["field", "Feld"]].forEach(
         function (pair) {
           var button = el("button", "btn", pair[1]);
           button.type = "button";

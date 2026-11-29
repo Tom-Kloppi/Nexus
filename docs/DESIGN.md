@@ -117,6 +117,7 @@ Ausbau eine Stufe. Abriss wenn Netz verbunden. Metrik-eigene Tiles im Menü **gr
 ## Dauerziele & Aufträge
 
 Dauerziele (eigene Metrik): same3, build5, upgrade3, neighbor3, karma4/5 halten, trades3, gift1 — siehe `STANDING_GOALS`.  
+Alle Dauerziele sind **wiederholbar** (Zähler resetten nach Erreichen; Karma-Halten vergibt/entfernt bei Schwellenwechsel).  
 Sonderaufträge: max 1 aktiv, Restwochen, Ablehnen kostet. Spenden unwiderruflich per Button.
 
 ---

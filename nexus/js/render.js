@@ -3643,7 +3643,13 @@ window.Nexus = window.Nexus || {};
                   (upInspect.allowed ? "" : ' disabled title="' + escapeAttr(upgradeReasonText(upInspect.reason)) + '"') +
                   ">Ausbau" +
                   (upInspect.toLevel ? " · Stufe " + upInspect.toLevel : "") +
-                  (upPts ? '<span class="sp-badge">+' + upPts + " P</span>" : "") +
+                  (upPts
+                    ? '<span class="sp-badge" title="Punkte für dein Ziel"><span class="sp-badge-dot" aria-hidden="true"></span>+' +
+                      upPts +
+                      " Punkt" +
+                      (upPts === 1 ? "" : "e") +
+                      "</span>"
+                    : "") +
                   "</button>"
               );
               if (inspectedZone.type !== "home") {
@@ -3792,53 +3798,10 @@ window.Nexus = window.Nexus || {};
       }
     }
 
+    /* Inspect-Sheet entfernt: Cloud/Lokal sitzen fest auf jeder Gerätekarte. */
     var inspect = document.getElementById("inspect-card");
-    if (inspect && inspectedZone) {
+    if (inspect) {
       inspect.hidden = true;
-    } else if (!inspected || state.turnPhase === "event") {
-      inspect.hidden = true;
-    } else {
-      var device = Nexus.DEVICES_BY_ID[inspected];
-      inspect.hidden = false;
-      document.getElementById("inspect-icon").innerHTML = Nexus.DEVICE_ICONS[device.id];
-      document.getElementById("inspect-title").textContent = device.name;
-      document.getElementById("inspect-effect").textContent = device.effectText;
-      document.getElementById("inspect-local-cost").innerHTML = chipsHtml(
-        Nexus.getBuildOffer(state, device.id, "local").cost
-      );
-      var cloudBtn = document.getElementById("mode-cloud");
-      var localBtn = document.getElementById("mode-local");
-      var upkeepEl = document.getElementById("inspect-cloud-upkeep");
-      cloudBtn.hidden = !!device.localOnly;
-      if (device.localOnly) {
-        document.getElementById("inspect-cloud-cost").textContent = "nicht verfügbar";
-        document.getElementById("inspect-cloud-risk").innerHTML = "";
-        if (upkeepEl) {
-          upkeepEl.textContent = "";
-        }
-        cloudBtn.disabled = true;
-        cloudBtn.classList.add("is-disabled");
-      } else {
-        document.getElementById("inspect-cloud-cost").innerHTML = chipsHtml(
-          Nexus.getBuildOffer(state, device.id, "cloud").cost
-        );
-        var karmaRisk = device.cloudKarmaRisk || 0;
-        document.getElementById("inspect-cloud-risk").textContent = karmaRisk
-          ? "Karma-Druck " + karmaRisk
-          : "";
-        if (upkeepEl) {
-          var upkeepAmt = device.cloudUpkeep || 0;
-          upkeepEl.textContent = upkeepAmt
-            ? "laufend " + upkeepAmt + " Daten/Zug"
-            : "";
-        }
-        var cloudOk = Nexus.getBuildOffer(state, device.id, "cloud").allowed;
-        cloudBtn.disabled = !cloudOk;
-        cloudBtn.classList.toggle("is-disabled", !cloudOk);
-      }
-      var localOk = Nexus.getBuildOffer(state, device.id, "local").allowed;
-      localBtn.disabled = !localOk;
-      localBtn.classList.toggle("is-disabled", !localOk);
     }
 
     var flags = [];

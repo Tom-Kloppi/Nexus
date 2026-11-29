@@ -315,9 +315,9 @@ window.Nexus = window.Nexus || {};
     { id: "build5", label: "5 Felder zu deinem Ziel bauen", need: 5, repeat: true, kind: "buildMetric" },
     { id: "upgrade3", label: "3 passende Felder ausbauen", need: 3, repeat: true, kind: "upgradeMetric" },
     { id: "neighbor3", label: "3 passende Felder neben Nachbarn", need: 3, repeat: true, kind: "neighborMetric" },
-    { id: "karma4", label: "Karma ≥ +4 halten", need: 4, repeat: false, kind: "karmaHold" },
-    { id: "karma5", label: "Karma = +5 halten", need: 5, repeat: false, kind: "karmaHoldExact" },
-    { id: "trades3", label: "3 Angebote am Markt annehmen", need: 3, repeat: false, kind: "stallAccept", once: true },
-    { id: "gift1", label: "1 Schenkung genehmigen", need: 1, repeat: false, kind: "giftApprove", once: true }
+    { id: "karma4", label: "Karma ≥ +4 halten", need: 4, repeat: true, kind: "karmaHold" },
+    { id: "karma5", label: "Karma = +5 halten", need: 5, repeat: true, kind: "karmaHoldExact" },
+    { id: "trades3", label: "3 Angebote am Markt annehmen", need: 3, repeat: true, kind: "stallAccept" },
+    { id: "gift1", label: "1 Schenkung genehmigen", need: 1, repeat: true, kind: "giftApprove" }
   ];
 })(window.Nexus);

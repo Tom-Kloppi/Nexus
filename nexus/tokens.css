@@ -59,8 +59,8 @@
   --nx-card-kind-event-neutral: #7d8fa3;
 
   /* Hand fan */
-  --nx-hand-card-w: 6.2rem;
-  --nx-hand-card-h: 8.6rem;
+  --nx-hand-card-w: 7.4rem;
+  --nx-hand-card-h: 10.2rem;
   --nx-hand-fan-angle: 8deg;
   --nx-hand-overlap: 2.4rem;
   --nx-hand-lift: 1.1rem;
@@ -618,8 +618,8 @@ body.is-overlay-lock #nx-overlay {
   display: flex;
   flex-direction: column;
   gap: var(--nx-space-2);
-  max-height: min(40vh, 22rem);
-  overflow: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 .nx-goal-row {
@@ -968,8 +968,8 @@ body.is-overlay-lock #nx-overlay {
 
 /* Bottom card rail — no panel box; cards sit on the screen edge */
 #nx-card-dock {
-  --nx-dock-project-w: 7rem;
-  --nx-dock-project-h: 9.6rem;
+  --nx-dock-project-w: 8.2rem;
+  --nx-dock-project-h: 11rem;
   --nx-hand-card-w: 7rem;
   --nx-hand-card-h: 9.6rem;
   position: fixed;
@@ -1049,15 +1049,15 @@ body.is-overlay-lock #nx-overlay {
 #project-fan .nx-card {
   width: var(--nx-dock-project-w);
   height: var(--nx-dock-project-h);
-  padding: var(--nx-space-3);
+  padding: var(--nx-space-2) var(--nx-space-3);
   cursor: pointer;
-  border: 2px solid var(--card-kind, var(--panel-edge));
+  border: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--panel-edge));
   font: inherit;
   text-align: left;
   flex: 0 0 auto;
-  background: var(--card-face, #fdfaf2);
+  background: color-mix(in srgb, var(--accent) 6%, var(--card-face, #fdfaf2));
   box-shadow: var(--nx-shadow-md);
-  overflow: hidden;
+  overflow: auto;
 }
 
 #project-fan .nx-card .nx-card-title {
@@ -1199,9 +1199,9 @@ body.is-overlay-lock #nx-overlay {
 
 @media (max-width: 1100px) {
   #nx-card-dock {
-    --nx-dock-project-w: 6rem;
-    --nx-dock-project-h: 8.4rem;
-    --nx-hand-card-w: 6rem;
+    --nx-dock-project-w: 7.2rem;
+    --nx-dock-project-h: 9.8rem;
+    --nx-hand-card-w: 6.8rem;
     --nx-hand-card-h: 8.4rem;
     right: max(13rem, 28vw);
   }
@@ -2023,7 +2023,7 @@ body.is-overlay-lock #nx-overlay {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--nx-space-3);
-  overflow: hidden;
+  overflow: auto;
 }
 
 .nx-device-path {
@@ -2032,7 +2032,7 @@ body.is-overlay-lock #nx-overlay {
   gap: var(--nx-space-2);
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .nx-device-path-label {
@@ -2045,11 +2045,11 @@ body.is-overlay-lock #nx-overlay {
 }
 
 .nx-device-path-steps {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(10.5rem, 1fr));
   gap: var(--nx-space-2);
   min-height: 0;
-  overflow: hidden;
+  flex: 1 1 auto;
 }
 
 .nx-device-card {
@@ -2061,7 +2061,21 @@ body.is-overlay-lock #nx-overlay {
   border: 1px solid var(--panel-edge);
   background: var(--surface);
   box-shadow: var(--nx-shadow-sm);
-  min-height: 0;
+  min-height: 10.5rem;
+  height: 100%;
+  overflow: hidden;
+}
+
+.nx-device-card-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 3.6rem;
+}
+
+.nx-device-card-forecast--spacer {
+  visibility: hidden;
 }
 
 .nx-device-card.is-cloud {

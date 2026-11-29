@@ -174,14 +174,13 @@ window.Nexus = window.Nexus || {};
       return { state: state, gained: 0 };
     }
     var progress = ensureProgress(player);
-    if (progress.completedOnce.trades3) {
-      return { state: state, gained: 0 };
-    }
     progress.trades3 = (progress.trades3 || 0) + 1;
     var gained = 0;
-    if (progress.trades3 >= 3) {
-      progress.completedOnce.trades3 = true;
-      gained = 1;
+    var reasons = [];
+    while (progress.trades3 >= 3) {
+      progress.trades3 -= 3;
+      gained += 1;
+      reasons.push("3 Markt-Annahmen");
     }
     var next = replacePlayer(
       state,
@@ -189,7 +188,7 @@ window.Nexus = window.Nexus || {};
       Object.assign({}, player, { goalProgress: progress })
     );
     if (gained) {
-      next = awardOwn(next, playerId, gained, "3 Stall-Annahmen");
+      next = awardOwn(next, playerId, gained, reasons.join(" · "));
     }
     return { state: next, gained: gained };
   }
@@ -200,17 +199,21 @@ window.Nexus = window.Nexus || {};
       return { state: state, gained: 0 };
     }
     var progress = ensureProgress(player);
-    if (progress.completedOnce.gift1) {
-      return { state: state, gained: 0 };
+    progress.gift1 = (progress.gift1 || 0) + 1;
+    var gained = 0;
+    while (progress.gift1 >= 1) {
+      progress.gift1 -= 1;
+      gained += 1;
     }
-    progress.completedOnce.gift1 = true;
     var next = replacePlayer(
       state,
       playerId,
       Object.assign({}, player, { goalProgress: progress })
     );
-    next = awardOwn(next, playerId, 1, "Schenkung genehmigt");
-    return { state: next, gained: 1 };
+    if (gained) {
+      next = awardOwn(next, playerId, gained, "Schenkung genehmigt");
+    }
+    return { state: next, gained: gained };
   }
 
   function syncKarmaGoals(state, playerId) {

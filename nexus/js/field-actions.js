@@ -409,7 +409,8 @@ window.Nexus = window.Nexus || {};
         actions.push(
           item(
             "device",
-            device.label + (mode === "local" ? " · lokal" : " · Cloud"),
+            (device.shortName || device.name || device.id) +
+              (mode === "local" ? " · lokal" : " · Cloud"),
             offer.allowed,
             offer.reason,
             why,

@@ -42,13 +42,13 @@ window.Nexus = window.Nexus || {};
         active = karma >= need;
         done = !!progress.karma5Active && def.id === "karma5";
       } else if (def.kind === "stallAccept") {
-        have = Math.min(need, progress.trades3 || 0);
-        done = !!(progress.completedOnce && progress.completedOnce.trades3);
-        active = have > 0 && !done;
+        have = (progress.trades3 || 0) % need;
+        active = (progress.trades3 || 0) > 0 || have > 0;
+        done = false;
       } else if (def.kind === "giftApprove") {
-        have = progress.completedOnce && progress.completedOnce.gift1 ? 1 : 0;
-        done = have >= need;
+        have = (progress.gift1 || 0) % need;
         active = false;
+        done = false;
       }
       return {
         id: def.id,
@@ -94,9 +94,9 @@ window.Nexus = window.Nexus || {};
         UI.escapeHtml(goal.label) +
         (goal.repeat ? " · ∞" : "") +
         "</span>" +
-        '<span class="nx-goal-pts">+' +
+        '<span class="nx-goal-pts" title="Punkte für dein Ziel"><span class="sp-badge-dot" aria-hidden="true"></span>+' +
         UI.escapeHtml(goal.points) +
-        "</span>" +
+        " Punkt</span>" +
         '<span class="nx-goal-chevron" aria-hidden="true"></span>';
       var body = document.createElement("div");
       body.className = "nx-goal-body";

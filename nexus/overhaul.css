@@ -100,7 +100,7 @@
 
 .field-menu {
   position: fixed;
-  z-index: 40;
+  z-index: 55;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.35rem;
@@ -605,7 +605,9 @@
 }
 
 .dock-scroll {
-  overflow: hidden;
+  overflow: auto;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .nx-tip .ex {
@@ -1383,4 +1385,24 @@ html[data-blur="off"] .settings-panel {
 .chapter-chip,
 #learn-agenda {
   display: none !important;
+}
+
+#karma-pill.is-draw-pulse,
+#risk-pill.is-draw-pulse {
+  animation: nx-karma-draw-pulse 0.7s ease-out;
+}
+
+@keyframes nx-karma-draw-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  40% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
 }

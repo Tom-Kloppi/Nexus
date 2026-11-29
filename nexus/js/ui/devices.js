@@ -152,42 +152,45 @@ window.Nexus = window.Nexus || {};
                 '<p class="nx-device-card-local">' +
                 esc(device.localLine || "Lokal") +
                 "</p>" +
-                (unlocked && canBuild && mode !== "local"
-                  ? '<div class="nx-device-card-actions">' +
-                    (device.localOnly
-                      ? ""
-                      : '<button type="button" class="nx-btn' +
-                        (cloudOffer.allowed ? "" : " is-disabled") +
-                        '" data-device-build="' +
-                        esc(id) +
-                        '" data-mode="cloud"' +
-                        (cloudOffer.allowed ? "" : " disabled") +
-                        ' title="' +
-                        esc(cloudOffer.reason || forecastLine(device, "cloud")) +
-                        '">Cloud · ' +
-                        costBits(cloudOffer.cost) +
-                        "</button>") +
-                    '<button type="button" class="nx-btn is-ghost' +
-                    (localOffer.allowed ? "" : " is-disabled") +
-                    '" data-device-build="' +
-                    esc(id) +
-                    '" data-mode="local"' +
-                    (localOffer.allowed ? "" : " disabled") +
-                    ' title="' +
-                    esc(localOffer.reason || forecastLine(device, "local")) +
-                    '">Lokal · ' +
-                    costBits(localOffer.cost) +
-                    "</button>" +
-                    "</div>"
-                  : mode === "local"
-                    ? '<p class="nx-device-card-done">Lokal aktiv</p>'
-                    : "") +
+                '<div class="nx-device-card-foot">' +
+                (mode === "local"
+                  ? '<p class="nx-device-card-done">Lokal aktiv</p>'
+                  : unlocked && canBuild
+                    ? '<div class="nx-device-card-actions">' +
+                      (device.localOnly
+                        ? ""
+                        : '<button type="button" class="nx-btn' +
+                          (cloudOffer.allowed ? "" : " is-disabled") +
+                          '" data-device-build="' +
+                          esc(id) +
+                          '" data-mode="cloud"' +
+                          (cloudOffer.allowed ? "" : " disabled") +
+                          ' title="' +
+                          esc(cloudOffer.reason || forecastLine(device, "cloud")) +
+                          '">Cloud · ' +
+                          costBits(cloudOffer.cost) +
+                          "</button>") +
+                      '<button type="button" class="nx-btn is-ghost' +
+                      (localOffer.allowed ? "" : " is-disabled") +
+                      '" data-device-build="' +
+                      esc(id) +
+                      '" data-mode="local"' +
+                      (localOffer.allowed ? "" : " disabled") +
+                      ' title="' +
+                      esc(localOffer.reason || forecastLine(device, "local")) +
+                      '">Lokal · ' +
+                      costBits(localOffer.cost) +
+                      "</button>" +
+                      "</div>"
+                    : '<p class="nx-device-card-done">' +
+                      (lockHint || (mode === "cloud" ? "Cloud aktiv" : "Gesperrt")) +
+                      "</p>") +
                 (mode === "cloud"
                   ? '<p class="nx-device-card-forecast">' +
                     esc(forecastLine(device, "cloud")) +
                     "</p>"
-                  : "") +
-                "</article>"
+                  : '<p class="nx-device-card-forecast nx-device-card-forecast--spacer" aria-hidden="true">&nbsp;</p>') +
+                "</div></article>"
               );
             })
             .join("") +

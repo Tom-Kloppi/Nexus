@@ -338,18 +338,23 @@ window.Nexus = window.Nexus || {};
 
   function notePlayerActivity() {
     clearIdleTipTimer();
-    if (Nexus.clearTableHint) {
+    var practice = Nexus.isPracticeWeek && Nexus.isPracticeWeek(state);
+    /* In der Übungswoche bleibt der Coach stehen; Idle-Banner nur in der Wertung. */
+    if (!practice && Nexus.clearTableHint) {
       Nexus.clearTableHint();
     }
     if (!state || state.screen !== "game") {
       return;
     }
-    if (tutorial.active || (ui && ui.flowLock)) {
+    if (tutorial.active || (ui && ui.flowLock) || practice) {
       return;
     }
     idleTimer = window.setTimeout(function () {
       idleTimer = null;
       if (!state || state.screen !== "game" || tutorial.active || (ui && ui.flowLock)) {
+        return;
+      }
+      if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state)) {
         return;
       }
       if (Nexus.showIdleSuggestion) {
@@ -973,7 +978,11 @@ window.Nexus = window.Nexus || {};
       if (!ui.flowLock) {
         return;
       }
-      if (event.target.closest("#map-viewport, .map-controls, .topbar-tools, #btn-flow-skip")) {
+      if (
+        event.target.closest(
+          "#map-viewport, .map-controls, .topbar-tools, #btn-flow-skip, #home-modal, #expand-modal, #trade-modal, #event-modal, .field-menu, #nx-card-dock, #dock, .modal-shell.is-open, .nx-screen.is-open"
+        )
+      ) {
         return;
       }
       event.preventDefault();
@@ -1341,15 +1350,21 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
   });
 
   document.getElementById("device-list").addEventListener("click", function (event) {
+    event.stopPropagation();
     var buildBtn = event.target.closest("[data-device-build]");
     if (buildBtn) {
       event.preventDefault();
+      if (buildBtn.disabled || buildBtn.classList.contains("is-disabled")) {
+        Nexus.pushToast(buildBtn.getAttribute("title") || "Gerade nicht baubar.");
+        return;
+      }
       var buildId = buildBtn.getAttribute("data-device-build");
       var buildMode = buildBtn.getAttribute("data-mode");
       if (!buildId || (buildMode !== "cloud" && buildMode !== "local")) {
         return;
       }
       if (state.turnPhase !== "build") {
+        Nexus.pushToast("Geräte baust du in deinem Zug.");
         return;
       }
       ui.inspectedDevice = buildId;
@@ -1357,6 +1372,7 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       ui.homeOpen = true;
       var built = Nexus.buildDevice(state, buildId, buildMode);
       if (built === state) {
+        Nexus.pushToast("Das Gerät geht gerade nicht.");
         Nexus.render(state, ui);
         return;
       }
@@ -1368,30 +1384,10 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       return;
     }
     var id = room.getAttribute("data-device");
-    ui.inspectedDevice = ui.inspectedDevice === id ? null : id;
+    ui.inspectedDevice = id;
     ui.inspectedZoneId = null;
     ui.homeOpen = true;
     Nexus.render(state, ui);
-  });
-
-  function tryBuild(mode) {
-    if (!ui.inspectedDevice || state.turnPhase !== "build") {
-      return;
-    }
-    var id = ui.inspectedDevice;
-    var next = Nexus.buildDevice(state, id, mode);
-    if (next === state) {
-      return;
-    }
-    commit(next);
-  }
-
-  document.getElementById("mode-cloud").addEventListener("click", function () {
-    tryBuild("cloud");
-  });
-
-  document.getElementById("mode-local").addEventListener("click", function () {
-    tryBuild("local");
   });
 
   document.getElementById("event-choices").addEventListener("click", function (event) {
@@ -2174,6 +2170,7 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       return;
     }
     if (state.screen !== "game") {
+      startTutorial();
       return;
     }
     if (Nexus.isHotSeatShield(state)) {
@@ -2193,6 +2190,17 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
     ui.tutorialRedact = false;
     showTutorialStep();
   }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "?" && !(event.key === "/" && event.shiftKey)) {
+      return;
+    }
+    if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) {
+      return;
+    }
+    event.preventDefault();
+    startInGameHelp();
+  });
 
   function exitTutorial() {
     var resume = tutorial.resumeState;

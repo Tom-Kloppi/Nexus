@@ -1099,17 +1099,31 @@ button {
   width: 3rem;
 }
 
+.sp-badge-dot {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.25em;
+  border-radius: 50%;
+  background: var(--role-point-color, var(--accent));
+  vertical-align: 0.05em;
+}
+
 .sp-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.15rem;
   min-width: 1.35rem;
-  height: 1.15rem;
-  padding: 0 0.3rem;
+  min-height: 1.15rem;
+  height: auto;
+  padding: 0.12rem 0.4rem;
   margin-left: 0.25rem;
   border-radius: 999px;
   font-size: 0.68rem;
   font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
   background: color-mix(in srgb, var(--ok) 22%, var(--panel));
   color: var(--ok);
   vertical-align: middle;

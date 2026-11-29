@@ -289,7 +289,7 @@ window.Nexus = window.Nexus || {};
 
     var label = document.createElement("p");
     label.className = "nx-hand-label nx-rail-label";
-    label.textContent = "Hand";
+    label.textContent = "Deine Hand";
 
     var fan = document.createElement("div");
     fan.className = "nx-hand";
