@@ -20,7 +20,8 @@
 | A16 | Nutzungserklärung Hilfsmittel / Eigenleistung | `abgabe/ki-belege/nutzungserklaerung.md` | Abgabe-Form; Repo-Notizen optional unter `docs/ki-nutzungsprotokolle/` |
 | A17 | Board-Screenshots | `docs/screenshots/abgabe-board/` | Visuals Abgabe |
 | A18 | Vergleiche | `abgabe/vergleiche/` | Cloud vs. lokal; Brettspiel-Bezug |
-| A19 | Änderungen: Timeline + Elemente | `abgabe/aenderungen/` | Wann was geändert wurde |
+| A19 | Änderungsdokument (Langfassung) | `abgabe/aenderungen/Aenderungsdokument.md` | Phasen, Vorher/Nachher, Planabweichungen |
+| A19b | Änderungen: Timeline + Kurz-Elemente | `abgabe/aenderungen/` | Ergänzung zur Langfassung |
 | A20 | Spielprodukt | `nexus/index.html` | lauffähiger Einstieg |
 
 ## Edumaps-Anlagen (nicht im Git – nachziehen)

@@ -13,7 +13,7 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 | `projektdokumentation/` | Ausführliche Projektdokumentation |
 | `ki-belege/` | Eine Nutzungserklärung (Workflows, Eigenleistung, Hilfsmittel) |
 | `vergleiche/` | Vergleichstabellen und Auswertung |
-| `aenderungen/` | Timeline (einfache Sprache) + Beispiel-Elemente und ihre Änderungen |
+| `aenderungen/` | Langes Änderungsdokument + Timeline + Kurz-Elemente |
 
 ## Dateiliste (Kern)
 
@@ -33,7 +33,7 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 14. `projektdokumentation/projektdokumentation.md`
 15. `ki-belege/nutzungserklaerung.md`
 16. `vergleiche/*.md`
-17. `aenderungen/timeline.md` und `aenderungen/element_*.md`
+17. `aenderungen/Aenderungsdokument.md` (plus Timeline / `element_*.md`)
 18. `offene_punkte.md` (diese Mappe: was du noch prüfen musst)
 
 ## Empfohlene Upload-/Abgabe-Reihenfolge
@@ -43,7 +43,7 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 3. `abgabe/projektprofil.md`
 4. `abgabe/projektplanung.md`
 5. `projektdokumentation/projektdokumentation.md`
-6. `aenderungen/timeline.md` und die Element-Dateien (Änderungen festhalten)
+6. `aenderungen/Aenderungsdokument.md` (Änderungen festhalten; Langfassung)
 7. `abgabe/beratungsprotokoll.md` (plus Original-PDFs aus Edumaps, sobald vorhanden)
 8. `ki-belege/nutzungserklaerung.md` (plus Original-Protokollbögen aus Edumaps, falls verlangt)
 9. `vergleiche/` (bei Bedarf als Anhang)

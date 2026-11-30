@@ -1,24 +1,25 @@
 # Änderungen festhalten — Übersicht
 
-Dieser Ordner zeigt **wann** sich NEXUS geändert hat und **was** sich an wichtigen Spielelementen konkret verändert hat. Sprache: möglichst einfach. Belege: Edumaps-Portfolio, `docs/CHANGELOG.md`, `docs/PLAYTEST_AENDERUNGSLISTE.md`, `docs/DESIGN.md`.
+Dieser Ordner hält fest, **wann** und **warum** sich NEXUS geändert hat. Sprache: möglichst einfach. Belege: Edumaps-Portfolio, `docs/CHANGELOG.md`, `docs/PLAYTEST_AENDERUNGSLISTE.md`, `docs/DESIGN.md`.
 
 ## Dateien
 
 | Datei | Inhalt |
 | --- | --- |
-| `timeline.md` | Große Zeitleiste: Wann wurde was gemacht? (einfache Sprache) |
-| `element_sieg_wahlversprechen.md` | Beispiel: Sieg und Wahlversprechen |
-| `element_ressourcen.md` | Beispiel: Ressourcen (fünf → drei) |
-| `element_cloud_lokal_geraete.md` | Beispiel: Cloud vs. lokal / Leitstand-Geräte |
-| `element_brett_grafik.md` | Beispiel: Brett und Stadt-Grafik |
-| `element_spielerzahl_erklaerung.md` | Beispiel: Spielerzahl und Erklärung am Tisch |
-| `element_ereignisse_risiko.md` | Beispiel: Ereignisse und Risiko/Karma |
+| `Aenderungsdokument.md` | **Lange Abgabe-Fassung:** Phasen, Element-Vorher/Nachher, Planabweichungen, Ist-Stand |
+| `timeline.md` | Kurze Zeitleiste (einfache Sprache) |
+| `element_sieg_wahlversprechen.md` | Kurzbeispiel: Sieg und Wahlversprechen |
+| `element_ressourcen.md` | Kurzbeispiel: Ressourcen (fünf → drei) |
+| `element_cloud_lokal_geraete.md` | Kurzbeispiel: Cloud vs. lokal / Leitstand-Geräte |
+| `element_brett_grafik.md` | Kurzbeispiel: Brett und Stadt-Grafik |
+| `element_spielerzahl_erklaerung.md` | Kurzbeispiel: Spielerzahl und Erklärung am Tisch |
+| `element_ereignisse_risiko.md` | Kurzbeispiel: Ereignisse und Risiko/Karma |
 
 ## Wie man das in der Abgabe nutzt
 
-1. Zuerst `timeline.md` lesen (Überblick über den Verlauf).
-2. Dann die Element-Dateien als Nachweis: Problem → Änderung → warum → wo nachlesen.
-3. Technische Details und alle Wellen weiter in `docs/CHANGELOG.md`.
+1. Für die Mappe / den Upload: **`Aenderungsdokument.md`** (Langfassung).
+2. Bei Bedarf Timeline und Element-Kurzdateien als Anhang.
+3. Technische Wellen weiter in `docs/CHANGELOG.md`.
 
 ## Wer hat was schwerpunktmäßig gemacht?
 
