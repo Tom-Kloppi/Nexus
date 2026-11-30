@@ -13,6 +13,7 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 | `projektdokumentation/` | Ausführliche Projektdokumentation |
 | `ki-belege/` | Exemplarische KI-Nutzungsnachweise (12 Bögen + Übersicht) |
 | `vergleiche/` | Vergleichstabellen und Auswertung |
+| `aenderungen/` | Timeline (einfache Sprache) + Beispiel-Elemente und ihre Änderungen |
 
 ## Dateiliste (Kern)
 
@@ -32,7 +33,8 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 14. `projektdokumentation/projektdokumentation.md`
 15. `ki-belege/_uebersicht.md` und `ki-belege/01` … `12_*.md`
 16. `vergleiche/*.md`
-17. `offene_punkte.md` (diese Mappe: was du noch prüfen musst)
+17. `aenderungen/timeline.md` und `aenderungen/element_*.md`
+18. `offene_punkte.md` (diese Mappe: was du noch prüfen musst)
 
 ## Empfohlene Upload-/Abgabe-Reihenfolge
 
@@ -41,15 +43,16 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 3. `abgabe/projektprofil.md`
 4. `abgabe/projektplanung.md`
 5. `projektdokumentation/projektdokumentation.md`
-6. `abgabe/beratungsprotokoll.md` (plus Original-PDFs aus Edumaps, sobald vorhanden)
-7. `ki-belege/_uebersicht.md` und die zwölf Belege (oder die Original-Protokollbögen aus Edumaps)
-8. `vergleiche/` (bei Bedarf als Anhang)
-9. `abgabe/quellen_literaturverzeichnis.md`
-10. `abgabe/anlagenverzeichnis.md`
-11. `abgabe/selbststaendigkeitserklaerung.md` (unterschrieben)
-12. `abgabe/praesentationsgliederung.md`
-13. `abgabe/checkliste.md` zur Selbstkontrolle; danach Original-Bewertungsbogen abgleichen
-14. Spielprodukt getrennt: Repo bzw. lauffähiger Stand laut `README.md` im Projektroot (`nexus/index.html`)
+6. `aenderungen/timeline.md` und die Element-Dateien (Änderungen festhalten)
+7. `abgabe/beratungsprotokoll.md` (plus Original-PDFs aus Edumaps, sobald vorhanden)
+8. `ki-belege/_uebersicht.md` und die zwölf Belege (oder die Original-Protokollbögen aus Edumaps)
+9. `vergleiche/` (bei Bedarf als Anhang)
+10. `abgabe/quellen_literaturverzeichnis.md`
+11. `abgabe/anlagenverzeichnis.md`
+12. `abgabe/selbststaendigkeitserklaerung.md` (unterschrieben)
+13. `abgabe/praesentationsgliederung.md`
+14. `abgabe/checkliste.md` zur Selbstkontrolle; danach Original-Bewertungsbogen abgleichen
+15. Spielprodukt getrennt: Repo bzw. lauffähiger Stand laut `README.md` im Projektroot (`nexus/index.html`)
 
 Vor dem Hochladen: `offene_punkte.md` durchgehen und alle `[TODO: …]` ersetzen, die nur du/das Team wissen (Unterschriften, Kurs, Datum, PDFs).
 
