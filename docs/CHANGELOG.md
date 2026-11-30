@@ -4,6 +4,12 @@ Neueste Welle zuerst. Das ist die **Geschichte** des spielbaren Stands — nicht
 
 Neue spielbare Welle: hier einen Block anlegen (Datum, Branch, Warum, Regeln, Grafik). DESIGN nur ändern, wenn sich der Vertrag ändert.
 
+## Doku · Probezeit 12/16 überall (2026-11-30)
+
+**Warum.** Abgabe-Texte und Tour-Labels nannten noch Übungswoche / 13·17; Vertrag und Code sind schon 12 bzw. 16 Wochen ohne Übung.
+
+**Doku / UI.** `abgabe/**` und Resttexte auf 12/16 ohne Übungswoche; Tour-Kicker „Kurze Tour“; Placeholder Wochenanzeige 16. DESIGN unverändert (Setting bereits 12/16).
+
 ## Final · Abgabe-Stand (2026-11-30)
 
 **Stand.** Spielbarer Abgabe-Freeze: Tag `abgabe-final`. Branch-Welle `smoke-pass/laptop-ui` (UI, Kenney-Tiles, Dock/Ziele/Geräte, UI-Scale, Boden-Presets). Ab hier nur noch kleine Fixes und Modell-/Optik-Nachzüge — keine Regel-Umbauten ohne explizite DESIGN-Änderung.

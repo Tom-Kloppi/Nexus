@@ -31,3 +31,4 @@ Bandbreiten-Vorschläge um ~10–20 Tage; Warnung vor zu kurzer Partie bei Verke
 - Eignung: passt für Regeldiskussion vor dem Einbau.
 - Prompting: „keine Catch-up-Regel“ hält DESIGN-Constraint.
 - Ohne KI: Erfahrung aus Playtest reicht; KI half, Argumente für die Doku zu formulieren.
+- Nachzug: Die Probezeit landete später bei **12 bzw. 16 Wochen ohne Übungswoche** (aktueller DESIGN-Vertrag).

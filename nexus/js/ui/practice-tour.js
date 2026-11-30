@@ -1,7 +1,7 @@
 window.Nexus = window.Nexus || {};
 window.Nexus.UI = window.Nexus.UI || {};
 
-/* Gemeinsame Spotlight-Tour (Übungswoche). Keine Regeln — nur DOM. */
+/* Optionale Spotlight-Tour der Oberfläche. Keine Regeln — nur DOM. */
 (function (Nexus) {
   var resizeBound = false;
   var lastPaintKey = "";
@@ -469,7 +469,7 @@ window.Nexus.UI = window.Nexus.UI || {};
     }
 
     document.getElementById("practice-tour-kicker").textContent =
-      "Übung · " + (index + 1) + " / " + steps.length;
+      "Tour · " + (index + 1) + " / " + steps.length;
     document.getElementById("practice-tour-title").textContent = title;
     document.getElementById("practice-tour-body").innerHTML = bodyHtml;
 

@@ -4430,7 +4430,7 @@ body.is-tutorial .dock {
   }
 }
 
-/* ---------- Practice tour (Übungswoche Spotlight) ---------- */
+/* ---------- Practice tour (optionale UI-Tour) ---------- */
 
 .practice-tour[hidden] {
   display: none !important;

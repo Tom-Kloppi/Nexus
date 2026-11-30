@@ -1,21 +1,21 @@
 window.Nexus = window.Nexus || {};
 
 /*
- * Gemeinsame Übungswoche-Tour. Labels dynamisch via Token {{…}} /
- * live DOM (practice-tour.js Resolver). Keine Regeln.
+ * Optionale Spotlight-Tour der Oberfläche (keine unscored Übungswoche).
+ * Labels dynamisch via Token {{…}} / live DOM. Keine Regeln.
  */
 Nexus.PRACTICE_TOUR_STEPS = [
   {
     id: "welcome",
     target: ".topbar-bar",
-    title: "Übungswoche — einmal für alle",
+    title: "Kurze Tour — einmal für alle",
     body: [
       "Ihr sitzt am gleichen Gerät. Diese Führung läuft **einmal für den ganzen Tisch**, bevor jemand baut.",
-      "Diese erste Woche **zählt nicht** zur Wertung. Bauten, Ressourcen und Punkte bleiben trotzdem.",
-      "Tipp: Schaut gemeinsam zu. Danach spielt ihr normal weiter — ohne Banner-Texte."
+      "Die Probezeit zählt ab der ersten Woche (12 oder 16 Wochen, je nach Setup).",
+      "Tipp: Schaut gemeinsam zu. Danach spielt ihr normal weiter."
     ],
     tips: ["Überspringen geht jederzeit — dann startet ihr sofort."],
-    canvas: [{ kind: "callout", anchor: "dim-br", text: "Zählt nicht · bleibt aber" }]
+    canvas: [{ kind: "callout", anchor: "dim-br", text: "Wertung ab Woche 1" }]
   },
   {
     id: "resources",
@@ -166,7 +166,7 @@ Nexus.PRACTICE_TOUR_STEPS = [
       "Kurz merken: **eigene Metrik zuerst**, Engpass handeln, Cloud nur mit Daten-Puffer.",
       "Was passieren kann: Jemand blockiert dein Lieblingsfeld → weiche auf {{tabMisc}} oder Handel aus.",
       "Was passieren kann: Zu viele Cloud-Geräte → {{resBandwidth}} wird knapp, Bau stockt.",
-      "Danach startet die Übungswoche zum Ausprobieren. Viel Erfolg in Speeshain."
+      "Danach startet die Probezeit. Viel Erfolg in Speeshain."
     ],
     tips: ["Fertig schließt die Tour. Ihr spielt jetzt normal — diese Führung kommt nicht wieder."],
     canvas: [

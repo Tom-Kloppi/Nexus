@@ -8,7 +8,7 @@ Exemplarische Protokolle zur Hilfsmittelnutzung (Vorlagenstruktur analog `docs/k
 | 2 | `02_hexaurbs-look-referenz.md` | Look-Referenz HexaUrbs fürs Hex-Board | Cursor (Composer) + Steam | 10.10.2026 | Checkliste Grafik-Wellen; Abgrenzung Look vs. Gameplay |
 | 3 | `03_risiko-anzeige-idee.md` | Risiko am Tisch lesbar (Zahl + Ursache) | Cursor (Composer) | 02.11.2026 | UI-Modell A; Events ab Risiko 8 / HUD-Copy |
 | 4 | `04_ui-copy-deutsch.md` | Deutsche Kurztexte Toasts / Feldmenü | Cursor (Composer) | 08.11.2026 | Toast-/Log-Copy; Endredaktion Gruppe |
-| 5 | `05_tage-limit-spielidee.md` | Probezeit mit Tageslimit | Cursor (Composer) | 12.11.2026 | Regeldiskussion → Probezeit-Zahlen in DESIGN (später Wochen/Übung) |
+| 5 | `05_tage-limit-spielidee.md` | Probezeit mit Tageslimit | Cursor (Composer) | 12.11.2026 | Regeldiskussion → später Wochen; Ist 12/16 ohne Übung |
 | 6 | `06_theme-css-klein.md` | Theme-Tokens Tag/Nacht angleichen | Cursor (Composer / Agent) | 18.11.2026 | CSS-Tokens / Overhaul; Sichtprüfung Browser |
 | 7 | `07_doku-gliederung-idee.md` | Gliederung Projektdokumentation | Cursor (Composer) | 19.11.2026 | Gerüst Abgabe-Doku; Inhalte selbst geschrieben |
 | 8 | `08_hinterzimmer-deal-konzept.md` | Hinterzimmer-Deal ohne neuen Screen | Cursor (Composer) | 19.11.2026 | Pitch → Einbau CHANGELOG 20.11. (max. 1 Deal) |

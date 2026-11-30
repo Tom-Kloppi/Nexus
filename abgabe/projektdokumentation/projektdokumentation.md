@@ -65,7 +65,7 @@ Vorlagen für Projektmanagement und Projektprofil liegen laut Inventar **nicht**
 | 10.10.2026 | KI-Protokoll | HexaUrbs Look-Referenz |
 | 03.11. / 17.11. / 22.–28.11.2026 | Edumaps Produkterstellung | Eventkarten, Anleitung, Konzeptpapier mit Bildern |
 | 05.11. / 10.11.2026 | Edumaps | To-do-Updates; Beratung 10.11.; Icon-Erstellung (KI-Doku) |
-| 20.–29.11.2026 | `docs/CHANGELOG.md` | Viele spielbare Wellen auf `main` (Hot-Seat 2–3, Board, Geräte-Pfade, Übungswoche u. a.) |
+| 20.–29.11.2026 | `docs/CHANGELOG.md` | Viele spielbare Wellen auf `main` (Hot-Seat 2–3, Board, Geräte-Pfade, Probezeit 12/16 u. a.) |
 
 Playtest-Interview (Astrid und Jonathan) nach dem ersten Prototyp: Edumaps Spalte Recherche (`nexus prototyp interview.pdf`). [TODO: genaues Interview-Datum]
 
@@ -127,8 +127,8 @@ Vertrag: `docs/DESIGN.md`. Flavor: `docs/KONZEPTPAPIER.md`. Figuren-Labels: `doc
 
 1. Hot-Seat **2–3** Personen, ein Gerät; sechs Charaktere im Pool (Zufallsziehung).
 2. Flavor-Stadt Speeshain: nach dem Rücktritt von Bürgermeister Günter Grottgrüber (#GGW) beweisen Kandidatinnen und Kandidaten in einer Probezeit, dass sie ihre Ziele umsetzen.
-3. Probezeit: **13 Wochen** (1 Übung + 12 Wertung) oder **17 Wochen** (1 Übung + 16 Wertung).
-4. **Übungswoche** = Runde 1 mit Coach (`nexus/js/data/coach-beats.js`): echte Züge, kein Siegcheck; Ressourcen und Bauten bleiben. Zusätzlich Overlay-Anleitung (`nexus/js/data/tutorial.js`), keine eigene Tutorial-Phase.
+3. Probezeit: **12 Wochen** (3 Monate) oder **16 Wochen** (4 Monate). Wertung ab Runde 1; **keine Übungswoche** (DESIGN Setting).
+4. Einstieg: Overlay-Anleitung (`nexus/js/data/tutorial.js`), keine eigene Tutorial-Phase.
 
 ### 5.2 Rollen und Sieg
 
@@ -227,7 +227,7 @@ Edumaps-Spalte Produkterstellung verlangt wöchentliche Produktstände. Parallel
 2. **Post-Playtest / 3.0:** WebGL-Stadt, Cast, öffentliche Geräte, Anleitung-Overlay.
 3. **3.1 Visuals/UI:** Biom, Nacht, Overlay-HUD, Ressourcen-Feedback.
 4. **Overhaul 2 und Folgewellen:** abgeleitetes Risiko bzw. später Karma, Projekte, Mobilität/Verkehr als Gebäude, Stadtbausatz.
-5. **Abgabe-Politur (ab ca. 20.11.2026):** eine Punktart pro Rolle, Hot-Seat auf 2–3, Kenney City Kit, Hinterzimmer, Stall/Stadtakte-Wellen, Leitstand-Geräte-Pfade (28.11.), Übungswoche und einfache Sprache (29.11.).
+5. **Abgabe-Politur (ab ca. 20.11.2026):** eine Punktart pro Rolle, Hot-Seat auf 2–3, Kenney City Kit, Hinterzimmer, Stall/Stadtakte-Wellen, Leitstand-Geräte-Pfade (28.11.), einfache Sprache; Übungswoche kurz eingeführt und wieder entfernt → Probezeit 12/16 (29.11.).
 
 Die genaue Reihenfolge und Begründung jeder Welle steht in `docs/CHANGELOG.md` (neueste Welle zuerst). Agent-Phasenplan: `docs/AGENT_PLAN.md` (Phasen 0–4 als Done markiert).
 
@@ -286,9 +286,9 @@ Nur belegte Herausforderungen und die dazu dokumentierten Antworten:
 1. **Hot-Seat mit zu vielen Personen:** Sechs Personen an einem Gerät waren praktisch unspielbar → Begrenzung auf 2–3 Spieler, sechs Charaktere bleiben im Pool (CHANGELOG 2026-11-20).
 2. **Ziel wirkte wie abstrakte Prozentzahl:** Playtest und KI-Protokoll Wahlversprechen → eine Punktmetrik pro Rolle / politisches Versprechen (DESIGN Sieg; CHANGELOG Abgabe-Politur).
 3. **Cloud vs. lokal ohne lesbare Folge:** Playtest „immer das Günstigere“ → Leitstand-Pfade mit Upkeep bzw. höheren Kosten (CHANGELOG 2026-11-28, DESIGN Geräte).
-4. **Brett und Einstieg unklar:** flache SVG-Hexes, fehlende Erklärung → WebGL-Board, Anleitung-Overlay, später Übungswoche mit Coach und einfache UI-Sprache.
+4. **Brett und Einstieg unklar:** flache SVG-Hexes, fehlende Erklärung → WebGL-Board, Anleitung-Overlay und einfache UI-Sprache.
 5. **Performance / Rebuild der Stadt:** Board wurde zu oft neu aufgebaut → inkrementeller Neuaufbau / Structure-Key-Fixes (CHANGELOG Visual Fix / Freeze-Fix; To-do Tom 10.11.).
-6. **Partien ohne klares Ende:** Tages- bzw. Wochenlimits und Probezeit im Vertrag (Übung + Wertungswochen).
+6. **Partien ohne klares Ende:** Probezeit fest auf **12 bzw. 16 Wochen** (Wertung ab Runde 1, keine Übungswoche).
 7. **Soll Online-Mehrspieler vs. Ist Hot-Seat:** bewusst auf lokales Spiel und Würfelserver fokussiert; Online bleibt „fehlt“.
 8. **Videoeinspieler:** erstes erstelltes Video entsprach laut To-do 10.11. nicht den Erwartungen → [TODO: finaler Status Trailer/Intro dokumentieren].
 
@@ -298,7 +298,7 @@ Nur belegte Herausforderungen und die dazu dokumentierten Antworten:
 
 ### 11.1 Was erreicht wurde
 
-Die Gruppe hat aus einer Brettspiel-/Smart-City-Idee einen **spielbaren Browser-Prototypen** gemacht: Hot-Seat 2–3, drei Ressourcen, rollenbezogene Siegpunkte, öffentlicher Leitstand mit Cloud/lokal-Trade-off, Hex-Distrikt in WebGL und eine geführte Übungswoche. Inhaltlich liegen Anleitung und Konzeptpapier vor; technisch gibt es einen nachvollziehbaren Vertrag (`DESIGN.md`) und eine Wellen-Geschichte (`CHANGELOG.md`). Das Projektziel „Trade-offs erfahrbar machen und diskutieren“ ist am Tisch über Gerätepfade, Karma/Events und konkurrierende Metriken angelegt — nicht als Belehrungstext.
+Die Gruppe hat aus einer Brettspiel-/Smart-City-Idee einen **spielbaren Browser-Prototypen** gemacht: Hot-Seat 2–3, drei Ressourcen, rollenbezogene Siegpunkte, öffentlicher Leitstand mit Cloud/lokal-Trade-off, Hex-Distrikt in WebGL und Probezeit 12 bzw. 16 Wochen. Inhaltlich liegen Anleitung und Konzeptpapier vor; technisch gibt es einen nachvollziehbaren Vertrag (`DESIGN.md`) und eine Wellen-Geschichte (`CHANGELOG.md`). Das Projektziel „Trade-offs erfahrbar machen und diskutieren“ ist am Tisch über Gerätepfade, Karma/Events und konkurrierende Metriken angelegt — nicht als Belehrungstext.
 
 ### 11.2 Was gelernt wurde (sachlich, belegnah)
 

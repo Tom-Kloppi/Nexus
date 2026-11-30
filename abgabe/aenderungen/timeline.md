@@ -50,7 +50,7 @@ Quellen: Edumaps-Druckansicht (OCR), Repo-`CHANGELOG.md`, KI-Protokolle, Playtes
 | 21.11.2026 | Stadtakte statt flacher Karten-Boosts; Verkehr Richtung Garage/E-Taxi. | CHANGELOG |
 | 24.11.2026 | Grafik nur noch drei Presets (Niedrig / Mittel / Hoch). | CHANGELOG |
 | 28.11.2026 | Leitstand: Geräte in klaren Pfaden; Cloud und lokal mit spürbaren Folgen. | CHANGELOG / DESIGN |
-| 29.11.2026 | Übungswoche in Runde 1 + einfachere Sprache in der UI. | CHANGELOG |
+| 29.11.2026 | Einfache Sprache; Übungswoche kurz da und wieder weg → Probezeit **12/16** Wochen. | CHANGELOG / DESIGN |
 | Ende Nov. | Seminar-Abgabeordner `abgabe/` im Repo angelegt (Dokumentation). | Tom; PR #11 |
 
 **In einfachen Worten:** Parallel schreiben Astrid und Jonathan Anleitung und Karten, während Tom das Spiel am Gerät stabil und verständlich macht.
@@ -60,7 +60,7 @@ Quellen: Edumaps-Druckansicht (OCR), Repo-`CHANGELOG.md`, KI-Protokolle, Playtes
 1. August/September: Rahmen, Planung, Charaktere, erster Prototyp.
 2. Nach dem Playtest: ehrliche Liste „was fehlt“ und neues Konzept.
 3. September/Oktober: Redesign 3.0/3.1 und größeres Regel-Update.
-4. November: Eventkarten, Anleitung, Board-Politur, Cloud/lokal, Übungswoche.
+4. November: Eventkarten, Anleitung, Board-Politur, Cloud/lokal, Probezeit 12/16.
 5. Ende November: Abgabedokumentation gebündelt unter `abgabe/`.
 
 ## Was absichtlich nicht (oder anders) gebaut wurde

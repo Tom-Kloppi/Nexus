@@ -25,7 +25,7 @@ Screenshots: [`docs/smoke-screenshots/`](smoke-screenshots/).
 | CSS `body.style.zoom=90%` | **Board leer** (WebGL/CSS-Zoom-Konflikt) — nicht als Browser-Zoom werten | — |
 
 ### Phasen / Zustände
-- Setup · Dev-Run an · Spiel starten · `role_reveal` · Übungswoche/Bau · Hand+Offene Angebote · Ziele-Dock · Einstellungen-Chrome vorhanden  
+- Setup · Dev-Run an · Spiel starten · `role_reveal` · Bau · Hand+Offene Angebote · Ziele-Dock · Einstellungen-Chrome vorhanden
 - Ereignis-UI über Dev-Run (Dropdown) sichtbar, nicht durchgespielt bis Ende  
 - Partner-Trade-Modal bleibt tot (bewusst, Stall-Markt)  
 - `node tools/sim.js 0` → `ok`

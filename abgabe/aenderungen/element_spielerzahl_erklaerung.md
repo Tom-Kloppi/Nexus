@@ -16,9 +16,10 @@ Beleg: CHANGELOG Hot-Seat 2–3 (2026-11-20); Playtest-Liste; Edumaps Anleitung/
 
 1. **Spielerzahl:** Setup nur noch 2 oder 3 Personen. Sechs Charaktere bleiben im Pool (Zufallsziehung).
 2. **Anleitung:** Overlay (Inhaltsverzeichnis, Hilfe), keine neue `turnPhase`.
-3. **Übungswoche (29.11.):** Runde 1 ist Übung mit Coach-Beats; echte Züge, aber kein Siegcheck und keine Fristen; danach Wertung.
-4. UI-Texte in einfachen Sätzen (DESIGN „Sprache“).
-5. Parallel: Astrid und Jonathan schreiben Konzeptpapier und Anleitung mit Bildern (Edumaps 22.–28.11.).
+3. **Probezeit:** **12** oder **16 Wochen** (Setup: „3 Monate · 12 Wochen“ / „4 Monate · 16 Wochen“). Keine Übungswoche; Wertung ab Runde 1 (DESIGN Setting).
+4. Kurz gab es am 29.11. eine Übungswoche (13/17 inkl. unscored Runde 1); sie wurde laut CHANGELOG wieder entfernt.
+5. UI-Texte in einfachen Sätzen (DESIGN „Sprache“).
+6. Parallel: Astrid und Jonathan schreiben Konzeptpapier und Anleitung mit Bildern (Edumaps 22.–28.11.).
 
 ## Warum
 
@@ -26,12 +27,11 @@ Ein Gerät + viele Personen = lange Wartezeiten und Chaos. Der Playtest wollte E
 
 ## Rollenverteilung in der Arbeit
 
-1. Tom: Coach/Übungswoche und UI-Sprache im Code
+1. Tom: Probezeit-Zahlen / UI-Sprache im Code
 2. Astrid / Jonathan: schriftliche Anleitung und Konzept für Portfolio und Tisch
 
 ## Wo man es im Produkt sieht
 
-1. Setup-Schalter 2/3 Spieler und Probezeit 13/17 Wochen
+1. Setup-Schalter 2/3 Spieler und Probezeit 12/16 Wochen
 2. Button Anleitung / Overlay
-3. Coach-Hinweise in der ersten Woche
-4. `docs/KONZEPTPAPIER.md` und PDFs unter `docs/concepts/`
+3. `docs/KONZEPTPAPIER.md` und PDFs unter `docs/concepts/`

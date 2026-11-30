@@ -32,7 +32,7 @@ Lehrkraft laut Edumaps Beratungsgespräch: Frau Klockgether. [TODO: vollständig
 | 05.11.2026 | Edumaps | Update To-do |
 | 10.11.2026 | Edumaps | To-do; Beratungsgespräch; Icon-Erstellung (KI-Doku) |
 | 03.11. / 17.11. / 22.–28.11.2026 | Edumaps | Eventkarten, Anleitung, Konzeptpapier mit Bildern |
-| 20.–29.11.2026 | CHANGELOG | Viele spielbare Wellen auf `main` (Hot-Seat 2–3, Board, Geräte-Pfade, Übungswoche u. a.) |
+| 20.–29.11.2026 | CHANGELOG | Viele spielbare Wellen auf `main` (Hot-Seat 2–3, Board, Geräte-Pfade, Probezeit 12/16 u. a.) |
 
 Playtest-Interview (Astrid und Jonathan) nach erstem Prototyp: Edumaps Spalte Recherche (`nexus prototyp interview.pdf`). [TODO: genaues Interview-Datum]
 
@@ -41,7 +41,7 @@ Playtest-Interview (Astrid und Jonathan) nach erstem Prototyp: Edumaps Spalte Re
 1. Spielerzahl: 2–3 Hot-Seat; sechs Charaktere im Pool (Zufallsziehung).
 2. Sieg: 10 Punkte der eigenen Metrik (Öko, Verlässlichkeit, Finanz, Innovation, Image/Sozial, Komfort); Tiebreak Karma. Wer das eigene Ziel erfüllt, kommt als Bürgermeisterin in Betracht.
 3. Ressourcen: Energie, Geld, Daten (Bandwidth); Start 3/3/3.
-4. Probezeit: 13 oder 17 Wochen (1 Übungswoche + 12 bzw. 16 Wertung). Übungswoche = Runde 1 mit Coach, ohne Siegcheck.
+4. Probezeit: **12 Wochen** (3 Monate) oder **16 Wochen** (4 Monate). Keine Übungswoche; Wertung ab Runde 1. Einstieg über Overlay-Anleitung.
 5. Felder: Hex-Distrikt; Bau-Tabs Strom / Geld / Daten / Sonstiges; Katalog in `nexus/js/data/build-tiles.js`.
 6. Geräte am Leitstand/Kontrollbüro: Pfade Wohnklima / Sicherheit / Mobilität·Stadt; Cloud vs. lokal; alle Geräte öffentlich.
 7. Karma (−5…+5) beeinflusst Event-Chancen; offener Würfel (Server oder lokal markiert).
@@ -65,7 +65,7 @@ Edumaps-Idee nennt Inspirationen (Catan, Monopoly, Spiel des Lebens, Scotland Ya
 3. Visuals/UI 3.1
 4. Abgabe-Politur, Hinterzimmer, Kenney City Kit, Hot-Seat 2–3
 5. Leitstand-Geräte-Pfade, Stadtakte, Grafik-Presets
-6. Übungswoche und einfache Sprache (2026-11-29)
+6. Einfache Sprache; Übungswoche wieder entfernt → Probezeit 12/16 (CHANGELOG 29.11.)
 
 ## 7. KI-Tools (belegt)
 
@@ -79,7 +79,7 @@ Edumaps-Idee nennt Inspirationen (Catan, Monopoly, Spiel des Lebens, Scotland Ya
 2. Eine Punktmetrik pro Rolle / Wahlversprechen statt Spurensumme: Playtest und DESIGN (politisches Versprechen statt abstrakter Prozentleiste).
 3. Cloud vs. lokal mit Upkeep bzw. höheren Kosten: Lesbarkeit der Trade-offs (Leitstand-Pfade).
 4. Regeln nur in `state.js`, HUD/Board ohne Regeln: Wartbarkeit und Agent-Ownership.
-5. Übungsrunde 1 mit Coach: Einstieg für Anfänger ohne eigene Tutorial-Phase.
+5. Einstieg über Overlay-Anleitung (`tutorial.js`), keine eigene Tutorial-Phase und keine unscored Übungswoche.
 
 ## 9. Offene Punkte für die Abgabe
 

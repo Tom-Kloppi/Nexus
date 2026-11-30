@@ -7,7 +7,7 @@ Quelle Soll: `abgabe/_kontext/kontext.md` (Edumaps-Timeline, Inspirationsliste, 
 | Thema | Soll / geplant (Edumaps-Kontext) | Ist (Repo, Stand Kontext Nov 2026) |
 | --- | --- | --- |
 | Produkt | Digitales Brettspiel, spielbarer Prototyp zur Diskussion Smart City | Browser-Spiel `nexus/index.html`, spielbare Wellen auf `main` |
-| Zielgruppe | Mitschüler, wenig Technik-Vorwissen | Übungswoche mit Coach, einfache Sprache (DESIGN) |
+| Zielgruppe | Mitschüler, wenig Technik-Vorwissen | Overlay-Anleitung, einfache Sprache (DESIGN); Probezeit 12/16 Wochen |
 | Team-Rollen | Tom (Code/PM), Astrid (Doku/Recht/Anleitung), Jonathan/Jona (Inhalt/Tests) | Entspricht Kontext; Abgabeunterlagen teils noch TODO |
 | Inspirationen | Catan, Monopoly, Spiel des Lebens, Scotland Yard, Ticket to Ride, Mini Metro u. a. | Mechanisch: Ressourcen+Bau+Handel; thematisch IoT statt reiner Klassiker-Kopie |
 
@@ -27,7 +27,7 @@ Quelle Soll: `abgabe/_kontext/kontext.md` (Edumaps-Timeline, Inspirationsliste, 
 | Thema | Smart Home, IoT, Cloud vs. lokal, Stadt | Setting Speeshain, Leitstand-Geräte, Karma |
 | Sieg | Politisches Ziel / Bürgermeister (Konzeptpapier-Flavor) | 10 Punkte **eigene** Metrik; Bürgermeister nur bei erfülltem Ziel |
 | Ressourcen | Vereinfachung auf wenige Typen (Redesign 3.0) | 3: Energie, Geld, Daten |
-| Dauer | Monats-/Wochen-Metapher in UI | 13 oder 17 „Wochen“ (1 Übung + 12/16 Wertung) |
+| Dauer | Monats-/Wochen-Metapher in UI | 12 oder 16 Wochen Probezeit (Wertung ab Runde 1) |
 | Board | Digitales Brett, später WebGL (Edumaps/Changelog) | `board3d.js`, Kenney-Assets, vendored Three.js |
 | Events & Karten | Eventkarten-Dokumente auf Edumaps (Astrid) | Karma-Events, Handkarten-Limit 7, Daten in `state.js` / `data/` |
 

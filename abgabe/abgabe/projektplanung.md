@@ -63,7 +63,7 @@ Spaltenanforderung Edumaps (Projektmanagement): Zeitplan; Projektziele und Meile
 | Visuals / UI 3.1 | HUD/Board lesbar | Tom + Team | erreicht |
 | Abgabe-Politur | Hot-Seat 2–3, Kenney, Hinterzimmer u. a. | Team | weitgehend erreicht |
 | Leitstand-Geräte / Stadtakte | Cloud vs. lokal, Pfade | Tom | weitgehend erreicht |
-| Übungswoche + einfache Sprache | Coach Runde 1 | Team | Stand 2026-11-29 |
+| Probezeit 12/16 + einfache Sprache | Übungswoche entfernt; Wertung ab Runde 1 | Team | Stand DESIGN / CHANGELOG |
 
 ## To-dos aus Edumaps (Stand-Dokumentation)
 

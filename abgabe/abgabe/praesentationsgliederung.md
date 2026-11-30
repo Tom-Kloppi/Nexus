@@ -22,7 +22,7 @@ Mündliche Vorstellung des Seminarfachprojekts **NEXUS**
 1. Was man sieht: Hex-Distrikt, Ressourcen, Rollen mit Wahlversprechen  
 2. Hot-Seat: ein Gerät, 2–3 Personen nacheinander  
 3. Kernentscheidung: Cloud vs. lokal, Geräte öffentlich sichtbar  
-4. Optional kurz: Übungswoche / Coach für den Einstieg  
+4. Optional kurz: Overlay-Anleitung für den Einstieg (keine Übungswoche)
 
 ## 4. Spielmechanik (kurz, ohne Regelwälzer)
 

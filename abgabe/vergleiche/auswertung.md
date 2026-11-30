@@ -16,7 +16,7 @@ Das Projekt nutzt „offen“ primär als **Sichtbarkeit und faire Zufallsquelle
 
 ## 4. Soll-Ist als Lernziel, nicht als Defekt
 
-Die Diskrepanz Edumaps-WebSockets-Mehrspieler vs. Hot-Seat ist **dokumentierbar und begründbar** (Gerät, Testbarkeit, Fokus). Das Ist entspricht dem aktuellen DESIGN-Vertrag und einer Reihe messbarer CHANGELOG-Wellen bis Übungswoche und UI-Politur. Für die Bewertung sollten die noch fehlenden Primär-PDFs (Bewertungsbogen, technisches Konzept) die Soll-Seite belegen.
+Die Diskrepanz Edumaps-WebSockets-Mehrspieler vs. Hot-Seat ist **dokumentierbar und begründbar** (Gerät, Testbarkeit, Fokus). Das Ist entspricht dem aktuellen DESIGN-Vertrag und einer Reihe messbarer CHANGELOG-Wellen bis Probezeit 12/16 und UI-Politur. Für die Bewertung sollten die noch fehlenden Primär-PDFs (Bewertungsbogen, technisches Konzept) die Soll-Seite belegen.
 
 ## Empfehlung für den Abgabetext (eine Passage)
 
