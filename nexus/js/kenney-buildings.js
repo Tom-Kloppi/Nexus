@@ -35,12 +35,17 @@ window.Nexus = window.Nexus || {};
   var ZONE_CONTAINER = 2.35; /* Lager-Container */
   var ZONE_CONTAINER_Y = 0.93; /* Stack auf gemessene Containerhöhe (~0.935) */
   /*
-   * track-rail nativ ~0.7×1 (Fahrtrichtung Z). Foot = max(xz) ≈ Länge.
-   * track-segment ist 1×0.2 (breit/kurz) — ungeeignet zum Aneinanderreihen.
+   * Gleis: railroad-straight nativ 1×4 (Länge Z) — nie railroad-rail-*.
+   * Foot ≈ gewünschte Segmentlänge; Breite skaliert mit (sonst zu dünn).
+   * Züge modular A / B* / C (B = Mitte; C um 180° als Heck).
    */
-  var ZONE_TRACK = 1.05; /* kleiner: Spurweite näher an Waggons */
-  var ZONE_LOCO = 1.7;
-  var ZONE_CARRIAGE = 1.5;
+  var ZONE_TRACK = 3.35;
+  var ZONE_TRAIN = 1.65;
+  var ZONE_CARRIAGE = 1.55;
+  var ZONE_WALL = 2.35;
+  var ZONE_WALL_END = 2.2;
+  var ZONE_PILLAR = 0.95;
+  var ZONE_SCRAP = 0.75;
   var ZONE_TAXI0 = 4.6; /* E-Taxi L0 ~70 % */
   var ZONE_TAXI1 = 5.3; /* E-Taxi L1 ~70 % von KEEP */
   var FILLER_FOOT = 5.4;
@@ -48,13 +53,14 @@ window.Nexus = window.Nexus || {};
   var HEX_FIT = 0.94;
   var WIND_YAW = -Math.PI / 2;
   var TRACK_YAW = 0; /* Fahrtrichtung Z, Spuren auf X */
+  var WALL_ALONG_X = Math.PI / 2;
 
   function trackRun(x, zStart, count, step) {
     var out = [];
     var i;
     for (i = 0; i < count; i++) {
       out.push({
-        path: "train/track-rail.glb",
+        path: "train/railroad-straight.glb",
         x: x,
         z: zStart + i * step,
         yaw: TRACK_YAW,
@@ -65,12 +71,186 @@ window.Nexus = window.Nexus || {};
     return out;
   }
 
-  function trainOnLane(x, locoPath, carA, carB) {
-    return [
-      { path: locoPath, x: x, z: -2.15, yaw: TRACK_YAW, doorYaw: TRACK_YAW, foot: ZONE_LOCO },
-      { path: carA, x: x, z: 0.05, yaw: TRACK_YAW, doorYaw: TRACK_YAW, foot: ZONE_CARRIAGE },
-      { path: carB, x: x, z: 2.2, yaw: TRACK_YAW, doorYaw: TRACK_YAW, foot: ZONE_CARRIAGE }
+  /* Modular: a + b×midCount + c, gekoppelt entlang Z. C = Heck (180°). */
+  function modularTrain(x, prefix, midCount, z0, step) {
+    var out = [];
+    var paths = [prefix + "-a.glb"];
+    var i;
+    var yaw;
+    for (i = 0; i < midCount; i++) {
+      paths.push(prefix + "-b.glb");
+    }
+    paths.push(prefix + "-c.glb");
+    for (i = 0; i < paths.length; i++) {
+      yaw = i === paths.length - 1 ? TRACK_YAW + Math.PI : TRACK_YAW;
+      out.push({
+        path: paths[i],
+        x: x,
+        z: z0 + i * step,
+        yaw: yaw,
+        doorYaw: yaw,
+        foot: ZONE_TRAIN
+      });
+    }
+    return out;
+  }
+
+  function carriageTrain(x, paths, z0, step) {
+    var out = [];
+    var i;
+    for (i = 0; i < paths.length; i++) {
+      out.push({
+        path: paths[i],
+        x: x,
+        z: z0 + i * step,
+        yaw: TRACK_YAW,
+        doorYaw: TRACK_YAW,
+        foot: ZONE_CARRIAGE
+      });
+    }
+    return out;
+  }
+
+  /* Brick-only Hof: Ring mit Torlücke auf +Z. */
+  function wallRing(half, dense) {
+    var out = [];
+    var wall = "graveyard/brick-wall.glb";
+    var end = "graveyard/brick-wall-end.glb";
+    var pillar = "graveyard/pillar-square.glb";
+    var span = dense ? 1.15 : 1.35;
+    function sideAlongZ(x, zCenter) {
+      out.push({ path: wall, x: x, z: zCenter - span, yaw: 0, doorYaw: 0, foot: ZONE_WALL });
+      out.push({ path: wall, x: x, z: zCenter + span, yaw: 0, doorYaw: 0, foot: ZONE_WALL });
+    }
+    function sideAlongX(z, xCenter) {
+      out.push({
+        path: wall,
+        x: xCenter - span,
+        z: z,
+        yaw: WALL_ALONG_X,
+        doorYaw: WALL_ALONG_X,
+        foot: ZONE_WALL
+      });
+      out.push({
+        path: wall,
+        x: xCenter + span,
+        z: z,
+        yaw: WALL_ALONG_X,
+        doorYaw: WALL_ALONG_X,
+        foot: ZONE_WALL
+      });
+    }
+    sideAlongZ(-half, 0);
+    sideAlongZ(half, 0);
+    sideAlongX(-half, 0);
+    /* Tor vorne: zwei Ends, Mitte offen. */
+    out.push({
+      path: dense ? end : wall,
+      x: -half * 0.72,
+      z: half,
+      yaw: WALL_ALONG_X,
+      doorYaw: WALL_ALONG_X,
+      foot: dense ? ZONE_WALL_END : ZONE_WALL
+    });
+    out.push({
+      path: dense ? end : wall,
+      x: half * 0.72,
+      z: half,
+      yaw: WALL_ALONG_X,
+      doorYaw: WALL_ALONG_X,
+      foot: dense ? ZONE_WALL_END : ZONE_WALL
+    });
+    out.push({ path: pillar, x: -half, z: -half, yaw: 0, doorYaw: 0, foot: ZONE_PILLAR });
+    out.push({ path: pillar, x: half, z: -half, yaw: 0, doorYaw: 0, foot: ZONE_PILLAR });
+    out.push({ path: pillar, x: -half, z: half, yaw: 0, doorYaw: 0, foot: ZONE_PILLAR });
+    out.push({ path: pillar, x: half, z: half, yaw: 0, doorYaw: 0, foot: ZONE_PILLAR });
+    if (dense) {
+      out.push({ path: end, x: -half, z: -half * 0.35, yaw: 0, doorYaw: 0, foot: ZONE_WALL_END });
+      out.push({ path: end, x: half, z: half * 0.2, yaw: 0, doorYaw: 0, foot: ZONE_WALL_END });
+    }
+    return out;
+  }
+
+  function scrapPile(dense) {
+    var out = [
+      { path: "car/box.glb", x: -0.6, z: -0.4, yaw: 0.35, foot: ZONE_SCRAP },
+      { path: "car/box.glb", x: 0.5, z: 0.2, yaw: -0.5, foot: ZONE_SCRAP },
+      { path: "car/debris-tire.glb", x: 1.2, z: -1.0, yaw: -0.4, foot: 0.85 },
+      { path: "car/debris-bumper.glb", x: -1.3, z: 0.6, yaw: 0.9, foot: 0.9 },
+      { path: "car/cone.glb", x: 1.6, z: 1.1, yaw: 0.2, foot: 0.55 }
     ];
+    if (dense) {
+      out = out.concat([
+        { path: "car/box.glb", x: 0.1, z: -1.4, yaw: 0.7, foot: ZONE_SCRAP },
+        { path: "car/debris-door.glb", x: -1.5, z: -1.1, yaw: 0.6, foot: 0.95 },
+        { path: "car/debris-tire.glb", x: 0.8, z: 1.35, yaw: 0.3, foot: 0.85 },
+        { path: "car/cone-flat.glb", x: -0.2, z: 1.5, yaw: -0.2, foot: 0.55 },
+        { path: "car/wheel-default.glb", x: 1.55, z: -0.2, yaw: 0.4, foot: 0.75 },
+        { path: "car/garbage-truck.glb", x: -0.3, z: -2.0, yaw: 0.15, foot: 2.6 }
+      ]);
+    }
+    return out;
+  }
+
+  function buildRecycleEntry(dense) {
+    var half = dense ? 3.05 : 2.9;
+    var extras = wallRing(half, dense).concat(scrapPile(dense));
+    var head = extras[0];
+    return {
+      path: head.path,
+      yaw: head.yaw,
+      doorYaw: head.doorYaw || 0,
+      foot: head.foot,
+      x: head.x,
+      z: head.z,
+      extras: extras.slice(1)
+    };
+  }
+
+  function buildStationEntry(laneGap, midCount) {
+    var lanes = [-laneGap, 0, laneGap];
+    /* fitted Länge ≈ ZONE_TRACK*HEX_FIT — leichte Überlappung für durchgehende Spur. */
+    var step = ZONE_TRACK * HEX_FIT * 0.99;
+    var segs = 3;
+    var z0 = -((segs - 1) * step) / 2;
+    var trainStep = ZONE_TRAIN * HEX_FIT * 0.88;
+    var carStep = ZONE_CARRIAGE * HEX_FIT * 0.88;
+    var carPaths =
+      midCount >= 2
+        ? [
+            "train/train-carriage-box.glb",
+            "train/train-carriage-wood.glb",
+            "train/train-carriage-tank.glb",
+            "train/train-carriage-lumber.glb"
+          ]
+        : [
+            "train/train-carriage-box.glb",
+            "train/train-carriage-wood.glb",
+            "train/train-carriage-coal.glb"
+          ];
+    var trainLen = 2 + midCount;
+    var trainZ0 = -((trainLen - 1) * trainStep) / 2;
+    var carZ0 = -((carPaths.length - 1) * carStep) / 2;
+    var extras = [];
+    var li;
+    for (li = 0; li < lanes.length; li++) {
+      extras = extras.concat(trackRun(lanes[li], z0, segs, step));
+    }
+    extras = extras.concat(
+      modularTrain(lanes[0], "train/train-locomotive", midCount, trainZ0, trainStep),
+      carriageTrain(lanes[1], carPaths, carZ0, carStep),
+      modularTrain(lanes[2], "train/train-electric-bullet", midCount, trainZ0, trainStep)
+    );
+    var head = extras[0];
+    return {
+      path: head.path,
+      yaw: head.yaw,
+      doorYaw: head.doorYaw,
+      foot: head.foot,
+      x: head.x,
+      z: head.z,
+      extras: extras.slice(1)
+    };
   }
 
   /*
@@ -212,50 +392,11 @@ window.Nexus = window.Nexus || {};
         { path: "industrial/shipping-container-b.glb", x: 0, z: -3.25, y: ZONE_CONTAINER_Y, yaw: 0.05, foot: ZONE_CONTAINER }
       ]
     },
-    /* Recycling: nur Hof-Props, kein Gebäude. */
-    "commerce-recycle|0": {
-      path: "graveyard/brick-wall.glb",
-      yaw: 0.1,
-      doorYaw: 0,
-      foot: 2.6,
-      x: -2.8,
-      z: 0.2,
-      extras: [
-        { path: "graveyard/stone-wall.glb", x: 0.6, z: -2.9, yaw: 1.2, foot: 2.4 },
-        { path: "graveyard/pillar-square.glb", x: -2.6, z: -2.5, yaw: 0, foot: 1.05 },
-        { path: "graveyard/pillar-small.glb", x: 2.7, z: -2.4, yaw: 0.2, foot: 0.85 },
-        { path: "car/cone.glb", x: 2.4, z: 2.1, yaw: 0.2, foot: 0.55 },
-        { path: "car/box.glb", x: 1.7, z: 1.2, yaw: 0.4, foot: 0.7 },
-        { path: "car/debris-tire.glb", x: 0.9, z: 2.3, yaw: -0.5, foot: 0.85 },
-        { path: "car/debris-bumper.glb", x: 2.6, z: 0.5, yaw: 0.9, foot: 0.9 }
-      ]
-    },
-    "commerce-recycle|1": {
-      path: "graveyard/brick-wall.glb",
-      yaw: 0.08,
-      doorYaw: 0,
-      foot: 2.7,
-      x: -3.0,
-      z: 0.3,
-      extras: [
-        { path: "graveyard/brick-wall-end.glb", x: -2.9, z: -2.3, yaw: 0.2, foot: 2.4 },
-        { path: "graveyard/stone-wall.glb", x: 0.8, z: -3.05, yaw: 1.15, foot: 2.5 },
-        { path: "graveyard/stone-wall-column.glb", x: 2.95, z: -2.15, yaw: 0.3, foot: 1.25 },
-        { path: "graveyard/pillar-square.glb", x: 2.85, z: 2.35, yaw: 0, foot: 1.15 },
-        { path: "graveyard/iron-fence.glb", x: 0.2, z: 3.0, yaw: 0.05, foot: 2.1 },
-        { path: "car/cone.glb", x: 2.35, z: 1.9, yaw: 0.3, foot: 0.55 },
-        { path: "car/cone-flat.glb", x: 1.5, z: 2.45, yaw: -0.2, foot: 0.55 },
-        { path: "car/box.glb", x: 2.0, z: 1.0, yaw: 0.5, foot: 0.7 },
-        { path: "car/box.glb", x: 1.1, z: 0.35, yaw: -0.4, foot: 0.7 },
-        { path: "car/debris-tire.glb", x: 0.7, z: 2.2, yaw: -0.5, foot: 0.85 },
-        { path: "car/debris-door.glb", x: 2.55, z: 0.15, yaw: 0.8, foot: 0.95 },
-        { path: "car/debris-bumper.glb", x: 2.25, z: -0.7, yaw: 1.1, foot: 0.9 },
-        { path: "car/wheel-default.glb", x: 0.25, z: 1.55, yaw: 0.3, foot: 0.75 }
-      ]
-    },
+    /* Recycling / Bahnhof: Builder unten (wallRing / railroad-straight + A-B-C). */
+    "commerce-recycle|0": null,
+    "commerce-recycle|1": null,
     "workshop|0": null,
     "workshop|1": null,
-    /* Bahnhof: Platzhalter — wird unten aus trackRun/trainOnLane gebaut. */
     "misc-station|0": null,
     "misc-station|1": null,
     "misc-park|0": {
@@ -288,45 +429,14 @@ window.Nexus = window.Nexus || {};
     "park|0": null,
     "park|1": null
   };
+  CATALOG["commerce-recycle|0"] = buildRecycleEntry(false);
+  CATALOG["commerce-recycle|1"] = buildRecycleEntry(true);
   CATALOG["workshop|0"] = CATALOG["commerce-recycle|0"];
   CATALOG["workshop|1"] = CATALOG["commerce-recycle|1"];
   CATALOG["park|0"] = CATALOG["misc-park|0"];
   CATALOG["park|1"] = CATALOG["misc-park|1"];
-
-  function buildStationEntry(laneGap) {
-    var lanes = [-laneGap, 0, laneGap];
-    /* Leichte Überlappung: fitted Länge ≈ ZONE_TRACK * HEX_FIT. */
-    var step = ZONE_TRACK * HEX_FIT * 0.97;
-    var z0 = -3.4;
-    var segs = 10;
-    var extras = [];
-    var li;
-    for (li = 0; li < lanes.length; li++) {
-      extras = extras.concat(trackRun(lanes[li], z0, segs, step));
-    }
-    extras = extras.concat(
-      trainOnLane(lanes[0], "train/train-locomotive-a.glb", "train/train-carriage-box.glb", "train/train-carriage-wood.glb"),
-      trainOnLane(lanes[1], "train/train-diesel-a.glb", "train/train-carriage-flatbed.glb", "train/train-carriage-tank.glb"),
-      trainOnLane(
-        lanes[2],
-        "train/train-electric-city-a.glb",
-        "train/train-carriage-container-blue.glb",
-        "train/train-carriage-container-red.glb"
-      )
-    );
-    var head = extras[0];
-    return {
-      path: head.path,
-      yaw: head.yaw,
-      doorYaw: head.doorYaw,
-      foot: head.foot,
-      x: head.x,
-      z: head.z,
-      extras: extras.slice(1)
-    };
-  }
-  CATALOG["misc-station|0"] = buildStationEntry(2.85);
-  CATALOG["misc-station|1"] = buildStationEntry(3.15);
+  CATALOG["misc-station|0"] = buildStationEntry(2.7, 1);
+  CATALOG["misc-station|1"] = buildStationEntry(3.2, 2);
 
   /* Unowned Tiles: alle Suburban-Häuser a–f, einheitlich auf FILLER_FOOT. */
   var FILLERS = [

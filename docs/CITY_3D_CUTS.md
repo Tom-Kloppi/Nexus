@@ -32,8 +32,8 @@ Katalog-Keys: `tileId|0` / `tileId|1` in `kenney-buildings.js` (nicht nur grober
 | E-Taxi `data-taxi` | Industrial O (~70 %) | Industrial Q (~70 %) |
 | Fabrik `commerce-factory` | Industrial K | Industrial G (größer) |
 | Park `misc-park` | 3 Katalog-Bäume | 6 Katalog-Bäume |
-| Recycling `commerce-recycle` | nur Graveyard/Car-Hof (kein Haus) | dichter Hof |
-| Bahnhof `misc-station` | 3 Gleise 90°, je Lok+2 Waggons | 3 Gleise, mehr Spurabstand |
+| Recycling `commerce-recycle` | Brick-Mauer-Ring + Tor + Schrott (kein Haus) | dichter Ring + mehr Schrott + Müllwagen |
+| Bahnhof `misc-station` | 3× `railroad-straight`; Loco A-B-C, Carriage-Zug, Bullet A-B-C (ohne Mauern) | breitere Spur, extra B/Carriage |
 | Lager `misc-yard` | Industrial S | S mittig + Container-Stack davor |
 | Filler | Suburban-Häuser (**keine** Filler-Bäume auf Tiles) | — |
 | Straßen | Kenney Laterne + Schilder (unverändert) | — |

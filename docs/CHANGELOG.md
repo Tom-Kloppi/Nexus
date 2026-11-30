@@ -4,6 +4,10 @@ Neueste Welle zuerst. Das ist die **Geschichte** des spielbaren Stands — nicht
 
 Neue spielbare Welle: hier einen Block anlegen (Datum, Branch, Warum, Regeln, Grafik). DESIGN nur ändern, wenn sich der Vertrag ändert.
 
+## Grafik · Bahnhof + Recycling Hof (2026-11-30)
+
+**Grafik.** Recycling: einheitlicher Brick-Mauer-Ring mit Tor und Schrott (L1 dichter + Müllwagen), kein Haus. Bahnhof: `railroad-straight` (kein `railroad-rail`), drei Spuren — Locomotive A-B-C, Carriage-Zug, Electric-Bullet A-B-C; L1 breitere Spur, extra B/Carriage; keine Mauern. Nur Präsentation.
+
 ## Fix · 10-Schritt-Tour nach Rollen-Reveal (2026-11-30)
 
 **Warum.** Die kurze Spotlight-Tour (10 Schritte) war am Partiebeginn oft unsichtbar: State markierte sie als `done`, die Tour-Funktionen waren No-Ops, und `render`/`main` riefen `PracticeTour` nicht auf.
