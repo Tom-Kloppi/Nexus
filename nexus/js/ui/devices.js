@@ -45,6 +45,56 @@ window.Nexus = window.Nexus || {};
     return "keine laufenden Datenkosten · läuft weiter, wenn Cloud ausfällt";
   }
 
+  function buildActionsHtml(id, device, cloudOffer, localOffer, mode) {
+    if (mode === "local") {
+      return '<p class="nx-device-card-done">Lokal aktiv</p>';
+    }
+    if (mode === "cloud") {
+      /* Nur Ausbau Lokal — kompakt am Titel. */
+      return (
+        '<div class="nx-device-card-actions is-upgrade">' +
+        '<button type="button" class="nx-btn is-ghost' +
+        (localOffer.allowed ? "" : " is-disabled") +
+        '" data-device-build="' +
+        esc(id) +
+        '" data-mode="local"' +
+        (localOffer.allowed ? "" : " disabled") +
+        ' title="' +
+        esc(localOffer.reason || forecastLine(device, "local")) +
+        '">Lokal · ' +
+        costBits(localOffer.cost) +
+        "</button></div>"
+      );
+    }
+    return (
+      '<div class="nx-device-card-actions">' +
+      (device.localOnly
+        ? ""
+        : '<button type="button" class="nx-btn' +
+          (cloudOffer.allowed ? "" : " is-disabled") +
+          '" data-device-build="' +
+          esc(id) +
+          '" data-mode="cloud"' +
+          (cloudOffer.allowed ? "" : " disabled") +
+          ' title="' +
+          esc(cloudOffer.reason || forecastLine(device, "cloud")) +
+          '">Cloud · ' +
+          costBits(cloudOffer.cost) +
+          "</button>") +
+      '<button type="button" class="nx-btn is-ghost' +
+      (localOffer.allowed ? "" : " is-disabled") +
+      '" data-device-build="' +
+      esc(id) +
+      '" data-mode="local"' +
+      (localOffer.allowed ? "" : " disabled") +
+      ' title="' +
+      esc(localOffer.reason || forecastLine(device, "local")) +
+      '">Lokal · ' +
+      costBits(localOffer.cost) +
+      "</button></div>"
+    );
+  }
+
   function renderPathBoard(state, ui, options) {
     options = options || {};
     var host = options.host || document.getElementById("device-list");
@@ -60,7 +110,9 @@ window.Nexus = window.Nexus || {};
     var inspected = options.inspected || null;
     var paths = Nexus.DEVICE_PATHS || [];
 
-    host.className = "nx-device-board";
+    host.className = host.classList.contains("is-dock")
+      ? "nx-device-board is-dock"
+      : "nx-device-board";
     host.innerHTML = paths
       .map(function (path) {
         var steps = path.steps || [];
@@ -92,7 +144,15 @@ window.Nexus = window.Nexus || {};
               var localOffer = Nexus.getBuildOffer
                 ? Nexus.getBuildOffer(state, id, "local")
                 : { allowed: false, cost: {} };
+              var isNextBuild =
+                unlocked && !mode; /* nächster freier Schritt — volle Karte, auch wenn teuer */
+              var canUpgrade = canBuild && unlocked && mode === "cloud";
+              /* Gesperrte / fertige Geräte: Titelzeile; Cloud→Lokal als Ausbau am Titel. */
+              var expanded = isNextBuild || inspected === id;
               var classes = ["nx-device-card"];
+              if (!expanded) {
+                classes.push("is-compact");
+              }
               if (mode === "cloud") {
                 classes.push("is-cloud");
               }
@@ -108,11 +168,57 @@ window.Nexus = window.Nexus || {};
               if (inspected === id) {
                 classes.push("is-open");
               }
-              var lockHint = !unlocked && prereq
-                ? "braucht " + (prereq.shortName || prereq.name)
-                : "";
+              var lockHint =
+                !unlocked && prereq ? "braucht " + (prereq.shortName || prereq.name) : "";
+              var statusHint = lockHint
+                ? lockHint
+                : mode === "local"
+                  ? "Lokal aktiv"
+                  : mode === "cloud"
+                    ? "Cloud aktiv"
+                    : unlocked
+                      ? "bereit"
+                      : "Gesperrt";
               var icon =
                 Nexus.DEVICE_ICONS && Nexus.DEVICE_ICONS[id] ? Nexus.DEVICE_ICONS[id] : "";
+
+              if (!expanded) {
+                return (
+                  '<article class="' +
+                  classes.join(" ") +
+                  '" data-device="' +
+                  esc(id) +
+                  '" data-step="' +
+                  stepIndex +
+                  '" data-help-title="' +
+                  esc(device.name) +
+                  '" data-help="' +
+                  esc(device.effectText || device.text || "") +
+                  '">' +
+                  '<div class="nx-device-card-compact-row">' +
+                  '<button type="button" class="nx-device-card-hit" data-device="' +
+                  esc(id) +
+                  '" aria-label="' +
+                  esc(device.name) +
+                  '">' +
+                  '<span class="nx-device-card-icon" aria-hidden="true">' +
+                  icon +
+                  "</span>" +
+                  '<span class="nx-device-card-meta">' +
+                  '<span class="nx-device-card-name">' +
+                  esc(device.shortName || device.name) +
+                  "</span>" +
+                  '<span class="nx-device-card-lock">' +
+                  esc(statusHint) +
+                  "</span>" +
+                  "</span></button>" +
+                  (canUpgrade
+                    ? buildActionsHtml(id, device, cloudOffer, localOffer, mode)
+                    : "") +
+                  "</div></article>"
+                );
+              }
+
               return (
                 '<article class="' +
                 classes.join(" ") +
@@ -120,6 +226,10 @@ window.Nexus = window.Nexus || {};
                 esc(id) +
                 '" data-step="' +
                 stepIndex +
+                '" data-help-title="' +
+                esc(device.name) +
+                '" data-help="' +
+                esc(device.effectText || device.text || "") +
                 '">' +
                 '<button type="button" class="nx-device-card-hit" data-device="' +
                 esc(id) +
@@ -146,6 +256,9 @@ window.Nexus = window.Nexus || {};
                   : "") +
                 "</span>" +
                 "</button>" +
+                (device.text
+                  ? '<p class="nx-device-card-text">' + esc(device.text) + "</p>"
+                  : "") +
                 '<p class="nx-device-card-cloud">' +
                 esc(device.cloudLine || "Cloud") +
                 "</p>" +
@@ -153,38 +266,11 @@ window.Nexus = window.Nexus || {};
                 esc(device.localLine || "Lokal") +
                 "</p>" +
                 '<div class="nx-device-card-foot">' +
-                (mode === "local"
-                  ? '<p class="nx-device-card-done">Lokal aktiv</p>'
-                  : unlocked && canBuild
-                    ? '<div class="nx-device-card-actions">' +
-                      (device.localOnly
-                        ? ""
-                        : '<button type="button" class="nx-btn' +
-                          (cloudOffer.allowed ? "" : " is-disabled") +
-                          '" data-device-build="' +
-                          esc(id) +
-                          '" data-mode="cloud"' +
-                          (cloudOffer.allowed ? "" : " disabled") +
-                          ' title="' +
-                          esc(cloudOffer.reason || forecastLine(device, "cloud")) +
-                          '">Cloud · ' +
-                          costBits(cloudOffer.cost) +
-                          "</button>") +
-                      '<button type="button" class="nx-btn is-ghost' +
-                      (localOffer.allowed ? "" : " is-disabled") +
-                      '" data-device-build="' +
-                      esc(id) +
-                      '" data-mode="local"' +
-                      (localOffer.allowed ? "" : " disabled") +
-                      ' title="' +
-                      esc(localOffer.reason || forecastLine(device, "local")) +
-                      '">Lokal · ' +
-                      costBits(localOffer.cost) +
-                      "</button>" +
-                      "</div>"
-                    : '<p class="nx-device-card-done">' +
-                      (lockHint || (mode === "cloud" ? "Cloud aktiv" : "Gesperrt")) +
-                      "</p>") +
+                (unlocked && canBuild
+                  ? buildActionsHtml(id, device, cloudOffer, localOffer, mode || "")
+                  : '<p class="nx-device-card-done">' +
+                    esc(statusHint) +
+                    "</p>") +
                 (mode === "cloud"
                   ? '<p class="nx-device-card-forecast">' +
                     esc(forecastLine(device, "cloud")) +

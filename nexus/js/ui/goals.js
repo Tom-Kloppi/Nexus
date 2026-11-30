@@ -1,6 +1,6 @@
 window.Nexus = window.Nexus || {};
 
-/* Dauerziele als One-Liner mit Accordion. Keine Regeln. */
+/* Dauerziele + aktive Aufträge als One-Liner. Keine Regeln. */
 (function (Nexus) {
   var UI = (Nexus.UI = Nexus.UI || {});
   var openIds = {};
@@ -52,6 +52,7 @@ window.Nexus = window.Nexus || {};
       }
       return {
         id: def.id,
+        kind: "standing",
         label: def.label,
         have: have,
         need: need,
@@ -66,6 +67,72 @@ window.Nexus = window.Nexus || {};
     });
   }
 
+  function rewardBits(reward) {
+    var bits = [];
+    if (!reward) {
+      return bits;
+    }
+    ["energy", "money", "bandwidth", "karma"].forEach(function (key) {
+      if (reward[key]) {
+        bits.push({ key: key, amount: reward[key] });
+      }
+    });
+    Object.keys(reward).forEach(function (key) {
+      if (key === "energy" || key === "money" || key === "bandwidth" || key === "karma") {
+        return;
+      }
+      if (reward[key]) {
+        bits.push({ key: key, amount: reward[key] });
+      }
+    });
+    return bits;
+  }
+
+  function mandateRows(player) {
+    return (player.activeMandates || []).map(function (entry, index) {
+      var need = (entry.need && entry.need.count) || 1;
+      var have = Math.min(need, entry.progress || 0);
+      return {
+        id: "mandate-" + (entry.cardId || index) + "-" + index,
+        kind: "mandate",
+        label: entry.label || entry.name || "Auftrag",
+        name: entry.name || "Auftrag",
+        have: have,
+        need: need,
+        done: have >= need,
+        active: have > 0 && have < need,
+        repeat: false,
+        points: 0,
+        rewardBits: rewardBits(entry.reward)
+      };
+    });
+  }
+
+  function rewardHtml(bits) {
+    if (UI.fxRow && bits && bits.length) {
+      return '<span class="nx-goal-reward" title="Belohnung">' + UI.fxRow(bits) + "</span>";
+    }
+    if (!bits || !bits.length) {
+      return "";
+    }
+    return (
+      '<span class="nx-goal-reward" title="Belohnung">' +
+      bits
+        .map(function (bit) {
+          var sign = bit.amount > 0 ? "+" : "";
+          return (
+            "<span class=\"nx-goal-reward-bit\">" +
+            UI.escapeHtml(sign + bit.amount) +
+            " " +
+            UI.escapeHtml(bit.key) +
+            "</span>"
+          );
+        })
+        .join("") +
+      "</span>"
+    );
+  }
+
   function renderList(listEl, rows, redact) {
     if (!listEl) {
       return;
@@ -73,7 +140,7 @@ window.Nexus = window.Nexus || {};
     listEl.className = "goal-list nx-goal-list";
     if (redact) {
       listEl.innerHTML =
-        '<li class="nx-goal-row"><div class="nx-goal-head"><span class="nx-goal-title">Dauerziele nur auf deinem Zug. In der Übung verdeckt.</span></div></li>';
+        '<li class="nx-goal-row"><div class="nx-goal-head"><span class="nx-goal-title">Dauerziele nur auf deinem Zug.</span></div></li>';
       return;
     }
     listEl.innerHTML = "";
@@ -81,6 +148,7 @@ window.Nexus = window.Nexus || {};
       var li = document.createElement("li");
       li.className =
         "nx-goal-row" +
+        (goal.kind === "mandate" ? " is-mandate" : "") +
         (goal.done ? " is-done" : "") +
         (goal.active ? " is-active" : "") +
         (openIds[goal.id] ? " is-open" : "");
@@ -88,35 +156,34 @@ window.Nexus = window.Nexus || {};
       head.type = "button";
       head.className = "nx-goal-head";
       head.setAttribute("aria-expanded", openIds[goal.id] ? "true" : "false");
+      if (goal.kind === "mandate") {
+        head.title = goal.name || "Auftrag";
+      }
+      var right =
+        goal.kind === "mandate"
+          ? rewardHtml(goal.rewardBits)
+          : '<span class="nx-goal-pts" title="Punkte für dein Ziel"><span class="sp-badge-dot" aria-hidden="true"></span>+' +
+            UI.escapeHtml(goal.points) +
+            "</span>";
       head.innerHTML =
         '<span class="nx-goal-status" aria-hidden="true"></span>' +
         '<span class="nx-goal-title">' +
+        (goal.kind === "mandate" ? '<span class="nx-goal-kind">Auftrag</span> ' : "") +
         UI.escapeHtml(goal.label) +
         (goal.repeat ? " · ∞" : "") +
         "</span>" +
-        '<span class="nx-goal-pts" title="Punkte für dein Ziel"><span class="sp-badge-dot" aria-hidden="true"></span>+' +
-        UI.escapeHtml(goal.points) +
-        " Punkt</span>" +
-        '<span class="nx-goal-chevron" aria-hidden="true"></span>';
-      var body = document.createElement("div");
-      body.className = "nx-goal-body";
-      body.innerHTML =
-        "<p>Bedingung: " +
-        UI.escapeHtml(goal.label) +
-        "</p>" +
-        '<p class="nx-goal-progress">Fortschritt ' +
+        '<span class="nx-goal-progress-inline" title="Fortschritt">' +
         UI.escapeHtml(goal.have) +
         "/" +
         UI.escapeHtml(goal.need) +
-        (goal.done ? " · erledigt" : "") +
-        "</p>";
+        "</span>" +
+        right;
       head.addEventListener("click", function () {
         openIds[goal.id] = !openIds[goal.id];
         li.classList.toggle("is-open", !!openIds[goal.id]);
         head.setAttribute("aria-expanded", openIds[goal.id] ? "true" : "false");
       });
       li.appendChild(head);
-      li.appendChild(body);
       listEl.appendChild(li);
     });
   }
@@ -131,8 +198,14 @@ window.Nexus = window.Nexus || {};
       return;
     }
     var redact = !!(ui && ui.tutorialRedact);
-    renderList(list, redact ? [] : goalRows(player), redact);
+    var rows = redact ? [] : goalRows(player).concat(mandateRows(player));
+    renderList(list, rows, redact);
   }
 
-  UI.Goals = { render: render, goalRows: goalRows, renderList: renderList };
+  UI.Goals = {
+    render: render,
+    goalRows: goalRows,
+    mandateRows: mandateRows,
+    renderList: renderList
+  };
 })(window.Nexus);

@@ -6,6 +6,11 @@
 
 /* ---------- 1 Tokens & Paletten ---------- */
 
+html {
+  /* UI-Slider skaliert alle rem-basierten UI-Elemente (Karten, Buttons, Icons). */
+  font-size: calc(16px * var(--ui-scale, 1));
+}
+
 :root {
   --ui-scale: 1;
   --radius-panel: 18px;
@@ -16,8 +21,10 @@
   --shell-gap: 0;
   --shell-pad: 0;
   --chrome-dock: var(--dock-rail-w);
-  --tray-clearance: calc(6.2rem * var(--ui-scale) + env(safe-area-inset-bottom, 0px));
-  --topbar-clearance: calc(4.2rem * var(--ui-scale) + env(safe-area-inset-top, 0px));
+  --tray-clearance: calc(6.2rem + env(safe-area-inset-bottom, 0px));
+  --topbar-clearance: calc(4.6rem + env(safe-area-inset-top, 0px));
+  --goals-dock-w: min(28rem, 44vw);
+  --topbar-chip-h: 2.9rem;
   font-family: "Outfit", system-ui, sans-serif;
 }
 
@@ -278,8 +285,15 @@ button {
 
 /* ---------- 2 App-Shell (full-bleed Board + Overlay-Chrome) ---------- */
 
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .app {
-  --chrome-dock: var(--dock-rail-w);
+  --chrome-dock: var(--goals-dock-w, min(22rem, 32vw));
   height: 100vh;
   height: 100dvh;
   position: relative;
@@ -288,7 +302,11 @@ button {
   padding: var(--shell-pad);
   overflow: hidden;
   background: var(--shell);
-  font-size: calc(1rem * var(--ui-scale));
+  font-size: 1rem;
+}
+
+.app.is-playing .dock.dock--goals {
+  display: block;
 }
 
 .app:has(.dock.is-open),
@@ -315,40 +333,57 @@ button {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 30;
+  z-index: var(--nx-z-topbar, 30);
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.35rem;
+  display: block;
   padding:
-    calc(0.4rem + env(safe-area-inset-top, 0px))
-    0.55rem
+    calc(0.35rem + env(safe-area-inset-top, 0px))
+    calc(0.55rem + env(safe-area-inset-right, 0px))
     0
     calc(0.55rem + env(safe-area-inset-left, 0px));
   background: none;
   border: 0;
   box-shadow: none;
-  backdrop-filter: none;
   pointer-events: none;
 }
 
-.dock {
-  position: absolute;
-  top: 4.6rem;
-  right: 0.55rem;
-  bottom: auto;
-  z-index: 25;
-  width: 0;
-  max-height: min(70vh, 34rem);
-  min-height: 0;
-  border: 0;
+.topbar-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
   border-radius: 16px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(10px) saturate(1.05);
+  pointer-events: auto;
+}
+
+.dock {
+  position: fixed;
+  top: auto;
+  right: 0.7rem;
+  bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  z-index: var(--nx-z-dock, 25);
+  width: var(--goals-dock-w, min(22rem, 32vw));
+  max-height: calc(100dvh - var(--topbar-clearance, 4.6rem) - 1.2rem);
+  min-height: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
 }
 
 .tray {
@@ -371,28 +406,6 @@ button {
 }
 
 /* ---------- 3 Topbar ---------- */
-
-.topbar-row {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-width: 0;
-  pointer-events: none;
-}
-
-.topbar-row > * {
-  pointer-events: auto;
-}
-
-.topbar-row--main {
-  flex: 1 1 auto;
-  width: 100%;
-}
-
-.topbar-row--meters {
-  flex: 0 0 auto;
-  gap: 0.5rem;
-}
 
 .brand {
   flex: 0 0 auto;
@@ -423,10 +436,52 @@ button {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.3rem;
   min-width: 0;
   padding-left: 0.15rem;
   overflow: hidden;
+}
+
+.topbar-meters {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.topbar-tip.coach {
+  flex: 1 1 8rem;
+  min-width: 0;
+  max-width: min(28rem, 34vw);
+  height: var(--topbar-chip-h, 2.9rem);
+  min-height: var(--topbar-chip-h, 2.9rem);
+  max-height: var(--topbar-chip-h, 2.9rem);
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill, 999px);
+  display: flex;
+  align-items: center;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--surface, #eef7f5) 78%, transparent);
+}
+
+.topbar-tip.coach:empty {
+  display: none;
+  opacity: 0;
+  transform: none;
+}
+
+.topbar-tip.coach b {
+  margin-right: 0.15rem;
 }
 
 .turn-chip {
@@ -434,8 +489,9 @@ button {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  height: auto;
-  min-height: 2.7rem;
+  height: var(--topbar-chip-h);
+  min-height: var(--topbar-chip-h);
+  box-sizing: border-box;
   padding: 0.15rem 0.55rem 0.15rem 0.15rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--panel-edge);
@@ -643,9 +699,11 @@ button {
 }
 
 .score-flight.is-role-point {
-  color: var(--role-point-color, var(--accent));
+  color: var(--ink, #1c2430);
   font-weight: 700;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: color-mix(in srgb, var(--role-point-color, var(--accent)) 42%, var(--panel-solid, #f5fbfa));
+  border: 1px solid color-mix(in srgb, #1c2430 28%, transparent);
+  text-shadow: none;
 }
 
 @keyframes resource-fx-fly {
@@ -722,17 +780,6 @@ button {
   }
 }
 
-.turn-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  white-space: nowrap;
-}
-
-.turn-name {
-  font-weight: 600;
-}
-
 .turn-alignment {
   font-size: 0.7rem;
   padding: 0.05rem 0.4rem;
@@ -740,16 +787,43 @@ button {
   background: var(--btn-bg);
 }
 
-.turn-chip:not(.is-active) .turn-meta {
-  display: none;
+.turn-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  min-width: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.turn-name {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.turn-score {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--player-color, var(--accent));
+}
+
+.turn-chip:not(.is-active) .turn-name {
+  color: var(--ink-dim);
+}
+
+.turn-chip:not(.is-active) .turn-score {
+  color: color-mix(in srgb, var(--player-color, var(--accent)) 75%, var(--ink-dim));
 }
 
 .wallet {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
   min-width: 0;
@@ -759,7 +833,10 @@ button {
   display: flex;
   align-items: center;
   gap: 0.32rem;
-  padding: 0.32rem 0.6rem 0.32rem 0.42rem;
+  height: var(--topbar-chip-h);
+  min-height: var(--topbar-chip-h);
+  box-sizing: border-box;
+  padding: 0.15rem 0.6rem 0.15rem 0.42rem;
   border-radius: var(--radius-pill);
   background: var(--panel);
   border: 1px solid var(--panel-edge);
@@ -801,7 +878,17 @@ button {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.28rem;
+  margin-left: 0.15rem;
+  max-width: none;
+}
+
+.topbar-tools > .icon-btn,
+.topbar-tools .settings-wrap > .icon-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  min-height: 0;
+  border-radius: 11px;
 }
 
 .btn.dock-toggle {
@@ -825,7 +912,10 @@ button {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.4rem 0.7rem;
+  height: var(--topbar-chip-h);
+  min-height: var(--topbar-chip-h);
+  box-sizing: border-box;
+  padding: 0.15rem 0.7rem;
   border-radius: var(--radius-pill);
   background: var(--panel);
   border: 1px solid var(--panel-edge);
@@ -1021,6 +1111,16 @@ button {
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.45rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.stall-panel-head::-webkit-details-marker {
+  display: none;
+}
+
+#stall-panel:not([open]) .stall-panel-head {
+  margin-bottom: 0;
 }
 
 .stall-accept-count {
@@ -1106,7 +1206,10 @@ button {
   margin-right: 0.25em;
   border-radius: 50%;
   background: var(--role-point-color, var(--accent));
+  border: 1px solid color-mix(in srgb, #1c2430 48%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 40%, transparent);
   vertical-align: 0.05em;
+  box-sizing: border-box;
 }
 
 .sp-badge {
@@ -1130,7 +1233,12 @@ button {
 }
 
 .metric-innovation {
-  outline: 1px solid color-mix(in srgb, #1c2430 35%, transparent);
+  outline: 1px solid color-mix(in srgb, #1c2430 40%, transparent);
+}
+
+.goal-pill.metric-innovation #goal-pill-fill,
+.goal-pill.metric-innovation .goal-pill-bar span {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #1c2430 38%, transparent);
 }
 
 /* ---------- 4 Stadt: Rahmen, Himmel, Kacheln ---------- */
@@ -1274,12 +1382,9 @@ button {
   touch-action: none;
 }
 
-.board-hover-tip,
-.nx-tip {
-  display: none !important;
-}
-
+/* Ein Hilfe-Tooltip: #nx-tip (ui-overhaul). Board-Hover-DOM bleibt, ist aber deaktiviert. */
 .board-hover-tip {
+  display: none !important;
   position: absolute;
   z-index: 8;
   max-width: min(16rem, 70vw);
@@ -1337,27 +1442,43 @@ button {
 }
 
 .map-controls {
-  position: absolute;
-  top: calc(100% + 0.4rem);
-  right: 0;
-  left: auto;
-  bottom: auto;
-  z-index: 16;
-  display: flex;
-  flex-direction: column;
+  position: static;
+  z-index: auto;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.1rem;
+  flex: 0 0 auto;
+  height: 2.35rem;
+  min-height: 2.35rem;
+  box-sizing: border-box;
+  padding: 0.15rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface, #eef7f5) 72%, transparent);
+  border: 1px solid var(--panel-edge, rgba(28, 36, 32, 0.16));
+  box-shadow: none;
 }
 
 .settings-wrap--hud .settings-panel {
-  top: 0;
-  right: calc(100% + 0.45rem);
+  top: calc(100% + 0.4rem);
+  right: 0;
 }
 
 .map-controls .icon-btn {
-  background: var(--panel-solid, #f5fbfa);
+  width: 1.95rem;
+  height: 1.95rem;
+  min-height: 0;
+  border-radius: 9px;
+  background: transparent;
   color: var(--ink, #1c2430);
-  border-color: var(--panel-edge, rgba(28, 36, 32, 0.22));
+  border-color: transparent;
+  box-shadow: none;
+  font-size: 0.95rem;
+}
+
+.map-controls .icon-btn:hover:not(:disabled),
+.map-controls .icon-btn:focus-visible {
+  background: color-mix(in srgb, var(--ink, #1c2430) 8%, transparent);
 }
 
 /* Toasts über dem Tray, Zoom-Spalte und Dock-Rand freihalten */
@@ -1913,13 +2034,178 @@ button {
   pointer-events: none;
 }
 
-.dock.is-open,
-.app.is-dock-expanded .dock {
-  width: min(22rem, calc(100vw - 1.2rem));
-  background: color-mix(in srgb, var(--panel) 94%, transparent);
+.dock-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  width: 100%;
+  height: auto;
+  max-height: inherit;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.dock-sheet > * {
   pointer-events: auto;
+}
+
+.dock-handle {
+  display: none;
+}
+
+.dock.is-open,
+.app.is-dock-expanded .dock,
+.dock.dock--goals {
+  width: var(--goals-dock-w, min(22rem, 32vw));
+  background: transparent;
+  pointer-events: auto;
+  overflow: visible;
+  box-shadow: none;
+  border: 0;
+}
+
+.dock-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
+}
+
+.dock-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 2.55rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.35rem;
+  font-size: clamp(0.72rem, 0.2vw + 0.68rem, 0.88rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--panel-solid, #f5fbfa);
+  color: var(--ink, #1c2430);
+  border-color: var(--panel-edge, rgba(28, 36, 32, 0.22));
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 40%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.dock-tab.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+  font-weight: 750;
+}
+
+.dock-tab:disabled {
+  opacity: 0.78;
+}
+
+.dock:not(.is-open) .dock-scroll,
+.dock #dock-panels[hidden] {
+  display: none !important;
+}
+
+.dock--goals .dock-scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(72vh, calc(100dvh - var(--topbar-clearance, 4.6rem) - 7.4rem));
+  height: auto;
+  opacity: 1;
+  overflow: hidden;
+  padding: 0.45rem;
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 96%, transparent);
+  box-shadow: 0 10px 28px rgba(12, 28, 36, 0.12);
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  gap: 0.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.dock--goals[data-dock-tab="devices"] .dock-scroll {
+  max-height: min(78vh, calc(100dvh - var(--topbar-clearance, 4.6rem) - 7rem));
+  min-height: min(28rem, 58vh);
+}
+
+.dock--goals[data-dock-tab="market"] #stall-panel,
+.dock--goals[data-dock-tab="devices"] #device-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dock--goals[data-dock-tab="market"] #stall-board,
+.dock--goals[data-dock-tab="market"] .nx-stall-board {
+  flex: 1 1 auto;
+  min-height: 7rem;
+  max-height: min(46vh, 24rem);
   overflow: auto;
-  box-shadow: 0 12px 32px rgba(12, 28, 36, 0.16);
+}
+
+.dock--goals[data-dock-tab="devices"] #device-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dock--goals[data-dock-tab="devices"] #device-list,
+.dock--goals[data-dock-tab="devices"] .nx-device-board.is-dock {
+  flex: 1 1 auto;
+  min-height: 12rem;
+  max-height: none;
+  height: 100%;
+  overflow: auto;
+  padding-bottom: 0.35rem;
+}
+
+.dock--goals #goal-panel {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+.dock--goals #goal-list,
+.dock--goals .nx-goal-list {
+  gap: 0.14rem;
+}
+
+@media (max-height: 820px) {
+  .dock--goals .nx-goal-head,
+  .dock--goals .goal-item-head {
+    padding: 0.18rem 0.35rem;
+    font-size: 0.72rem;
+  }
+  .dock--goals .goal-panel-head {
+    margin-bottom: 0.2rem;
+  }
+  .dock--goals .goal-panel-head h2 {
+    font-size: 0.95rem;
+  }
+  .dock--goals .goal-total-ring {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+
+.dock--goals #board-legend {
+  flex: 0 0 auto;
+}
+
+.dock--goals #board-legend[open] {
+  max-height: 28%;
+  overflow: hidden;
+}
+
+#field-card.visually-hidden {
+  display: none !important;
 }
 
 .dock-rail {
@@ -1959,32 +2245,15 @@ button {
   display: none;
 }
 
-.dock:not(.is-open) .dock-scroll {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.app.is-dock-expanded .dock:not(.is-open) .dock-scroll,
-.dock.is-open .dock-scroll {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-}
-
 .dock-scroll {
   position: relative;
   z-index: 2;
-  height: 100%;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: calc(0.7rem + env(safe-area-inset-top, 0px)) 0.75rem 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--panel-edge) transparent;
-  transition: opacity var(--duration-fast) var(--ease-smooth-out);
 }
 
 /* Ausgeblendete Unterkante statt harter Schnittkante, wenn das Dock scrollt */
@@ -2023,10 +2292,14 @@ button {
 
 /* Jede Dock-Sektion ist dieselbe Karte — eine Rhythmus-Einheit statt Flickenteppich */
 .dock-card {
-  padding: 0.7rem 0.75rem 0.75rem;
+  padding: 0.45rem 0.55rem 0.5rem;
   border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--panel-edge);
+}
+
+.dock--goals #goal-panel.dock-card {
+  padding-bottom: 0.35rem;
 }
 
 .dock-card[hidden] {
@@ -2457,7 +2730,7 @@ button {
 
 .card-pile {
   position: relative;
-  width: calc(3.5rem * var(--ui-scale));
+  width: 3.5rem;
   display: grid;
   justify-items: center;
   gap: 0.2rem;
@@ -2466,8 +2739,8 @@ button {
 .pile-stack {
   position: relative;
   display: block;
-  width: calc(3.4rem * var(--ui-scale));
-  height: calc(4.6rem * var(--ui-scale));
+  width: 3.4rem;
+  height: 4.6rem;
   transition: transform var(--duration-fast) var(--ease-smooth-out);
 }
 
@@ -2587,7 +2860,7 @@ button {
   margin: 0;
   padding: 0.55rem 0.5rem 0.4rem;
   min-width: 0;
-  min-height: calc(7.3rem * var(--ui-scale));
+  min-height: 7.3rem;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -2621,10 +2894,10 @@ button {
 
 /* Große Hand: Karten schmaler und ohne Fließtext, damit nichts aus dem Tray läuft */
 .play-card {
-  width: calc(clamp(4.6rem, 6.6rem - var(--fan-n, 1) * 0.18rem, 5.8rem) * var(--ui-scale));
+  width: clamp(4.6rem, 6.6rem - var(--fan-n, 1) * 0.18rem, 5.8rem);
   height: auto;
-  min-height: calc(6.35rem * var(--ui-scale));
-  max-height: calc(9.5rem * var(--ui-scale));
+  min-height: 6.35rem;
+  max-height: 9.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.08rem;
@@ -2659,8 +2932,9 @@ button {
 
 .play-card-name {
   margin: 0;
+  padding-block: 0.06em;
   font-size: clamp(0.58rem, 0.35em + 0.4rem, 0.72rem);
-  line-height: 1.2;
+  line-height: 1.35;
   color: var(--ink);
   display: block;
   overflow: visible;
@@ -2699,6 +2973,7 @@ button {
 .play-card.cat-privacy .play-card-cat { color: var(--cloud); }
 .play-card.cat-mobility { border-color: color-mix(in srgb, var(--mobility) 65%, transparent); }
 .play-card.cat-mobility .play-card-cat { color: var(--mobility); }
+.play-card.cat-general .play-card-cat { color: #7d8fa3; }
 .play-card.cat-general { border-color: color-mix(in srgb, var(--amber) 65%, transparent); }
 .play-card.cat-general .play-card-cat { color: var(--amber); }
 
@@ -2714,8 +2989,8 @@ button {
 
 .hand-ghost {
   flex: 0 0 auto;
-  width: calc(2.5rem * var(--ui-scale));
-  height: calc(3.5rem * var(--ui-scale));
+  width: 2.5rem;
+  height: 3.5rem;
   border-radius: 8px;
   border: 1px dashed var(--panel-edge);
   background: var(--btn-bg);
@@ -2754,7 +3029,7 @@ button {
 .btn {
   appearance: none;
   border-radius: var(--radius-pill);
-  min-height: calc(42px * var(--ui-scale));
+  min-height: 2.625rem;
   padding: 0.45rem 1.05rem;
   cursor: pointer;
   color: var(--ink);
@@ -2792,8 +3067,8 @@ button {
 }
 
 .icon-btn {
-  width: calc(34px * var(--ui-scale));
-  height: calc(34px * var(--ui-scale));
+  width: 2.125rem;
+  height: 2.125rem;
   min-height: 0;
   padding: 0;
   border-radius: 11px;
@@ -3055,7 +3330,7 @@ button {
   padding: 1rem;
   background: var(--modal-veil);
   backdrop-filter: blur(6px);
-  z-index: 30;
+  z-index: var(--nx-z-overlay-backdrop, 50);
 }
 
 .modal-shell[hidden] {
@@ -3718,8 +3993,13 @@ button {
 }
 
 @media (max-width: 960px) {
-  .topbar-row--main {
-    flex-wrap: wrap;
+  .topbar-bar {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
+
+  .turn-chip .turn-name {
+    max-width: 4.5rem;
   }
 }
 
@@ -3753,59 +4033,44 @@ button {
 
   .dock {
     position: fixed;
-    left: 0;
-    right: 0;
+    left: 0.5rem;
+    right: 0.5rem;
     top: auto;
-    bottom: 0;
+    bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
     z-index: 25;
     width: auto;
-    max-height: 72dvh;
+    max-height: calc(100dvh - var(--topbar-clearance, 4.6rem) - 4.8rem);
     border: 0;
-    border-left: 0;
-    border-radius: 20px 20px 0 0;
-    background: color-mix(in srgb, var(--surface) 94%, transparent);
-    transform: translateY(101%);
-    transition: transform var(--duration-medium) var(--ease-smooth-out);
-    box-shadow: 0 -18px 50px rgba(6, 14, 24, 0.32);
-    backdrop-filter: blur(16px) saturate(1.1);
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .action-buttons {
+    right: 0.7rem;
+    bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 1.4rem);
   }
 
   .dock.is-open,
   .app.is-dock-expanded .dock {
     width: auto;
-    transform: translateY(0);
+    transform: none;
   }
 
   .dock-rail {
     display: none !important;
   }
 
-  .dock:not(.is-open) .dock-scroll,
-  .dock.is-open .dock-scroll,
-  .app.is-dock-expanded .dock:not(.is-open) .dock-scroll {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .dock-scroll {
-    padding: 0.7rem 0.75rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .dock-scroll::before {
-    content: "";
-    width: 44px;
-    height: 4px;
-    border-radius: 999px;
-    background: var(--panel-edge);
-    margin: 0 auto 0.2rem;
-    flex: 0 0 auto;
+  .dock--goals .dock-scroll {
+    padding-bottom: 0.75rem;
   }
 
   .dock-close,
   .dock.is-open .dock-close,
   .app.is-dock-expanded .dock-close {
-    display: block;
+    display: none;
     align-self: flex-end;
     padding: 0.2rem 0.6rem;
     border: 0;
@@ -3836,28 +4101,28 @@ button {
   }
 
   .card-pile {
-    width: calc(2.5rem * var(--ui-scale));
+    width: 2.5rem;
   }
 
   .pile-stack {
-    width: calc(2.4rem * var(--ui-scale));
-    height: calc(3.2rem * var(--ui-scale));
+    width: 2.4rem;
+    height: 3.2rem;
   }
 
   .hand-ghost {
-    height: calc(2.6rem * var(--ui-scale));
+    height: 2.6rem;
   }
 
   .card-fan {
-    min-height: calc(3.6rem * var(--ui-scale));
+    min-height: 3.6rem;
   }
 
   .play-card {
-    height: calc(3.6rem * var(--ui-scale));
+    height: 3.6rem;
   }
 
   .btn {
-    min-height: calc(36px * var(--ui-scale));
+    min-height: 2.25rem;
   }
 
   .tray-grid {
@@ -3875,14 +4140,14 @@ button {
     font-size: 1rem;
   }
 
-  .topbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
+  .topbar-bar {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
   }
 
-  .topbar-row--meters {
-    justify-content: space-between;
+  .topbar-meters {
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
   .karma-pill,
@@ -3928,7 +4193,7 @@ button {
 
   .card-fan {
     justify-content: flex-start;
-    min-height: calc(5.4rem * var(--ui-scale));
+    min-height: 5.4rem;
   }
 
   .coach {
@@ -3946,8 +4211,14 @@ button {
     align-items: stretch;
   }
 
-  .map-controls .icon-btn:nth-child(3) {
-    display: none;
+  .map-controls {
+    gap: 0.08rem;
+    padding: 0.12rem;
+  }
+
+  .map-controls .icon-btn {
+    width: 1.625rem;
+    height: 1.625rem;
   }
 
   .hotbar {
@@ -4039,7 +4310,7 @@ button {
 .tutorial-nav .btn {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: calc(36px * var(--ui-scale));
+  min-height: 2.25rem;
   padding: 0.3rem 0.65rem;
 }
 
@@ -4159,6 +4430,195 @@ body.is-tutorial .dock {
   }
 }
 
+/* ---------- Practice tour (Übungswoche Spotlight) ---------- */
+
+.practice-tour[hidden] {
+  display: none !important;
+}
+
+.practice-tour {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--nx-z-tutorial, 80) + 2);
+  pointer-events: none;
+}
+
+.practice-tour-mask,
+.practice-tour-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.practice-tour-frame {
+  position: fixed;
+  z-index: 1;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--pt-accent, #2f9a62) 85%, #fff),
+    0 0 0 6px color-mix(in srgb, var(--pt-accent, #2f9a62) 28%, transparent);
+  pointer-events: none;
+  transition:
+    top 0.28s var(--ease-smooth-out, ease),
+    left 0.28s var(--ease-smooth-out, ease),
+    width 0.28s var(--ease-smooth-out, ease),
+    height 0.28s var(--ease-smooth-out, ease);
+}
+
+.practice-tour-frame.is-pulse {
+  animation: practice-tour-pulse 1.1s ease-out 1;
+}
+
+@keyframes practice-tour-pulse {
+  0% {
+    transform: scale(0.97);
+    opacity: 0.55;
+  }
+  60% {
+    transform: scale(1.01);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.practice-tour-card {
+  position: fixed;
+  z-index: 2;
+  width: min(22.5rem, calc(100vw - 1.4rem));
+  max-height: min(70vh, 34rem);
+  overflow: auto;
+  padding: 0.85rem 0.95rem 0.9rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--panel, #f7f4ee) 96%, transparent);
+  color: var(--ink, #1c2430);
+  border: 1px solid var(--panel-edge, rgba(28, 36, 32, 0.18));
+  box-shadow: 0 16px 40px rgba(12, 18, 24, 0.28);
+  pointer-events: auto;
+}
+
+.practice-tour-card[hidden] {
+  display: none !important;
+}
+
+.practice-tour-offer {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(24rem, calc(100vw - 1.6rem));
+}
+
+.practice-tour-offer h2 {
+  margin: 0 0 0.45rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.practice-tour-card.is-enter {
+  animation: practice-tour-card-in 0.32s var(--ease-smooth-out, ease) both;
+}
+
+@keyframes practice-tour-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.practice-tour-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim, #5c6b78);
+}
+
+.practice-tour-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.practice-tour-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(28, 36, 48, 0.25);
+}
+
+.practice-tour-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.practice-tour-body {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.practice-tour-body p {
+  margin: 0 0 0.55rem;
+}
+
+.practice-tour-tips {
+  margin: 0.2rem 0 0.55rem;
+  padding-left: 1.1rem;
+  color: var(--ink-dim, #5c6b78);
+}
+
+.practice-tour-tips li {
+  margin-bottom: 0.3rem;
+}
+
+.practice-tour-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  margin-top: 0.55rem;
+}
+
+.practice-tour-arrow {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: practice-tour-draw 0.55s ease forwards;
+}
+
+.practice-tour-chip,
+.practice-tour-example {
+  opacity: 0;
+  animation: practice-tour-fade 0.4s ease forwards;
+}
+
+@keyframes practice-tour-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes practice-tour-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+body.is-practice-tour {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .turn-chip,
   .btn,
@@ -4168,6 +4628,8 @@ body.is-tutorial .dock {
   .plus-pin,
   .tutorial-ring,
   .tutorial-card,
+  .practice-tour-frame,
+  .practice-tour-card,
   .tile-top,
   .win,
   .lamp-glow,
@@ -4177,7 +4639,12 @@ body.is-tutorial .dock {
     transition: none !important;
   }
 
-  .tutorial-card {
+  .tutorial-card,
+  .practice-tour-card,
+  .practice-tour-frame,
+  .practice-tour-arrow,
+  .practice-tour-chip,
+  .practice-tour-example {
     animation: none !important;
   }
 }

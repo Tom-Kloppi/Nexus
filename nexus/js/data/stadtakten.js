@@ -139,6 +139,14 @@ window.Nexus = window.Nexus || {};
       text: "Nächster Bau kostenlos (ein Feld).",
       effects: { freeZoneClaim: 1 }
     },
+    {
+      id: "sp-gift",
+      kind: "briefing",
+      name: "Punkte-Schenkung",
+      category: "general",
+      text: "Du musst einer anderen Person 1 Siegpunkt schenken. Der Punkt kommt neu dazu — nicht von dir.",
+      effects: { giftSp: 1 }
+    },
 
     {
       id: "mandate-solar",
@@ -237,9 +245,9 @@ window.Nexus = window.Nexus || {};
   });
 
   Nexus.STADT_AKTE_KIND_LABELS = {
-    briefing: "Hinweis",
+    briefing: "Erlass",
     mandate: "Auftrag",
-    pressure: "Druck"
+    pressure: "Skandal"
   };
 
   Nexus.INNOVATION_CARDS = AKTEN.filter(function (card) {
@@ -253,10 +261,6 @@ window.Nexus = window.Nexus || {};
     Nexus.INNOVATION_CARDS_BY_ID[id] = Nexus.STADT_AKTEN_BY_ID[id];
   });
 
-  Nexus.INNOVATION_CATEGORY_LABELS = {
-    green: "Grün",
-    privacy: "Datenschutz",
-    mobility: "Mobilität",
-    general: "Allgemein"
-  };
+  /* category bleibt intern (Sortierung/Balance), wird nicht mehr auf Karten gezeigt. */
+  Nexus.INNOVATION_CATEGORY_LABELS = {};
 })(window.Nexus);

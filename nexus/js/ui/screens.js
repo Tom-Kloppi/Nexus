@@ -25,7 +25,7 @@ window.Nexus = window.Nexus || {};
       hint.textContent =
         "Jede Person hat ein eigenes Ziel. Alle am Tisch sehen das. Danach ist " +
         starter +
-        " in der ersten Übungswoche dran.";
+        " in der ersten Woche dran.";
     }
     if (cta) {
       cta.textContent = "Weiter · " + starter;
@@ -61,17 +61,23 @@ window.Nexus = window.Nexus || {};
             "<h3>" +
             esc(personRole.character) +
             "</h3>" +
+            (personRole.title
+              ? '<p class="nx-role-title">' + esc(personRole.title) + "</p>"
+              : "") +
+            (personRole.party && personRole.party !== "—"
+              ? '<p class="nx-role-party">' + esc(personRole.party) + " · " + esc(personRole.name) + "</p>"
+              : '<p class="nx-role-party">' + esc(personRole.name) + "</p>") +
             '<p class="nx-role-metric"><span class="nx-role-metric-dot" aria-hidden="true"></span>' +
             esc(personRole.pointLabel || "Deine Punkte") +
             " · Ziel " +
             esc(personProgress.target) +
             "</p>" +
-            '<p class="nx-role-pitch">' +
-            esc(personRole.pitch || personRole.name) +
+            '<p class="nx-role-bio">' +
+            esc(personRole.bio || personRole.pitch || personRole.name) +
             "</p>" +
             '<button type="button" class="nx-role-toggle" data-more="' +
             moreId +
-            '" aria-expanded="false">Mehr</button>' +
+            '" aria-expanded="false">Mehr zum Ziel</button>' +
             '<p class="nx-role-more" id="' +
             moreId +
             '" hidden>' +
@@ -279,7 +285,7 @@ window.Nexus = window.Nexus || {};
       var body = document.createElement("div");
       body.className = "nx-rank-body";
       if (redact) {
-        body.textContent = "Ziele in der Übung verdeckt";
+        body.textContent = "Ziele nur auf deinem Zug";
       } else if (entry.subGoals && entry.subGoals.length) {
         body.innerHTML = entry.subGoals
           .map(function (goal) {

@@ -149,7 +149,7 @@ window.Nexus = window.Nexus || {};
       board.innerHTML = "";
       return;
     }
-    panel.hidden = false;
+    panel.hidden = !(ui && ui.dockTab === "market");
     board.className = "stall-board nx-stall-board";
     var me = Nexus.currentPlayer(state);
     var shield = Nexus.isHotSeatShield(state);
