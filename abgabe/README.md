@@ -11,7 +11,7 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 | `_kontext/` | Phase-0-Zusammenfassung, Vorlagen-Inventar, Edumaps-OCR und Seitenbilder |
 | `abgabe/` | Formale Abgabedokumente (Deckblatt, Profile, Planung, Checkliste, …) |
 | `projektdokumentation/` | Ausführliche Projektdokumentation |
-| `ki-belege/` | Exemplarische KI-Nutzungsnachweise (12 Bögen + Übersicht) |
+| `ki-belege/` | Eine Nutzungserklärung (Workflows, Eigenleistung, Hilfsmittel) |
 | `vergleiche/` | Vergleichstabellen und Auswertung |
 | `aenderungen/` | Timeline (einfache Sprache) + Beispiel-Elemente und ihre Änderungen |
 
@@ -31,7 +31,7 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 12. `abgabe/praesentationsgliederung.md`
 13. `abgabe/checkliste.md`
 14. `projektdokumentation/projektdokumentation.md`
-15. `ki-belege/_uebersicht.md` und `ki-belege/01` … `12_*.md`
+15. `ki-belege/nutzungserklaerung.md`
 16. `vergleiche/*.md`
 17. `aenderungen/timeline.md` und `aenderungen/element_*.md`
 18. `offene_punkte.md` (diese Mappe: was du noch prüfen musst)
@@ -45,7 +45,7 @@ Schule: Herbartgymnasium Oldenburg. Projekt: NEXUS – Smart City zwischen Komfo
 5. `projektdokumentation/projektdokumentation.md`
 6. `aenderungen/timeline.md` und die Element-Dateien (Änderungen festhalten)
 7. `abgabe/beratungsprotokoll.md` (plus Original-PDFs aus Edumaps, sobald vorhanden)
-8. `ki-belege/_uebersicht.md` und die zwölf Belege (oder die Original-Protokollbögen aus Edumaps)
+8. `ki-belege/nutzungserklaerung.md` (plus Original-Protokollbögen aus Edumaps, falls verlangt)
 9. `vergleiche/` (bei Bedarf als Anhang)
 10. `abgabe/quellen_literaturverzeichnis.md`
 11. `abgabe/anlagenverzeichnis.md`

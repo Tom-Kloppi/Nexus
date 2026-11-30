@@ -315,18 +315,18 @@ Mögliche nächste Schritte nur als offene Optionen, nicht als fertige Zusage: O
 
 ## 12. Hilfsmittel und KI
 
-Ausführliche Belege und Protokollbögen gehören in den Ordner **`../ki-belege/`** (Abgabe-Spiegel) bzw. liegen exemplarisch im Repo unter `docs/ki-nutzungsprotokolle/` (README: Absprache mit der Lehrkraft, typische Situationen, nicht der gesamte Verlauf 1:1).
+Statt vieler Einzelbögen liegt die **Nutzungserklärung** unter **`../ki-belege/nutzungserklaerung.md`**: Workflows, Tools, Eigenleistung, gebündelte Nutzungsfälle (an Protokollbogen-Feldern und Edumaps-Spalte Hilfsmittel orientiert). Arbeitsnotizen bleiben optional unter `docs/ki-nutzungsprotokolle/`.
 
 ### 12.1 Belegte Tools (Kurz)
 
-1. **Cursor (Composer / Agent):** Idee Wahlversprechen, HexaUrbs-Look, Risiko-Anzeige, UI-Copy, Spieldauer, Theme-CSS, Doku-Gliederung, Hinterzimmer-Konzept (`01`–`08` in `docs/ki-nutzungsprotokolle/`).
-2. **Edumaps Hilfsmittel-Spalte:** Gemini Notebook (Videointro-Test); Icon-Erstellung (u. a. Mira Sommer, Jürgen Weiß, Maria Hinterberger, 10.11.); Trailer-Protokoll; Eventkarten-Hilfsmittel (`protokollbogen-hilfsmittelnutzung*.pdf`, `ki-nutzung dokumentation.pdf` — Dateien auf Edumaps, nicht im Git).
+1. **Cursor (Composer / Agent):** Ideen, UI-Copy, Code-Assistenz, Doku-Gerüste (Details in der Nutzungserklärung).
+2. **Edumaps Hilfsmittel-Spalte:** Gemini Notebook (Videointro-Test); Icon-Erstellung (u. a. Mira Sommer, Jürgen Weiß, Maria Hinterberger, 10.11.); Trailer-Protokoll; Eventkarten-Hilfsmittel (PDFs auf Edumaps, nicht im Git).
 
-[TODO: genaue Modellversionen und weitere Tools nur mit Beleg ergänzen; ausgefüllte PDF-Bögen nach `abgabe/ki-belege/` kopieren]
+[TODO: genaue Modellversionen und Edumaps-PDF-Bögen beilegen]
 
 ### 12.2 Haltung
 
-KI diente als Struktur- und Formulierungshilfe sowie für visuelle Entwürfe. Spielregeln, Playtest-Auswertung und die Entscheidung Hot-Seat statt Online-Multiplayer bleiben Gruppenleistung und Vertragstext.
+KI diente als Struktur- und Formulierungshilfe sowie für visuelle Entwürfe. Spielregeln, Playtest-Auswertung und die Entscheidung Hot-Seat statt Online-Multiplayer bleiben Gruppenleistung und Vertragstext (siehe Nutzungserklärung Abschnitt Eigenleistung).
 
 ---
 
@@ -339,7 +339,7 @@ Zuordnung dieser Dokumentation zu den Edumaps-Pfaden:
 3. Produkterstellung → Abschnitte 5 und 7
 4. Projektmanagement → Abschnitt 2
 5. Beratungsgespräche → Abschnitt 9
-6. Dokumentation der Hilfsmittel → Abschnitt 12 und `../ki-belege/`
+6. Dokumentation der Hilfsmittel → Abschnitt 12 und `../ki-belege/nutzungserklaerung.md`
 7. Hinweise und Material / Bewertungsbogen → [TODO: Blankos und Bogen-PDF unter `abgabe/` ablegen]
 
 ## Anhang B — Offene Nachzüge (Sammelstelle)
@@ -349,5 +349,5 @@ Zuordnung dieser Dokumentation zu den Edumaps-Pfaden:
 3. Beratungsprotokolle 29.09. und 10.11. inhaltlich ausziehen.
 4. Interview-Datum und ggf. Transkript-Auszüge.
 5. Kursdaten, Abgabedatum, Unterschriften.
-6. KI-PDF-Bögen nach `ki-belege/` spiegeln.
+6. Edumaps-KI-PDFs ggf. neben die Nutzungserklärung legen.
 7. Soll-Ist WebSockets vs. Hot-Seat formal abhaken.

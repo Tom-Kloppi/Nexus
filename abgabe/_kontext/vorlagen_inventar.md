@@ -11,7 +11,7 @@ Im Git-Repo liegen **keine** leeren Schul-Blankos (kein Bewertungsbogen-PDF, kei
 | Nr | Pfad | Typ / Zweck |
 | --- | --- | --- |
 | 1 | `docs/ki-nutzungsprotokolle/00_README.md` | Hinweis: ausgefüllte Protokolle nach Vorlage `protokollbogen-hilfsmittelnutzung.pdf` (Vorlage selbst fehlt im Repo). |
-| 2 | `docs/ki-nutzungsprotokolle/01_wahlversprechen-idee.md` bis `08_hinterzimmer-deal-konzept.md` | Ausgefüllte KI-Nutzungsprotokolle (Markdown-Nachbau der Formularstruktur); Belege für Cursor-Nutzung, nicht Blanko. |
+| 2 | `abgabe/ki-belege/nutzungserklaerung.md` | Abgabe: eine Nutzungserklärung (Workflows, Eigenleistung); Felder der KI-Vorlage gebündelt. Optional Notizen: `docs/ki-nutzungsprotokolle/`. |
 | 3 | `docs/concepts/nexuskonzeptblatt.pdf` | Produkt-/Konzeptblatt (UI-Proof, Playtest-Vorbereitung); kein Blanko. |
 | 4 | `docs/concepts/projektkonzept.pdf` | Konzeptausbau nach Playtest; kein Blanko. |
 | 5 | `docs/concepts/Nexus_Konzeptpapier_fertig.pdf` | Fertige Spielerklärung / Konzeptpapier (Flavor/Copy); kein Blanko. |

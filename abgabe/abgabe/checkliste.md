@@ -35,13 +35,13 @@ Spalten der Edumaps-Map (Anforderungen wörtlich/sinngemäß aus OCR):
 | 12 | Planabweichungen begründet | `projektplanung.md` (Hot-Seat, Metrik, Soll/Ist Mehrspieler) | Weitere Abweichungen aus PM-Update [TODO] |
 | 13 | Beratungen vorbereitet und Ergebnisse dokumentiert | `abgabe/abgabe/beratungsprotokoll.md`; Edumaps 15.09. / 29.09. / 10.11. | Formularfelder 29.09. und ggf. 10.11. aus PDF [TODO] |
 | 14 | Vereinbarungen Was / Wer / Bis wann | Vorlage-Struktur in `beratungsprotokoll.md` | Inhalt aus PDFs [TODO] |
-| 15 | KI-/Hilfsmittelnutzung protokolliert (Prompt, Ergebnis, Bewertung) | `docs/ki-nutzungsprotokolle/`; Edumaps Hilfsmittel-Spalte | Blanko `protokollbogen-hilfsmittelnutzung.pdf` fehlt; PDF-Bögen nicht im Git |
+| 15 | KI-/Hilfsmittelnutzung dokumentiert (Prompt, Ergebnis, Bewertung, Eigenanteil) | `abgabe/ki-belege/nutzungserklaerung.md`; Edumaps Hilfsmittel-Spalte | Blanko-PDF und Edumaps-Originale ggf. noch beilegen [TODO] |
 | 16 | Edumaps-Portfolio-Regeln beachtet (neue Boxen, Datum+Name, keine Pfade löschen) | Prozess auf Edumaps (nicht im Repo prüfbar) | [TODO: Tom/Astrid prüfen, ob Map vollständig signiert] |
 | 17 | Vorlagen genutzt bzw. Änderungen nachgezogen | Markdown-Nachbauten unter `abgabe/abgabe/`; Inventar `_kontext/vorlagen_inventar.md` | Alle fünf Blankos + Bewertungsbogen als Datei fehlen |
 | 18 | Teamrollen und Beiträge erkennbar | `projektprofil.md`; KI-/Anlagenverteilung; `AGENTS.md` (Code-Ownership) | Individuelle Beitragsreflexion ausformulieren [TODO] |
 | 19 | Thema Smart City / Trade-offs im Produkt erfahrbar | Spiel (`nexus/`), DESIGN/GAME; Vergleiche `abgabe/vergleiche/` | Präsentationsnachweis mündlich [TODO] |
 | 20 | Präsentation vorbereitet | `abgabe/abgabe/praesentationsgliederung.md` | Redeanteile, Minuten, Medien [TODO] |
-| 21 | Selbstständigkeit / Eigenleistung erklärt | `abgabe/abgabe/selbststaendigkeitserklaerung.md` | Schulvorlage unklar; Unterschriften [TODO] |
+| 21 | Selbstständigkeit / Eigenleistung erklärt | `selbststaendigkeitserklaerung.md` + `ki-belege/nutzungserklaerung.md` | Schulvorlage unklar; Unterschriften [TODO] |
 | 22 | Anlagen vollständig und nachvollziehbar | `abgabe/abgabe/anlagenverzeichnis.md` | Edumaps-Originale E1–E10 spiegeln |
 | 23 | Soll-Ist Technik (WebSockets vs. Hot-Seat) transparent | `projektprofil.md`, `projektplanung.md`, `kontext.md` | Formulierung für Lehrkraft finalisieren [TODO] |
 | 24 | Bewertungsbogen-Kriterien 1:1 erfüllt | — | **Original-Bogen fehlt** → Abgleich nach PDF-Import zwingend |

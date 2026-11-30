@@ -10,7 +10,7 @@ Die folgenden Felder sind ein **Standard-Platzhalter** für die Abgabe und **kei
 
 ## Erklärung
 
-Wir erklären, dass wir die vorliegende Projektarbeit / das Portfolio zur Projektarbeit im 3. HJ („DIGITALES BRETTSPIEL“ / NEXUS) selbstständig und nur mit den angegebenen Hilfsmitteln angefertigt haben. Stellen, die wörtlich oder sinngemäß aus fremden Quellen übernommen wurden, sind als solche gekennzeichnet. Der Einsatz von KI-Hilfsmitteln ist in den zugehörigen Protokollen dokumentiert.
+Wir erklären, dass wir die vorliegende Projektarbeit / das Portfolio zur Projektarbeit im 3. HJ („DIGITALES BRETTSPIEL“ / NEXUS) selbstständig und nur mit den angegebenen Hilfsmitteln angefertigt haben. Stellen, die wörtlich oder sinngemäß aus fremden Quellen übernommen wurden, sind als solche gekennzeichnet. Der Einsatz von KI- und sonstigen Hilfsmitteln sowie die Abgrenzung der Eigenleistung sind in der **Nutzungserklärung** `abgabe/ki-belege/nutzungserklaerung.md` dokumentiert.
 
 [TODO: Formulierung ggf. an schulische Pflichtvorlage anpassen]
 

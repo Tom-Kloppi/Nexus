@@ -12,7 +12,7 @@ Portfolio / Abgabedokumentation **NEXUS**
 | 5 | Projektdokumentation (ausführlich) | `abgabe/projektdokumentation/projektdokumentation.md` |
 | 5a | Änderungen: Timeline und Beispiel-Elemente | `abgabe/aenderungen/` |
 | 6 | Beratungsprotokoll | `abgabe/abgabe/beratungsprotokoll.md` |
-| 7 | KI-Belege (Übersicht + Bögen 01–12) | `abgabe/ki-belege/` |
+| 7 | Nutzungserklärung Hilfsmittel / Eigenleistung | `abgabe/ki-belege/nutzungserklaerung.md` |
 | 8 | Vergleiche und Analysen | `abgabe/vergleiche/` |
 | 9 | Selbstständigkeitserklärung | `abgabe/abgabe/selbststaendigkeitserklaerung.md` |
 | 10 | Quellen- und Literaturverzeichnis | `abgabe/abgabe/quellen_literaturverzeichnis.md` |
@@ -30,7 +30,7 @@ Portfolio / Abgabedokumentation **NEXUS**
 | Designvertrag / Ist-Regeln | `docs/DESIGN.md`, `docs/GAME.md` |
 | Wellen / Meilensteine | `docs/CHANGELOG.md` |
 | Konzept / Spielerklärung | `docs/KONZEPTPAPIER.md`, `docs/concepts/Nexus_Konzeptpapier_fertig.pdf` |
-| KI-Nutzungsprotokolle (Repo-Originale) | `docs/ki-nutzungsprotokolle/` |
+| KI-Arbeitsnotizen (optional, Repo) | `docs/ki-nutzungsprotokolle/` |
 | Board-Screenshots Abgabe | `docs/screenshots/abgabe-board/` |
 | Edumaps-Kontext (Phase 0) | `abgabe/_kontext/` |
 

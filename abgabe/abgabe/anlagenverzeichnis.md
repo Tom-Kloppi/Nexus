@@ -17,7 +17,7 @@
 | A13 | Konzeptpapier (fertig) | `docs/concepts/Nexus_Konzeptpapier_fertig.pdf` | Spielerklärung |
 | A14 | Konzeptblatt | `docs/concepts/nexuskonzeptblatt.pdf` | UI-Proof / Playtest |
 | A15 | Projektkonzept | `docs/concepts/projektkonzept.pdf` | nach Playtest |
-| A16 | KI-Nutzungsprotokolle | `docs/ki-nutzungsprotokolle/*.md` | exemplarisch |
+| A16 | Nutzungserklärung Hilfsmittel / Eigenleistung | `abgabe/ki-belege/nutzungserklaerung.md` | Abgabe-Form; Repo-Notizen optional unter `docs/ki-nutzungsprotokolle/` |
 | A17 | Board-Screenshots | `docs/screenshots/abgabe-board/` | Visuals Abgabe |
 | A18 | Vergleiche | `abgabe/vergleiche/` | Cloud vs. lokal; Brettspiel-Bezug |
 | A19 | Änderungen: Timeline + Elemente | `abgabe/aenderungen/` | Wann was geändert wurde |

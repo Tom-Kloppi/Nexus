@@ -45,5 +45,5 @@ Gesammelt aus allen Dateien unter `abgabe/`. Nichts davon wurde geraten; Platzha
 
 1. Markdown-Nachbauten ersetzen die fehlenden Blanko-PDFs nur vorläufig; Feldnamen stammen aus Edumaps-OCR und den bestehenden KI-Protokoll-Markdowns.
 2. Die Checkliste leitet Kriterien aus den Edumaps-Spalten ab, nicht aus dem unlesbaren Bewertungsbogen-Thumbnail.
-3. KI-Belege 1–8 sind polierte Mustervorlagen aus `docs/ki-nutzungsprotokolle/` (mit Lehrkraft so abgesprochen laut Repo-README der Protokolle); 9–12 sind an Edumaps-Hilfsmittel-Themen gebunden, teils mit rekonstruierten Beispiel-Prompts und `[TODO]` für Originale.
+3. Die Abgabe nutzt eine **Nutzungserklärung** (`ki-belege/nutzungserklaerung.md`) statt vieler Einzelbögen; Einzelnotizen unter `docs/ki-nutzungsprotokolle/` sind optional. Edumaps-Original-PDFs und Bewertungsbogen-Abgleich bleiben offen.
 4. Spielregeln in der Projektdokumentation folgen vorrangig `docs/DESIGN.md` (Stand `main`); ältere GAME-Abschnitte können abweichen.
