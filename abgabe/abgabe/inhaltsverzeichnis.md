@@ -10,6 +10,7 @@ Portfolio / Abgabedokumentation **NEXUS**
 | 3 | Projektprofil | `abgabe/abgabe/projektprofil.md` |
 | 4 | Projektplanung / Projektmanagement | `abgabe/abgabe/projektplanung.md` |
 | 5 | Projektdokumentation (ausführlich) | `abgabe/projektdokumentation/projektdokumentation.md` |
+| 5a | Änderungen: Timeline und Beispiel-Elemente | `abgabe/aenderungen/` |
 | 6 | Beratungsprotokoll | `abgabe/abgabe/beratungsprotokoll.md` |
 | 7 | KI-Belege (Übersicht + Bögen 01–12) | `abgabe/ki-belege/` |
 | 8 | Vergleiche und Analysen | `abgabe/vergleiche/` |

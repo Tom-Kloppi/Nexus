@@ -36,7 +36,12 @@ Gesammelt aus allen Dateien unter `abgabe/`. Nichts davon wurde geraten; Platzha
 6. [TODO: Seitenzahlen] im Inhaltsverzeichnis nach finalem Layout
 7. [TODO: Edumaps-Map] prüfen, ob alle Boxen mit Datum und Name signiert sind
 
-## D. Annahmen in dieser Abgabe-Mappe
+## D. Timeline / Änderungsdokumente
+
+1. `abgabe/aenderungen/` ist neu: einfache Timeline + Beispiel-Elemente. Bitte gegen deine Erinnerung und Edumaps-Boxen prüfen (vor allem Playtest-Datum und wer genau welche UI-Welle gemacht hat).
+2. [TODO: fehlende persönliche Arbeitstage / Stunden nachtragen], falls der Bewertungsbogen eine detaillierte Eigenleistungstabelle verlangt.
+
+## E. Annahmen in dieser Abgabe-Mappe
 
 1. Markdown-Nachbauten ersetzen die fehlenden Blanko-PDFs nur vorläufig; Feldnamen stammen aus Edumaps-OCR und den bestehenden KI-Protokoll-Markdowns.
 2. Die Checkliste leitet Kriterien aus den Edumaps-Spalten ab, nicht aus dem unlesbaren Bewertungsbogen-Thumbnail.

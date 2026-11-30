@@ -12,7 +12,7 @@
 | A8 | Abgabe-Checkliste | `abgabe/abgabe/checkliste.md` | Kriterien abgeleitet |
 | A9 | Phase-0-Kontext | `abgabe/_kontext/kontext.md` | interner Arbeitskontext |
 | A10 | Vorlagen-Inventar | `abgabe/_kontext/vorlagen_inventar.md` | was fehlt / wo |
-| A11 | Edumaps-OCR / Druck-PDF | Quell-PDF Edumaps-Druckansicht; OCR-Arbeitsdatei lag außerhalb des Git-Trees | Portfolio-Text; [TODO: OCR dauerhaft unter `_kontext/` ablegen] |
+| A11 | Edumaps-OCR | `abgabe/_kontext/edumaps_ocr.txt` | Portfolio-Text aus Druck-PDF |
 | A12 | Edumaps-Seitenbilder | `abgabe/_kontext/edumaps_pages/` | Vorschaubilder |
 | A13 | Konzeptpapier (fertig) | `docs/concepts/Nexus_Konzeptpapier_fertig.pdf` | Spielerklärung |
 | A14 | Konzeptblatt | `docs/concepts/nexuskonzeptblatt.pdf` | UI-Proof / Playtest |
@@ -20,7 +20,8 @@
 | A16 | KI-Nutzungsprotokolle | `docs/ki-nutzungsprotokolle/*.md` | exemplarisch |
 | A17 | Board-Screenshots | `docs/screenshots/abgabe-board/` | Visuals Abgabe |
 | A18 | Vergleiche | `abgabe/vergleiche/` | Cloud vs. lokal; Brettspiel-Bezug |
-| A19 | Spielprodukt | `nexus/index.html` | lauffähiger Einstieg |
+| A19 | Änderungen: Timeline + Elemente | `abgabe/aenderungen/` | Wann was geändert wurde |
+| A20 | Spielprodukt | `nexus/index.html` | lauffähiger Einstieg |
 
 ## Edumaps-Anlagen (nicht im Git – nachziehen)
 
