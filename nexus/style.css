@@ -4440,7 +4440,8 @@ body.is-tutorial .dock {
   position: fixed;
   inset: 0;
   z-index: calc(var(--nx-z-tutorial, 80) + 2);
-  pointer-events: none;
+  /* Sichtbare Tour darf Klicks nicht durchlassen (sonst „verschwindet“ sie wirkungsmäßig). */
+  pointer-events: auto;
 }
 
 .practice-tour-mask,

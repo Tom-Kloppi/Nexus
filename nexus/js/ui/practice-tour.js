@@ -556,7 +556,7 @@ window.Nexus.UI = window.Nexus.UI || {};
         if (!state || !Nexus.declinePracticeTour) {
           return;
         }
-        api.commit(Nexus.declinePracticeTour(state), { skipAutoHarvest: true });
+        api.commit(Nexus.declinePracticeTour(state));
       });
     }
     if (next && !next._ptBound) {
@@ -566,7 +566,11 @@ window.Nexus.UI = window.Nexus.UI || {};
         if (!state || !Nexus.advancePracticeTour) {
           return;
         }
-        api.commit(Nexus.advancePracticeTour(state), { skipAutoHarvest: true });
+        var nextState = Nexus.advancePracticeTour(state);
+        var still =
+          nextState.practiceTour &&
+          (nextState.practiceTour.active || nextState.practiceTour.offer);
+        api.commit(nextState, still ? { skipAutoHarvest: true } : undefined);
       });
     }
     if (back && !back._ptBound) {
@@ -586,7 +590,7 @@ window.Nexus.UI = window.Nexus.UI || {};
         if (!state || !Nexus.skipPracticeTour) {
           return;
         }
-        api.commit(Nexus.skipPracticeTour(state), { skipAutoHarvest: true });
+        api.commit(Nexus.skipPracticeTour(state));
       });
     }
   }

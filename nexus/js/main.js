@@ -625,6 +625,10 @@ window.Nexus = window.Nexus || {};
     if (state.turnPhase !== "produce") {
       return;
     }
+    var tour = state.practiceTour;
+    if (tour && (tour.offer || tour.active)) {
+      return;
+    }
     if (state.spinningOutcomes) {
       return;
     }
@@ -937,7 +941,8 @@ window.Nexus = window.Nexus || {};
   /* ---------- Spielaktionen ---------- */
 
   document.getElementById("btn-role-reveal-ok").addEventListener("click", function () {
-    commit(Nexus.acknowledgeRoleReveal(state));
+    /* Tour-Angebot zuerst; Ernte startet nach Ablehnen/Fertig der Tour. */
+    commit(Nexus.acknowledgeRoleReveal(state), { skipAutoHarvest: true });
   });
 
   document.getElementById("btn-handoff-ok").addEventListener("click", function () {
@@ -2573,6 +2578,17 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       },
       refreshGfx: refreshGfx,
       fillCity: fillCityDev
+    });
+  }
+  if (Nexus.UI && Nexus.UI.PracticeTour && Nexus.UI.PracticeTour.mount) {
+    Nexus.UI.PracticeTour.mount({
+      commit: commit,
+      getState: function () {
+        return state;
+      },
+      getUi: function () {
+        return ui;
+      }
     });
   }
 

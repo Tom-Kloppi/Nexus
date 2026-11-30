@@ -2515,40 +2515,100 @@ window.Nexus = window.Nexus || {};
     return "";
   }
 
-  function currentPracticeTourStep() {
-    return null;
+  function practiceTourOf(state) {
+    return (
+      (state && state.practiceTour) || {
+        active: false,
+        offer: false,
+        stepIndex: 0,
+        done: false
+      }
+    );
+  }
+
+  function withPracticeTour(state, patch) {
+    return Object.assign({}, state, {
+      practiceTour: Object.assign({}, practiceTourOf(state), patch)
+    });
+  }
+
+  function currentPracticeTourStep(state) {
+    var tour = practiceTourOf(state);
+    if (!tour.active) {
+      return null;
+    }
+    var steps = Nexus.PRACTICE_TOUR_STEPS || [];
+    return steps[tour.stepIndex] || null;
   }
 
   function offerPracticeTour(state) {
-    return state;
+    var tour = practiceTourOf(state);
+    if (tour.done || tour.active || tour.offer) {
+      return state;
+    }
+    return withPracticeTour(state, {
+      offer: true,
+      active: false,
+      stepIndex: 0
+    });
   }
 
   function startPracticeTour(state) {
-    return state;
+    var tour = practiceTourOf(state);
+    if (tour.done && !tour.offer && !tour.active) {
+      return state;
+    }
+    return withPracticeTour(state, {
+      offer: false,
+      active: true,
+      done: false,
+      stepIndex: 0
+    });
   }
 
   function declinePracticeTour(state) {
-    return state;
-  }
-
-  function advancePracticeTour(state) {
-    return state;
-  }
-
-  function retreatPracticeTour(state) {
-    return state;
+    return withPracticeTour(state, {
+      offer: false,
+      active: false,
+      done: true,
+      stepIndex: 0
+    });
   }
 
   function finishPracticeTour(state) {
-    return state;
+    return withPracticeTour(state, {
+      offer: false,
+      active: false,
+      done: true
+    });
   }
 
   function skipPracticeTour(state) {
-    return state;
+    return finishPracticeTour(state);
+  }
+
+  function advancePracticeTour(state) {
+    var tour = practiceTourOf(state);
+    if (!tour.active) {
+      return state;
+    }
+    var steps = Nexus.PRACTICE_TOUR_STEPS || [];
+    if (tour.stepIndex >= steps.length - 1) {
+      return finishPracticeTour(state);
+    }
+    return withPracticeTour(state, { stepIndex: tour.stepIndex + 1 });
+  }
+
+  function retreatPracticeTour(state) {
+    var tour = practiceTourOf(state);
+    if (!tour.active || tour.stepIndex <= 0) {
+      return state;
+    }
+    return withPracticeTour(state, { stepIndex: tour.stepIndex - 1 });
   }
 
   function maybeStartPracticeTour(state) {
-    return state;
+    return offerPracticeTour(state);
   }
 
   function markCoachBeat(state) {
@@ -2630,7 +2690,7 @@ window.Nexus = window.Nexus || {};
         active: false,
         offer: false,
         stepIndex: 0,
-        done: true
+        done: false
       },
       coach: {
         active: false,
@@ -2697,7 +2757,9 @@ window.Nexus = window.Nexus || {};
       roleRevealIndex: state.players.length,
       log: addLog(state, null, state.players[0].name + " beginnt.")
     });
-    return maybeRollKarmaEvent(next);
+    next = maybeRollKarmaEvent(next);
+    /* Kurze 10-Schritt-Tour anbieten (kein unscored Wochen-Modus). */
+    return offerPracticeTour(next);
   }
 
   function roleRevealPlayer(state) {

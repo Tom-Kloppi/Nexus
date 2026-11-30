@@ -4497,6 +4497,13 @@ window.Nexus = window.Nexus || {};
     renderHandoffModal(state);
     renderPublicPlayerModal(state, ui);
     renderEndScreen(state, ui);
+    if (Nexus.UI && Nexus.UI.PracticeTour && Nexus.UI.PracticeTour.paint) {
+      Nexus.UI.PracticeTour.paint(state, {
+        getUi: function () {
+          return ui;
+        }
+      });
+    }
   };
 
   function tutorialSheetMode() {

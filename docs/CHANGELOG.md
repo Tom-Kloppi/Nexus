@@ -4,6 +4,12 @@ Neueste Welle zuerst. Das ist die **Geschichte** des spielbaren Stands — nicht
 
 Neue spielbare Welle: hier einen Block anlegen (Datum, Branch, Warum, Regeln, Grafik). DESIGN nur ändern, wenn sich der Vertrag ändert.
 
+## Fix · 10-Schritt-Tour nach Rollen-Reveal (2026-11-30)
+
+**Warum.** Die kurze Spotlight-Tour (10 Schritte) war am Partiebeginn oft unsichtbar: State markierte sie als `done`, die Tour-Funktionen waren No-Ops, und `render`/`main` riefen `PracticeTour` nicht auf.
+
+**Fix.** Tour nach Rollen-Reveal anbieten; Start/Ablehnen/Weiter/Zurück/Überspringen verdrahtet; Overlay fängt Klicks; Ernte wartet, bis die Tour fertig oder abgelehnt ist.
+
 ## Doku · Probezeit 12/16 überall (2026-11-30)
 
 **Warum.** Abgabe-Texte und Tour-Labels nannten noch Übungswoche / 13·17; Vertrag und Code sind schon 12 bzw. 16 Wochen ohne Übung.
