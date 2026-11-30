@@ -1,0 +1,133 @@
+﻿51ac02d|2026-11-30T18:58:10+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Abgabe: Änderungs-Timeline und Beispiel-Elemente (#12)
+3d46b78|2026-11-30T17:56:38Z|Cursor Agent|cursoragent@cursor.com|Merge origin/main into abgabe timeline branch
+7560954|2026-11-30T17:14:53Z|Cursor Agent|cursoragent@cursor.com|Add abgabe change timeline and example element docs
+bebb353|2026-11-30T17:16:49+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Abgabe-Dokumentation Seminarfach (Ordner abgabe/) (#11)
+56c5a40|2026-11-30T00:48:30Z|Cursor Agent|cursoragent@cursor.com|Add seminar submission package under abgabe/
+1c6325b|2026-11-30T00:43:02Z|Cursor Agent|cursoragent@cursor.com|Phase 0 Abgabe: Kontextzusammenfassung und Vorlagen-Inventar
+16c1cfe|2026-11-30T01:21:23+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Mark abgabe-final: UI polish, Kenney tiles, dock/goals/devices, UI-scale.
+64fc5d3|2026-11-29T21:34:14+01:00|NEXUS Agent|agent@nexus.local|WIP: UI waves before smoke pass (cards, goals, topbar, pressure queue, no mountains)
+fe6f072|2026-11-29T20:39:31+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Fix role portrait images on the start reveal cards.
+855f5f8|2026-11-29T20:28:03+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Fix device/build clicks, uniform Leitstand cards, and scrollable repeatable goals.
+04090a7|2026-11-29T18:26:01+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Update Anleitung for practice week and plain language.
+083c075|2026-11-29T18:25:12+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Scale HUD and modals so longer beginner text stays readable.
+c595870|2026-11-29T18:24:26+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Rewrite player-facing copy into plain beginner German.
+25b3d2a|2026-11-29T18:21:49+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Stack character intros vertically without truncating pitches.
+53cc99f|2026-11-29T18:21:12+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Align setup choices, footer, and settings rows.
+c400092|2026-11-29T18:20:23+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Guide practice week with stepwise coach beats.
+d020e37|2026-11-29T18:17:55+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Add non-scoring practice week as round 1 of 13/17.
+5397a17|2026-11-29T18:16:26+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Document practice week, plain UI language, and agent wave commits.
+9405a1c|2026-11-29T17:51:54+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Align Markt with Stall-Handel, Speeshain copy, and a tighter start UI.
+ccf55fe|2026-11-24T13:03:10+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Simplify board graphics to three fixed presets (low/medium/high).
+f7557a0|2026-11-24T12:46:25+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Ship Visual Fix: 9 Leitstand devices, windmill GLBs, tray/switches, karma hand cards.
+22b934b|2026-11-24T12:22:02+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Add screenshot helper scripts and abgabe-board zip archive.
+5062e05|2026-11-24T03:06:40+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Add close-up tile screenshots via Board3D.focusHex.
+5a5451a|2026-11-24T02:58:26+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Add abgabe board screenshots and Dev fillCity for 15 tiles.
+ab63ea7|2026-11-24T02:53:16+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Ship Abgabe economy: 15 tiles, karma, goals, stall, and win-at-10.
+276535e|2026-11-21T14:47:25+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Ship Stadtakte, traffic garages/taxi, and board/UI polish for the abgabe push.
+e9e54f2|2026-11-20T14:26:20+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|fix(board): Kenney-Mapping, Scale und Parkplatz/Parkhaus.
+646b040|2026-11-20T14:07:12+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|fix(board): Baum-Cluster an Hex-Ecken, nicht in Gebäude/Parkplatz.
+449f87c|2026-11-20T14:05:22+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|feat(board): Kenney City Kit für Zonen, Props und Straßen.
+0011501|2026-11-20T02:25:44+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Lehre, Energie-Dilemma und weichere Kamera für den Abgabe-Stand.
+048f1fe|2026-11-20T02:05:34+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|HexaUrbs-Lesbarkeit, Grafik-Stufen fix, Verkehr/Deals/Risiko-Politur.
+6246b56|2026-11-20T01:28:56+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Abgabe-Polish: Tage-Limit, Rollenpunkte 1A, Konter-Events, SAE raus.
+e30198e|2026-11-20T00:05:49+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|feat(board): add pedestrians, vivid player colors, and denser start traffic
+5ac4f33|2026-11-16T20:57:45+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|feat(ui): make the table readable and the city drive itself
+75f01a8|2026-11-16T13:20:21+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|feat(ui): make a turn readable at the table
+f115965|2026-11-16T12:43:35+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|fix(board): fit junctions and build rings inside the roads
+e3b5259|2026-11-10T15:14:56+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|fix(board): rebuild only the tile that changed
+8afcf84|2026-11-05T20:32:04Z|Cursor Agent|cursoragent@cursor.com|fix(board): keep hex-edge roads and drop the extra UI column
+809d2bc|2026-11-05T18:01:00Z|Cursor Agent|cursoragent@cursor.com|fix(board): yield the city build so the progress bar can move
+1665907|2026-11-03T14:44:56Z|Cursor Agent|cursoragent@cursor.com|docs: record the role-reveal hitch and how to measure it locally
+8a6b757|2026-11-03T14:44:56Z|Cursor Agent|cursoragent@cursor.com|feat(ui): add the graphics menu and drop the unused hand fan
+023fd83|2026-11-03T14:44:55Z|Cursor Agent|cursoragent@cursor.com|fix(board): keep role reveal light and dispose rebuilt cities
+4d5c713|2026-11-03T14:44:55Z|Cursor Agent|cursoragent@cursor.com|feat(quality): add tier table, calibration, and a frame governor
+441d1c2|2026-11-03T14:19:42Z|Cursor Agent|cursoragent@cursor.com|chore: ignore Python bytecode from the dice server
+cdf402d|2026-11-03T14:19:31Z|Cursor Agent|cursoragent@cursor.com|docs: align the contract and write the overhaul 2 report
+425eca7|2026-11-03T14:19:31Z|Cursor Agent|cursoragent@cursor.com|feat(server): roll dice in FastAPI and serve the board
+7a3e145|2026-11-03T14:19:26Z|Cursor Agent|cursoragent@cursor.com|feat(board): fill the city, close the road ring, and drive the lines
+4ab88d8|2026-11-03T14:19:22Z|Cursor Agent|cursoragent@cursor.com|feat(ui): open a field menu, project fan, and hover help
+440a838|2026-11-03T14:19:14Z|Cursor Agent|cursoragent@cursor.com|feat(rules): cap harvest environment and reward linked stops
+1d7c862|2026-11-03T14:04:44Z|Cursor Agent|cursoragent@cursor.com|feat(rules): derive risk, open a project market, and run mobility
+6d9a778|2026-11-05T20:22:30Z|Cursor Agent|cursoragent@cursor.com|revert: restore the 3.1 board from before overhaul 2
+aa83dad|2026-11-05T20:33:04+01:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Cursor: Apply local changes for cloud agent
+4ce02de|2026-11-05T18:01:00Z|Cursor Agent|cursoragent@cursor.com|fix(board): yield the city build so the progress bar can move
+fb6776b|2026-11-03T14:44:56Z|Cursor Agent|cursoragent@cursor.com|docs: record the role-reveal hitch and how to measure it locally
+52521af|2026-11-03T14:44:56Z|Cursor Agent|cursoragent@cursor.com|feat(ui): add the graphics menu and drop the unused hand fan
+1208c20|2026-11-03T14:44:55Z|Cursor Agent|cursoragent@cursor.com|fix(board): keep role reveal light and dispose rebuilt cities
+75b46f9|2026-11-03T14:44:55Z|Cursor Agent|cursoragent@cursor.com|feat(quality): add tier table, calibration, and a frame governor
+743567e|2026-11-03T14:19:42Z|Cursor Agent|cursoragent@cursor.com|chore: ignore Python bytecode from the dice server
+793e491|2026-11-03T14:19:31Z|Cursor Agent|cursoragent@cursor.com|docs: align the contract and write the overhaul 2 report
+455e9eb|2026-11-03T14:19:31Z|Cursor Agent|cursoragent@cursor.com|feat(server): roll dice in FastAPI and serve the board
+c540415|2026-11-03T14:19:26Z|Cursor Agent|cursoragent@cursor.com|feat(board): fill the city, close the road ring, and drive the lines
+88c51e3|2026-11-03T14:19:22Z|Cursor Agent|cursoragent@cursor.com|feat(ui): open a field menu, project fan, and hover help
+fcbf284|2026-11-03T14:19:14Z|Cursor Agent|cursoragent@cursor.com|feat(rules): cap harvest environment and reward linked stops
+90881e4|2026-11-03T14:04:44Z|Cursor Agent|cursoragent@cursor.com|feat(rules): derive risk, open a project market, and run mobility
+a4ba064|2026-11-03T14:04:44Z|Cursor Agent|cursoragent@cursor.com|docs: audit the 3.1 board before overhaul 2
+a9049da|2026-10-01T06:13:51Z|Cursor Agent|cursoragent@cursor.com|Merge branch 'cursor/visuals-ui-overhaul-d004' — Visuals/UI 3.1
+99ebf05|2026-10-01T06:13:41Z|Cursor Agent|cursoragent@cursor.com|docs: CHANGELOG 3.1, archive pre-visuals main, sync DESIGN
+402abb3|2026-09-29T14:05:02Z|Cursor Agent|cursoragent@cursor.com|fix(board): Block H — stop WebGL init spam when context fails
+35b8790|2026-09-29T13:51:03Z|Cursor Agent|cursoragent@cursor.com|feat(ui): Block F+G — role dossiers, goal glossary, resource FX
+a3ce2f5|2026-09-29T13:35:06Z|Cursor Agent|cursoragent@cursor.com|feat(ui): Block E — full-bleed board overlays and compact dock
+e87d6ac|2026-09-29T13:31:32Z|Cursor Agent|cursoragent@cursor.com|feat(board): Block C+D — owner clarity, flat picking, camera clamps
+72dd28c|2026-09-29T13:28:21Z|Cursor Agent|cursoragent@cursor.com|feat(board): Block B — city density, green scatter, car facing
+6b794ec|2026-09-29T13:26:11Z|Cursor Agent|cursoragent@cursor.com|feat(board): Block A — biome plate, brighter look, night lamps
+af71e2a|2026-09-29T11:15:37Z|Cursor Agent|cursoragent@cursor.com|docs: add changelog and one reading path for agents
+1427ea0|2026-09-23T20:28:36Z|Cursor Agent|cursoragent@cursor.com|fix(tutorial): match public gadget rules after 6p cast merge
+7a8f9ad|2026-09-23T20:22:44Z|Cursor Agent|cursoragent@cursor.com|Merge branch 'cursor/tutorial-mode-c265' into integrate-webgl-cast-tutorial
+dd4aa48|2026-09-23T20:19:11Z|Cursor Agent|cursoragent@cursor.com|Merge branch 'cursor/six-player-cast-5bc5' into integrate-webgl-cast-tutorial
+790a4a5|2026-09-23T20:13:01Z|Cursor Agent|cursoragent@cursor.com|fix(city): align hex ground, pastel owners, and board fog
+e349a18|2026-09-23T20:10:40Z|Cursor Agent|cursoragent@cursor.com|feat(cast): 2–6 players, public gadgets, Charakter-Stand 22.9
+147ac22|2026-09-23T06:24:06Z|Cursor Agent|cursoragent@cursor.com|fix(city): lay out Grafik quality buttons in a two-column grid
+831c4f2|2026-09-23T06:19:54Z|Cursor Agent|cursoragent@cursor.com|feat(city): dynamic board quality presets for laptop WebGL
+1da3000|2026-09-23T06:10:38Z|Cursor Agent|cursoragent@cursor.com|fix(city): align car long axis to edge tangent and scatter street dressing
+5556669|2026-09-22T13:06:02Z|Cursor Agent|cursoragent@cursor.com|chore: bump script cache tokens after canvas event guards
+b4e2b19|2026-09-22T13:01:23Z|Cursor Agent|cursoragent@cursor.com|fix(city): block native context menu and middle-click on the canvas
+994baef|2026-09-22T12:59:24Z|Cursor Agent|cursoragent@cursor.com|fix(city): owner curb rings, taller towers, and more visible cars
+7f18a08|2026-09-22T12:57:21Z|Cursor Agent|cursoragent@cursor.com|chore(city): expose a board snapshot helper for visual QA
+78b2603|2026-09-22T12:55:52Z|Cursor Agent|cursoragent@cursor.com|fix(city): guard missing WebGL and keep car instances from frustum-culling
+7a36f43|2026-09-22T12:55:40Z|Cursor Agent|cursoragent@cursor.com|feat(city): WebGL district with real volumes, edge traffic, and orbit camera
+c1591d7|2026-09-22T12:38:14Z|Cursor Agent|cursoragent@cursor.com|Fix in-game tippen: keep help card clear of the HUD.
+3bba512|2026-09-22T12:33:40Z|Cursor Agent|cursoragent@cursor.com|Add tutorial table of contents and in-game help.
+5498b61|2026-09-22T09:02:35Z|Cursor Agent|cursoragent@cursor.com|Keep tutorial practice from showing private promises.
+30c28f7|2026-09-22T09:01:29Z|Cursor Agent|cursoragent@cursor.com|fix: label the camera pitch slider from steep to low
+27c716f|2026-09-22T08:58:42Z|Cursor Agent|cursoragent@cursor.com|feat: city masses, upgrade props, and a per-turn board camera
+17f5b82|2026-09-22T08:46:01Z|Cursor Agent|cursoragent@cursor.com|Add a German setup-screen tutorial that spotlights the real UI.
+0fa76c8|2026-09-18T07:25:04Z|Cursor Agent|cursoragent@cursor.com|docs: Playtest-Änderungsliste nach Interview und Konzeptausbau
+17a5e1f|2026-09-18T07:23:23Z|Cursor Agent|cursoragent@cursor.com|docs: Konzeptausbau als Basis der neuen Versionen einbinden
+35247a6|2026-09-18T07:18:44Z|Cursor Agent|cursoragent@cursor.com|docs: Playtest-Änderungsliste in Interview-Stimme
+808a860|2026-09-18T08:35:35+02:00|Tom-Kloppi|tom.kloppenburg.com@gmail.com|Merge pull request #5 from Tom-Kloppi/cursor/design-fold-accepted-concept-fbd2
+6844071|2026-09-18T06:26:53Z|Cursor Agent|cursoragent@cursor.com|docs: fold accepted update-concept review into DESIGN
+ac1bfe5|2026-09-17T11:24:26Z|Cursor Agent|cursoragent@cursor.com|fix(nexus): park ponds no longer use removed water colors
+dce3d17|2026-09-17T11:15:44Z|Cursor Agent|cursoragent@cursor.com|feat(nexus): extruded buildings, farmland rim, moving cars, 2x2 expand
+ded33fa|2026-09-17T11:15:44Z|Cursor Agent|cursoragent@cursor.com|feat(nexus): zone upgrades, demolish connectivity, trade proposals
+fa51699|2026-09-17T11:15:39Z|Cursor Agent|cursoragent@cursor.com|docs(nexus): farmland rim, zone upgrades, demolish, trade offers
+2059540|2026-09-17T09:29:40Z|Cursor Agent|cursoragent@cursor.com|fix(nexus): win expand-label casing against compact picker rule
+67ca1ff|2026-09-17T09:27:46Z|Cursor Agent|cursoragent@cursor.com|fix(nexus): keep expand pick labels in sentence case
+194abef|2026-09-17T09:16:59Z|Cursor Agent|cursoragent@cursor.com|docs: streets on edges, traffic as parcel infrastructure
+64b5de1|2026-09-17T09:16:24Z|Cursor Agent|cursoragent@cursor.com|feat(nexus): edge streets, metro tiles, build impact, card clamp
+7e42e3d|2026-09-17T09:05:28Z|Cursor Agent|cursoragent@cursor.com|Merge repo optimisation into visual-quality oneshot.
+123ae84|2026-09-16T22:20:02Z|Cursor Agent|cursoragent@cursor.com|docs: record isometric city presentation and Gate 1–3 status
+c956934|2026-09-16T21:35:44Z|Cursor Agent|cursoragent@cursor.com|fix(nexus): retire the dead efficiency/privacy effect keys (gate 1 hygiene)
+5239b5c|2026-09-16T21:28:09Z|Cursor Agent|cursoragent@cursor.com|feat(nexus): blocked controls explain themselves, tile picker previews the tile
+1e9a7f5|2026-09-16T21:20:11Z|Cursor Agent|cursoragent@cursor.com|fix(nexus): stop the tray clipping hand cards and the coach colliding with toasts
+b90af9f|2026-09-16T21:05:25Z|Cursor Agent|cursoragent@cursor.com|fix(nexus): fill the dock with one card rhythm, kill the dead space
+9d7cedc|2026-09-16T20:48:58Z|Cursor Agent|cursoragent@cursor.com|feat(nexus): isometric city board, grid app shell, day/night palettes
+571fe00|2026-09-16T19:52:45Z|Cursor Agent|cursoragent@cursor.com|feat: playable overhaul — day city board, night theme, motion, hygiene
+d8ef2d8|2026-09-16T19:49:37Z|Cursor Agent|cursoragent@cursor.com|Optimize repo for coding agents: ignore files, lean AGENTS.md, workflow doc
+e1d0815|2026-09-16T12:34:51Z|Cursor Agent|cursoragent@cursor.com|Clarify Tom's review job and add a same-WLAN multiplayer fork.
+01451e0|2026-09-16T09:27:09Z|Cursor Agent|cursoragent@cursor.com|Add HexaUrbs as visual reference in the update concept.
+f9be249|2026-09-16T09:24:09Z|Cursor Agent|cursoragent@cursor.com|Add UPDATE_CONCEPT proposal for post-playtest review.
+8f74c77|2026-09-15T15:02:35+02:00|TomKl|TomKl@users.noreply.github.com|Implement post-playtest core: 3 resources, score tracks, zone variants.
+985f35f|2026-09-15T14:41:04+02:00|TomKl|TomKl@users.noreply.github.com|Document post-playtest redesign contract for parallel agents.
+b29aed8|2026-09-07T22:47:37+02:00|TomKl|TomKl@users.noreply.github.com|Slim always-on agent rules to cut duplicate context tokens.
+d2da9c3|2026-09-07T22:05:57+02:00|TomKl|TomKl@users.noreply.github.com|Wire leftover metrics into live role play and document the client.
+4688b3d|2026-09-07T21:59:57+02:00|TomKl|TomKl@users.noreply.github.com|Fold player chips into a hover stack and dock settings in the HUD.
+a29214f|2026-09-07T21:35:07+02:00|TomKl|TomKl@users.noreply.github.com|Add transitions.dev agent skills for both machines
+f8a341c|2026-09-07T21:34:26+02:00|TomKl|TomKl@users.noreply.github.com|NEXUS 2.1: Overlay-UI, Dark/Light-Theme und öffentliche Cloud-Geräte
+0635dcf|2026-09-07T20:27:03+02:00|TomKl|TomKl@users.noreply.github.com|NEXUS 2.1 Phase 5-6: Kartenstapel, Hex-Board und Hot-Seat-Übergabe
+412decc|2026-09-07T19:34:44+02:00|TomKl|TomKl@users.noreply.github.com|NEXUS 2.1 Phase 4: 4x4-Board, Home-Tile, Standards, Handel und restliche Rollen
+7e418cd|2026-09-07T19:26:20+02:00|TomKl|TomKl@users.noreply.github.com|NEXUS 2.1 Phase 3: Siegbedingungen + Auto-Produktion + Kartensteuerung
+9821f0a|2026-09-07T19:13:13+02:00|TomKl|TomKl@users.noreply.github.com|NEXUS 2.1 Phase 2: Rollensystem mit climate, privacy, investor
+c101f35|2026-09-07T18:59:32+02:00|TomKl|TomKl@users.noreply.github.com|NEXUS 2.1 Phase 1: Hot-Seat-Mehrspieler + Zonen-Fabrik-Mechanik
+6a6a5b9|2026-09-07T18:29:10+02:00|TomKl|TomKl@users.noreply.github.com|Replace Catan dice with gacha tile production and a tabletop UI.
+96eba5a|2026-09-06T23:11:05+02:00|TomKl|TomKl@users.noreply.github.com|Add NEXUS v1 single-player core loop scaffold.

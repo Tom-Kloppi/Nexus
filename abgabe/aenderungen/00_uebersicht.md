@@ -6,7 +6,9 @@ Dieser Ordner zeigt **wann** sich NEXUS geändert hat und **was** sich an wichti
 
 | Datei | Inhalt |
 | --- | --- |
-| `timeline.md` | Große Zeitleiste: Wann wurde was gemacht? (einfache Sprache) |
+| `timeline.md` | Nur GitHub/Git: alle Commits nach Tag + PR-Merges (aus `git log --all`) |
+| `_git_log_raw.txt` | Rohdaten der Commits (Hash, Zeit, Autor, Message) |
+| `_build_git_timeline.py` | Skript zum Neuaufbauen von `timeline.md` |
 | `element_sieg_wahlversprechen.md` | Beispiel: Sieg und Wahlversprechen |
 | `element_ressourcen.md` | Beispiel: Ressourcen (fünf → drei) |
 | `element_cloud_lokal_geraete.md` | Beispiel: Cloud vs. lokal / Leitstand-Geräte |
