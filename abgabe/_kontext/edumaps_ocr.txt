@@ -1,0 +1,604 @@
+===== page-01.png =====
+Druckansicht - Edumaps
+
+lof14
+
+Portfolio zur Projektarbeit im 3. HJ: DIGITALES BRETTSPIEL
+
+& n68366.134
+
+Spalte: Projektprofil
+
+https://nds.edumaps.de/print?w=89071&code=pvjßmva2ce68&uid=1...
+
+Hier steht eine kurze Beschreibung des Projekts. Diese umfasst u.a.: - Projektname - Projektmitglieder - Projektidee /-beschreibung - Projektziel - Projektformat -
+
+Zielgruppe (Bitte die Vorlage verwenden und bei Änderungen bitte umgehend in neuer Box anpassen)
+
+Projektprofil
+
+Projektname: NEXUS - Smart City zwischen
+Komfort und Kontrolle
+
+Projektmitglieder: Tom (Programmierung,
+Projektmanagement), Astrid (Dokumentation,
+Rechtliches, Spielanleitung, Regeln), Jona (Spiel-
+und Inhaltsentwicklung, Spieltests,
+Systemkohärenz)
+
+Projektidee/-beschreibung: Ein
+browserbasiertes digitales Brettspiel, das
+Mechaniken verschiedenen Brettspielen (Catan,
+Monopoly, Spiel des Lebens, Scotland Yard,
+Ticket to Ride, Mini Metro und weitere) aufgreift
+und mit den Themen Smart Home, autonomes
+Fahren und loT verknüpft. Spieler bauen einen
+Smart District auf, vernetzen ein eigenes
+Zuhause und errichten ein Verkehrsnetz für
+autonome Fahrzeuge. Zentrale
+Spielentscheidung ist dabei immer die
+‚Abwägung zwischen Komfort, Effizienz,
+Datenschutz und Sicherheit, zum Beispiel bei
+der Frage Cloud- oder lokale Verarbeitung von
+Gerätedaten.
+
+Projektziel: Entwicklung eines spielbaren
+Prototyps, der die Trade-offs realer Smart-City-
+Technologien erfahrbar macht und zur
+Diskussion über deren gesellschaftliche
+Implikationen anregt.
+
+Projektformat: Digitales Brettspiel
+(Webanwendung), Frontend mit HTML/CSS/JS,
+Backend mit Python FastAPl/WebSockets für
+Mehrspielerbetrieb, sowie Regelheft (evtl.
+digital).
+
+Zielgruppe: Mitschüler und Interessierte ohne
+technisches Vorwissen, die sich spielerisch mit
+Chancen und Risiken vernetzter Technik
+auseinandersetzen möchten
+
+Erstellt von Tom
+
+Projektprofil 1-9
+
+projektprofil 1-9.pdf
+
+30/11/2026, 01:23
+===== page-02.png =====
+Druckansicht - Edumaps https://nds.edumaps.de/print?w=89071&code=pvjßmva2ce68&uid=1...
+
+2 0f14 30/11/2026, 01:23
+===== page-03.png =====
+Druckansicht - Edumaps
+
+30f14
+
+Spalte: Recherchearbeit
+
+https://nds.edumaps.de/print?w=89071&code=pvjßmva2ce68&uid=1...
+
+Hier werden die eigenen Rechercheschritte systematisch dokumentiert. Dies umfasst u.a.: - vollständige Erfassung genutzter Quellen - kommentierte
+Literaturverzeichnisse - Reflexion/Bewertung von Qualität und Relevanz der Quellen
+
+Recherche zum Urheberrecht (30.8)
+
+w u ®
+
+Urheberrecht SF.docx
+
+Interview zum Prototypen
+
+nexus prototyp interview.pdf
+
+Dieses Interview wurde nach einem Playtest des
+zuvor beschriebenen Prototypen mit Astrid und
+Jonathan geführt. Die Antworten sind z.T.
+sinngemäß gekürzt oder anderweitig angepasst
+und dienen dazu, das weitere Vorgehen zu
+planen und wichtige Punkte im Spieldesign zu
+finden.
+
+Erstellt von Tom
+
+30/11/2026, 01:23
+===== page-04.png =====
+Druckansicht - Edumaps
+
+4o0f14
+
+Spalte: Produkterstellung
+
+https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Hier wird die Entwicklung des finalen Produkts dokumentiert. Dies geschieht mindestens wöchentlich durch das Hinterlegen der aktuellen Version des
+Projektprodukts als Datei eines gängigen Textverarbeitungsprogramms (LaTeX, Libre Office Writer, Word, ...) oder als pdf bzw. als Foto bei analogen Arbeiten.
+
+Spielgestaltung 1.9.26
+
+spielplanung stand 1.9.26.pdf
+
+jonathan
+
+Erster Entwurf Charaktere (5.9)
+
+a ®
+
+Charaktere SF Spiel.docx
+
+E
+a
+
+A
+
+technisches konzeptblatt 1-9.pdf
+
+Erstellt von Tom
+
+PIE EEINEESEIETER- Ju
+
+(noch dem Praynat
+
+projektkonzept.pdf
+
+Erstellt von Jonathan, ergänzt von Tom
+
+Projektkonzeptblatt
+
+I ._ u®
+
+nexuskonzeptblatt.pdf
+
+Erstellt von Tom
+
+Dieses Konzeptblatt zeigt die wichtigsten Ul
+Elemente die als Proof-of-Konzept der Gruppe
+vorgestellt und in einem Playtest getestet
+wurden um das aktualisierte Projektkonzept
+nach dem Playtest zu schreiben
+
+Zweiter Entwurf Charaktere/
+Anpassung
+
+Charaktere SF Spiel.docx
+
+(Astrid)
+
+30/11/2026, 01:23
+
+===== page-05.png =====
+Druckansicht - Edumaps
+
+5of14
+
+https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Erster Entwurf Eventkarten
+
+Eventkarten SF Spiel.docx
+
+(Astrid)
+
+Charaktere 22.9
+
+charaktere stand 22.9.pdf
+
+in Partnerarbeit erstellt von der lieben Astrid
+und dem guten Jonathan
+
+Erläuterung der Auswahl an Features
+und Inspirationen
+
+features und inspo O1.pdf
+
+Erstellt von Jonathan, erster Entwurf
+
+Sprelerkiärung u ®
+
+nexus projekt.pdf
+
+‚Anfang der Ausarbeitung von Jonathan
+(20.09.26)
+
+Eis
+
+Eventkarten zweiter Entwurf (3.11)
+
+®
+
+Eventkarten sf Spiel 2.pdf
+
+(Astrid)
+
+Eventkarten 3. Entwurf (hoffentlich
+letzter), 17.11
+
+eventkarten_sf_spiel.pdf
+
+(Astrid)
+
+30/11/2026, 01:23
+
+===== page-06.png =====
+Druckansicht - Edumaps
+
+6 0f14
+
+https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Fortsetzung Anleitung, 17.11
+
+Anleitung.pdf
+
+Astrid
+
+Spielkonzept und Anleitung weiter
+ausgeführt (22.11)
+
+Anleitung und Konzept stand 22.11
+
+Erstellt von Jonathan
+
+Eye
+
+Erläuterung der Feature Auswahl
+ergänzt mit neuen Feinheiten
+
+stand 22.11
+
+features und inspo 02.pdf
+
+von Jonathan
+
+überarbeitete Anleitung (24.11)
+
+u®
+
+Nexus_Projekt_Anleitung.pdf
+
+von Astrid
+
+Spielkonzept und Anleitung fertig
+
+fertiger Entwurf 24.11
+
+Spilerkänung a ®
+
+Anleitung und Konzept stand 24.11
+
+von Jonathan
+
+Anleitung etc. besseres Format
+
+* ®
+
+Nexus_Konzeptpapier_1.pdf
+
+30/11/2026, 01:23
+
+===== page-07.png =====
+Druckansicht - Edumaps
+
+7of14
+
+https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Anleitung mit Bildern (27.11)
+
+u®
+
+Nexus_Konzeptpapier mit Bildern.pdf
+
+von Astrid
+
+Anleitung mit noch mehr Bildern (28.11)
+
+30/11/2026, 01:23
+===== page-08.png =====
+Druckansicht - Edumaps https://nds.edumaps.de/print?w=89071&code=pvjßmva2ce68&uid=1...
+
+Spalte: Projektmanagement
+
+Hier wird das Projektmanagement dokumentiert. Dies beinhaltet vor allem: - Aufstellung und Anpassung eines Zeitplans für das gesamte Projekt - Festlegung von
+Projektzielen und Meilensteinen - Verteilung von Aufgaben (Wer macht es? Bis wann muss es fertig sein?) - Dokumentation und Begründung von Planabweichungen
+und -anpassungen
+
+8of14 30/11/2026, 01:23
+===== page-09.png =====
+Druckansicht - Edumaps
+
+90f14
+
+https://nds.edumaps.de/print?w=89071&code=pvjßmva2ce68&uid=1...
+
+Projektmanagement 1.9.
+
+Am
+u
+|
+!
+
+projektmanagement 1-9.pdf
+
+Erstellt von Tom
+
+To do Liste 29.9
+
+« Anleitung weiterschreiben
+
+Eventkarten designen bzw. weiter festelegen,
+welche es geben soll
+
+visuelles Design der Charaktere > Icons für
+oben am Spielrand und für den Anfang bei
+der Rollenverteilung
+
+Begründung unserer Designideen und -
+Inspirationen/Übernahmen
+
+kompakte Hintergrundgeschichte schreiben
+— für Tom am Anfang vom Spiel als
+Einleitung > evt. al kurzen Videoeinspieler
+
+|
+
+Update To do Liste (05.11)
+
+Anleitung weiterschreiben (in Arbeit)
+
+Eventkarten designen bzw. weiter festelegen,
+welche es geben soll (weiter ausgearbeitet von
+Astrid)
+
+visuelles Design der Charaktere -> Icons für
+oben am Spielrand und für den Anfang bei der
+Rollenverteilung
+
+Begründung unserer Designideen und -
+Inspirationen/Übernahmen — Entwurf bis
+Stand 05.11. erledigt, sollte jedoch bei neuen
+Anpassungen ggf. weiter geführt werden)
+
+kompakte Hintergrundgeschichte schreiben >
+für Tom am Anfang vom Spiel als Einleitung >
+evt. al kurzen Videoeinspieler
+
+To do stand 10.11
+
+Tom:
+
+Felder: Bau-Highlight in Pastellton der
+Spielerfarbe statt Cyan. Unbebaute Felder
+komplett in Graustufen (auch Gras und Props),
+bebaute Felder in der Farbpalette des Spielers.
+
+Performance: Board wird nicht mehr bei jeder
+Menü-Interaktion und jedem Spielerwechsel
+neu gebaut, beim Bauen nur das betroffene
+Feld.
+
+Fahrzeuge: mehr Autos, bessere Modelle
+(besonders Bus), sinnvolles Spawnen, Parken
+am Straßenrand, Scheinwerfer mit Lichtkegel,
+
+Mehr 3D-Modelle auf den Feldern.
+
+Ressourcenfluss: nach den Dialogen je 3
+Sekunden Pause für Gewinne und Verluste, mit
+grünen und roten Partikeln zwischen Feldern
+und Ressourcenanzeige.
+
+Würfel übersichtlicher darstellen, Regel bleibt
+gleich
+
+Karten wie Handkarten (UNO), ohne weiße
+Leiste und ohne Nachziehstapel, nur Titel, Farbe
+und Icons mit Plus/Minus.
+
+Obere Leiste auf Überlappungen prüfen,
+Zielanzeige nur noch rechts, Charakter-Icons
+nebeneinander mit Rolle und Fortschrittsring in
+25-Prozent-Schritten.
+
+Ereigniskarten mit weniger Text und mehr
+Lerneffekt.
+
+Astrid & Jonathan:
+Anleitung weiterschreiben (in Arbeit)
+
+« Eventkarten positiv designen — zufälliges
+Glück oder Pech
+
+« visuelles Design der Charaktere > Icons für
+oben am Spielrand und für den Anfang bei
+der Rollenverteilung (heute oder nächste
+Sitzung)
+
+Weiter ausarbeiten:
+
+« kompakte Hintergrundgeschichte schreiben
+— für Tom am Anfang vom Spiel als
+Einleitung > evt. al kurzen Videoeinspieler
+— erstes erstelltes Video nicht unseren
+
+Erwartngen entsprechend
+
+Erledigt/nur noch Feinschliff:
+
+« Begründung unserer Designideen und -
+Inspirationen/Übernahmen — Entwurf bis
+Stand 05.11. erledigt, sollte jedoch bei neuen
+Anpassungen ggf. weiter geführt werden)
+
+30/11/2026, 01:23
+
+===== page-10.png =====
+Druckansicht - Edumaps https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Spalte: Beratungsgespräche
+
+Hier werden die Vorbereitungen und Ergebnisse der Beratungsgespräche dokumentiert. Dies beinhaltet, z. B. - Status quo, Zielvereinbarungen, Erfolge und
+
+Schwierigkeiten - Umsetzung der Beratungsinhalte (Upload des ausgefüllten Formbogens)
+
+Planung des Beratungsgesprächs (15.9) Ergebnis Beratungsgespräch 29.9 Beratungsgespräch 10.11
+Ansetzung des Beratungsgesprächs für 29.9 > N % « Produktives und ausführliches
+sinnvoll, da dann der erste Prototyp fertig ist, Beratungsgespräch mit Frau Klockgether
+
+wir möchten einmal Rücksprache halten, bevor ft a) © Fortschritt des Projekts approved
+wir das Spiel erweitern =
+
+* Frau Klockgether konnte einen
+weitreichenden Einblick in das Spiel erhalten
+
+Rücksprache mit Lehrkräften > Passt das? rear men
+
+(hochgeladen Astrid)
+
+10 of 14 30/11/2026, 01:23
+===== page-11.png =====
+Druckansicht - Edumaps https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Spalte: Dokumentation der Hilfsmittel
+
+Hier wird der Einsatz von Hilfsmitteln dokumentiert. Dies betrifft vor allem die KI-Nutzung, wo jede Nutzung mit gesetzten Prompts, Kl-Antworten und einer kurzen
+Bewertung/Einordnung der Ergebnisse protokolliert wird (Upload des ausgefüllten Formbogens),
+
+Hilfsmittelnutzung Eventkarten Erstellung des Videointros (Prototyp als Icon-Erstellung Mira Sommer (10.11)
+Test der Eignung von Gemini Notebook)
+
+protokollbogen-hilfsmittelnutzung.pdf ki-nutzung dokumentation.pdf
+protokollbogen-
+
+hilfsmittelnutzungjonathanO1.pdf Dokumentation Astrid, Erstellung Jonathan,
+
+Design Astrid und Jonathan
+
+Screenshot.jpg
+
+(Screenshot, der an meinen Prompt an Kl "O:
+
+angehängt wurde)
+
+ei Parteizugehörigkeit
+% ® Wahlversprech
+Re prechen N
+
+machtkampfingraulstedde.mp4
+
+Ergebnis K.docx ki-nutzung dokumentation.pdf
+
+Dokumentation Astrid, Erstellung Jonathan,
+Design Astrid und Jonathan
+
+1lof14 30/11/2026, 01:23
+===== page-12.png =====
+Druckansicht - Edumaps
+
+12 of 14
+
+https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Icon-Erstellung Jürgen Weiß (10.11)
+
+ki-nutzung dokumentation .pdf
+
+Dokumentation Astrid, Erstellung Jonathan,
+Design Astrid und Jonathan
+
+Icon-Erstellung Maria Hinterberger
+(10.11)
+
+ki-nutzung dokumentation .pdf
+
+Dokumentation Astrid, Erstellung Jonathan,
+Design Astrid und Jonathan
+
+ki-nutzung dokumentation.pdf
+
+Dokumentation Astrid, Erstellung Jonathan,
+Design Astrid und Jonathan
+
+ki-nutzung dokumentation .pdf
+
+Dokumentation Astrid, Erstellung Jonathan,
+Design Astrid und Jonathan
+
+Erstellung Trailer
+
+protokollbogen-
+hilfsmittelnutzung_Trailer.pdf
+
+Nexus Trailer
+
+Erstellt von Jonathan
+
+El
+3
+
+30/11/2026, 01:23
+
+===== page-13.png =====
+Druckansicht - Edumaps
+
+13 of 14
+
+Spalte: Hinweise und Material
+
+https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+Hier befinden sich wichtige Hinweise zur Anfertigung des Portfolios und Formblätter als Vorlagen.
+
+Allgemeine Hinweise
+
+« jede Ergänzung erfolgt in einer neuen Box im
+entsprechenden Pfad (Spalte)
+
+» kleine Ergänzungen erfolgen über
+Kommentare
+
+* kurze Hinweise der Lehrkraft erfolgen
+ebenfalls über die Kommentarfunktion
+
+« Nutzen Sie die Möglichkeit zum Einbinden
+multimedialer Inhalte
+
+« Es dürfen keine Pfade hinzugefügt oder
+entfernt werden!
+
+» Es dürfen keine bestehenden Inhalte (z. B.
+Boxen, Kommentare) entfernt werden!
+
+« Alle Beiträge müssen mit Datum und Name
+signiert werden!
+
+Vorlage: Projektprofil
+
+Vorlage Projektprofil
+
+Vorlage Beratungsprotokoll
+
+Vorlage: Protokoll zur Nutzung von KI-
+Tools
+
+Vorlage Protokoll zur
+Hilfmittelnutzung
+
+Vorlage: Projektmanagement
+
+30/11/2026, 01:23
+
+===== page-14.png =====
+Druckansicht - Edumaps
+
+14 of 14
+
+Spalte: Bewertungsbogen
+
+Bewertungsbogen (aktualisiert am
+24.08.26)
+
+https://nds.edumaps.de/print?w=8907 1&code=pvjsmva2ce68&uid=1...
+
+30/11/2026, 01:23
