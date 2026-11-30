@@ -66,4 +66,4 @@ Online-Multiplayer, Accounts, Persistenz, Voll-GLTF-Bibliothek jenseits DESIGN. 
 - Alle gebauten Geräte öffentlich; `Nexus.boardGadgetsFor`.
 - Produktion zu Zugbeginn; 2p- und 5–6p-Skalierung in `roles.js`.
 - Daten aus Wohnen ohne eigenes Datenzentrum = 0; DC-Limit je 7 eigene Felder.
-- Anleitung = Overlay, keine neue `turnPhase`. Übungswoche = `round === 1` + Coach, keine eigene Phase.
+- Anleitung = Overlay, keine neue `turnPhase`.

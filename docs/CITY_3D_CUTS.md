@@ -8,20 +8,35 @@ Three.js r158 vendored (`nexus/vendor/three.min.js`). Szene `nexus/js/board3d.js
 
 Sichtbarkeit: **alle** gebauten Gadgets (`Nexus.boardGadgetsFor`).
 
+## Kenney-Packs (vendor)
+
+Unter `nexus/vendor/kenney/`: Commercial, Industrial (inkl. shipping-container-a/b/c), Suburban, Car Kit, Graveyard (Mauer/Props), **Train Kit** (Tracks, Loks, Waggons + Textures). LICENSE je Pack mitziehen.
+
+Katalog-Keys: `tileId|0` / `tileId|1` in `kenney-buildings.js` (nicht nur grober `type`).
+
 ## Ausbau / Geräte-Meshes
 
-| Feld | Stufe 0 | Stufe 1 (eine Ausbaustufe) |
+| Feld (`tileId`) | Stufe 0 | Stufe 1 (eine Ausbaustufe) |
 | --- | --- | --- |
-| Wohnen | Commercial L | Commercial J |
-| Solar | 4 Portrait-Panels (Gruppe) | 8 = zwei Gruppen |
-| Umspannwerk | Industrial E | Industrial C |
-| Datenzentrum | Skyscraper A (secure: C) | Skyscraper B (secure: D) |
-| Busbahnhof | Industrial A | Industrial P (zwei Tore) |
-| Parkplatz | Industrial H | Industrial H (Doppelt) |
-| Parkhaus | Industrial S (Garagenreihe) | Industrial T |
-| Leitstand (Basistile) | Skyscraper E | Commercial F |
-| Filler | Suburban + Industrial (kein Box-Fallback bei Kenney) | — |
-| Straßen | Kenney Laterne + Schilder (scaled) | — |
+| Wohnen `data-residential` | Commercial L | Commercial J |
+| Leitstand `home` | Skyscraper E | gleiches Gebäude + Bäume drum herum |
+| Solar `energy-solar` | Portrait-Gruppe | zwei Gruppen |
+| Wind `energy-wind` | windmill-low (Yaw −90°) | windmill ×2 (Yaw −90°) |
+| Kohle `energy-coal` | Industrial N | Industrial M |
+| Atom `energy-nuclear` | Industrial R + 1× chimney-large | R + 2× chimney-large + water-tower |
+| E-Taxi `data-taxi` | Industrial O | Industrial Q |
+| Server `data-server` | Skyscraper A | Skyscraper B |
+| Verwaltung `data-admin` | Skyscraper C | Skyscraper D |
+| Kleinunt. `commerce-small` | Commercial C | Commercial E (größer) |
+| Großunt. `commerce-large` | Commercial F | Commercial M |
+| E-Taxi `data-taxi` | Industrial O (~70 %) | Industrial Q (~70 %) |
+| Fabrik `commerce-factory` | Industrial K | Industrial G (größer) |
+| Park `misc-park` | 3 Katalog-Bäume | 6 Katalog-Bäume |
+| Recycling `commerce-recycle` | nur Graveyard/Car-Hof (kein Haus) | dichter Hof |
+| Bahnhof `misc-station` | 3 Gleise 90°, je Lok+2 Waggons | 3 Gleise, mehr Spurabstand |
+| Lager `misc-yard` | Industrial S | S mittig + Container-Stack davor |
+| Filler | Suburban-Häuser (**keine** Filler-Bäume auf Tiles) | — |
+| Straßen | Kenney Laterne + Schilder (unverändert) | — |
 
 | Gerät | Modell | Wo |
 | --- | --- | --- |

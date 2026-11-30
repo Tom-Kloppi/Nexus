@@ -4,6 +4,64 @@ Neueste Welle zuerst. Das ist die **Geschichte** des spielbaren Stands — nicht
 
 Neue spielbare Welle: hier einen Block anlegen (Datum, Branch, Warum, Regeln, Grafik). DESIGN nur ändern, wenn sich der Vertrag ändert.
 
+## Final · Abgabe-Stand (2026-11-30)
+
+**Stand.** Spielbarer Abgabe-Freeze: Tag `abgabe-final`. Branch-Welle `smoke-pass/laptop-ui` (UI, Kenney-Tiles, Dock/Ziele/Geräte, UI-Scale, Boden-Presets). Ab hier nur noch kleine Fixes und Modell-/Optik-Nachzüge — keine Regel-Umbauten ohne explizite DESIGN-Änderung.
+
+**Enthalten (Kurz).** Übungswoche weg; Aufträge in der Zielliste; Kenney-Katalog tileId|level (Train/Container/Commercial M…); Geräte-Pfade kompakt; Ziele ohne 2-Zeilen-Cap; UI-Slider über `html` font-size; Boden-Swatches wieder klickbar.
+
+## Kenney Tile-Meshes (2026-11-30)
+
+**Grafik.** Katalog nach `tileId|level`: Kohle N/M, Atom R+Chimney(+Water-Tower), Wind −90°, Home-L1 Bäume, Commerce C/E + Industrial F/M/K/G, Park 3/6, Recycle-Hof, Yard Container-Stack, Bahnhof Train-Kit. E-Taxis fahren und parken nur auf Taxi-Slots; Filler-Bäume auf Tiles weg. Packs: Commercial C/E, Containers, Train Kit. Nur Präsentation.
+
+## Park · Karma+1 (2026-11-29)
+
+**Regeln.** Park gibt beim Bau einmalig Karma +1 (`karmaOnBuild`). DESIGN Katalog.
+
+## Aufträge in der Zielliste (2026-11-29)
+
+**UI.** Aktive Aufträge als Zielzeilen (amber) unter den Dauerzielen, mit Belohnungs-Ressourcen daneben. Zielliste ca. zwei Zeilen hoch, scrollbar.
+
+## Übungswoche entfernt (2026-11-29)
+
+**Regeln.** Keine Übungswoche mehr: 12 bzw. 16 Wertungswochen ab Runde 1. Spotlight-Tour/Coach entfallen. DESIGN Setting + Sieg.
+
+## Innovation-Weiß lesbarer (2026-11-29)
+
+**UI.** Jürgen Weiß / Innovations-Farbe dunkler (`#B8B2A4`); Metrik-Punkte mit Rand; Metrik-Text in normaler Schriftfarbe statt Beige auf Hell.
+
+## Bau-Menü Copy · Tip-Fix (2026-11-29)
+
+**UI / Copy.** Bau-Beschreibungen kürzer (Framing, keine Ertrags-Doppelung). `#nx-tip` verschwindet wieder zuverlässig nach Bau/Menü-Schließen.
+
+## Tour-Anfrage · Role-Cover Fullscreen · Dock-Aktionen (2026-11-29)
+
+**UI / Regeln.** Nach dem Reveal fragt das Spiel, ob die Spotlight-Tour gewünscht ist. Role-Cover ist echte Fullscreen-Fläche. Brett-Ansicht sitzt mit den Aktionsknöpfen im Dock; Ziele-Tabs reichen bis zum äußeren Knopf-Rand.
+
+## Spotlight-Tour Übungswoche (2026-11-29)
+
+**Regeln / UI.** Einmalige gemeinsame UI-Tour nach dem Rollen-Reveal in der Übungswoche (Rahmen + Ausgrau + Canvas). Coach-Banner weg. DESIGN Übungswoche.
+
+## Dock-Tabs · Leitzentrale (2026-11-29)
+
+**UI.** Ziele/Geräte/Markt als Tabs unten rechts (gleiche Button-Größe); Panel einklappbar. Geräte im Dock statt Fullscreen. Startfeld-Modal = nur Basis-Ausbau.
+
+## Punkte-Schenkung · Stall-Mengen (2026-11-29)
+
+**Regeln.** Hinweis-Karte „Punkte-Schenkung“: Ziel wählen, Empfänger +1 SP der eigenen Metrik — neu vergeben, nicht vom Geber-Konto. DESIGN Handkarten / `KARTEN_LISTE.md`.
+
+**UI.** Stall-Angebot: Ressourcen-Stepper feste Spaltenbreite (kein Layoutsprung/Overlap).
+
+## Zug-Tipp (?) (2026-11-29)
+
+**UI.** `?` in der Topbar öffnet keinen Hilfe-Tour mehr, sondern einen Zug-Tipp (`nexus/js/tip.js`): bewertet Bau, Ausbau, offene Karten, Hand und Geräte nach Ziel-Metrik und Ressourcen. Feld-Highlight über `ui.tipFocus`. Spielerklärung bleibt im Setup.
+
+## Smoke Pass Laptop-UI (2026-11-29)
+
+**Warum.** Laptop-Spielbarkeit (kein Scroll, Touchpad), klare Z-Order, Ziele immer rechts, Doppelwege und toter Einstiegscode.
+
+**UI.** Ziele-Dock dauerhaft offen; Markt/Feld/Landnutzung als Details; Dock-Tabs entfernt; `#nx-tip` wieder aktiv; Dev-Run links; Fortschrittsring 25-%-Stufen. Bericht: [`SMOKE_PASS_REPORT.md`](SMOKE_PASS_REPORT.md). Branch `smoke-pass/laptop-ui`, Tag `pre-smoke-pass-2026-11-29`.
+
 ## Druck-Warteschlange · Topbar-Höhe (2026-11-29)
 
 **Regeln.** Druckstücke wählen beim Ausspielen nur das Ziel; die Antwort kommt erst nach der Produktion des Ziel-Zugs, mehrere nacheinander. DESIGN Handkarten.

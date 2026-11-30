@@ -7,7 +7,7 @@ Diese Datei beschreibt, was das Spiel **im Code tun soll** laut [`DESIGN.md`](DE
 ## Setup
 
 - 2 bis 3 Spieler, ein Gerät (Hot-Seat). Homes auf den Ecken, nicht überlappend. Hex-Radius 3.
-- Probezeit: **13 Wochen** (Übung + 12 Wertung) oder **17 Wochen** (Übung + 16 Wertung). Anzeige: **Wochen**, nicht Tage. Woche 1 = Übungswoche (zählt nicht).
+- Probezeit: **12 Wochen** oder **16 Wochen**. Anzeige: **Wochen**, nicht Tage.
 - Start: 3× Energie, Geld, Daten; **Kontrollbüro** (Startfeld) in einer Hex-Ecke; Startcoupon (erstes Feld kostenlos, muss im ersten Zug).
 - Sechs Charaktere im Pool; pro Partie werden so viele Rollen gezogen wie Spieler. Einmal offen gezeigt. Danach beginnt Spieler 1.
 
@@ -49,7 +49,7 @@ Neu gebautes Feld produziert erst nächste Runde.
 
 **Nachbarschaftsdruck:** einmal pro Zug neben fremdem Feld → +1 Image, Nachbar +1 Risiko.
 
-**Übungswoche (Runde 1):** echte Züge; Coach zeigt Mechaniken Stück für Stück (`coach-beats.js`). Kein Siegcheck, keine Auftrags-Fristen. Danach Wertungswochen. Overlay-Anleitung bleibt zusätzlich ohne eigene `turnPhase`.
+**Wochen:** ab Runde 1 zählen Wertung, Siegcheck und Auftrags-Fristen. Overlay-Anleitung bleibt ohne eigene `turnPhase`.
 
 **Abriss** im Feldmenü, wenn das Netz zum Büro verbunden bleibt. **Ausbau** im Feldmenü.
 
@@ -75,5 +75,5 @@ IDs: climate, privacy, investor, visionary, networker, controller — Labels/Cas
 
 Am Tisch sichtbar: Name, Gesicht, Rolle, Zielstand, Kasse, Risiko, Hand der Person am Zug, alle gebauten Geräte. Nacht und Übergabe blenden das nicht aus.
 
-**Anleitung:** Overlay, keine eigene Zugphase. Copy in `data/tutorial.js`. Übungswoche: Coach in Runde 1 (DESIGN).
+**Anleitung:** Overlay, keine eigene Zugphase. Copy in `data/tutorial.js`.
 

@@ -61,11 +61,16 @@ window.Nexus = window.Nexus || {};
   function kindLabel(kind) {
     var labels =
       Nexus.STADT_AKTE_KIND_LABELS || {
-        briefing: "Briefing",
-        mandate: "Mandat",
-        pressure: "Druck"
+        briefing: "Erlass",
+        mandate: "Auftrag",
+        pressure: "Skandal"
       };
     return labels[kind] || kind || "Akte";
+  }
+
+  function categoryLabel(category) {
+    var labels = Nexus.INNOVATION_CATEGORY_LABELS || {};
+    return labels[category] || "";
   }
 
   function pushBit(bits, key, amount) {
@@ -84,14 +89,12 @@ window.Nexus = window.Nexus || {};
       Object.keys(card.pressure.pay || {}).forEach(function (key) {
         pushBit(bits, key, -(card.pressure.pay[key] || 0));
       });
+      /* Alternative als ein Chip — kein zweites Karma +/− nebeneinander (wirkte wie Bug). */
       if (card.pressure.orKarma) {
-        pushBit(bits, "karma", -card.pressure.orKarma);
+        bits.push({ key: "karmaOr", amount: -card.pressure.orKarma });
       }
       if (card.pressure.orRisk) {
         pushBit(bits, "risk", card.pressure.orRisk);
-      }
-      if (card.pressure.karmaGain) {
-        pushBit(bits, "karma", card.pressure.karmaGain);
       }
       return bits;
     }
@@ -117,7 +120,8 @@ window.Nexus = window.Nexus || {};
     comfort: 1,
     environment: 1,
     security: 1,
-    ownSp: 1
+    ownSp: 1,
+    giftSp: 1
   };
 
   function fxChip(classes, inner) {
@@ -147,6 +151,20 @@ window.Nexus = window.Nexus || {};
         }
         if (key === "karma") {
           return fxChip("is-karma" + (dir ? " " + dir : ""), "<b>" + escapeHtml(label) + "</b><span>K</span>");
+        }
+        if (key === "karmaOr") {
+          return fxChip(
+            "is-karma is-down is-or",
+            "<span>oder</span><b>" + escapeHtml(label) + "</b><span>K</span>"
+          );
+        }
+        if (key === "giftSp") {
+          return fxChip(
+            "is-sp is-up",
+            "<b>+" +
+              escapeHtml(String(Math.abs(amount))) +
+              "</b><span>SP schenken</span>"
+          );
         }
         if (SCORE_BIT_KEYS[key]) {
           return fxChip("is-sp" + (dir ? " " + dir : ""), "<b>" + escapeHtml(label) + "</b><span>SP</span>");
@@ -252,40 +270,48 @@ window.Nexus = window.Nexus || {};
           }
         });
         row.appendChild(toggle);
-        if (on) {
-          var step = document.createElement("div");
-          step.className = "nx-stepper";
-          var minus = document.createElement("button");
-          minus.type = "button";
-          minus.setAttribute("aria-label", "Weniger");
-          minus.textContent = "−";
-          minus.disabled = state[key] <= minAmount;
-          minus.addEventListener("click", function () {
-            state[key] = Math.max(minAmount, (state[key] || minAmount) - 1);
-            paint();
-            if (opts.onChange) {
-              opts.onChange(Object.assign({}, state));
-            }
-          });
-          var val = document.createElement("strong");
-          val.textContent = String(state[key]);
-          var plus = document.createElement("button");
-          plus.type = "button";
-          plus.setAttribute("aria-label", "Mehr");
-          plus.textContent = "+";
-          plus.disabled = state[key] >= maxAmt;
-          plus.addEventListener("click", function () {
-            state[key] = Math.min(maxAmt, (state[key] || minAmount) + 1);
-            paint();
-            if (opts.onChange) {
-              opts.onChange(Object.assign({}, state));
-            }
-          });
-          step.appendChild(minus);
-          step.appendChild(val);
-          step.appendChild(plus);
-          row.appendChild(step);
-        }
+        /* Stepper-Spalte immer reservieren — sonst springt die Zeilenbreite. */
+        var step = document.createElement("div");
+        step.className = "nx-stepper" + (on ? "" : " is-idle");
+        step.setAttribute("aria-hidden", on ? "false" : "true");
+        var minus = document.createElement("button");
+        minus.type = "button";
+        minus.setAttribute("aria-label", "Weniger");
+        minus.textContent = "−";
+        minus.tabIndex = on ? 0 : -1;
+        minus.disabled = !on || state[key] <= minAmount;
+        minus.addEventListener("click", function () {
+          if (!on) {
+            return;
+          }
+          state[key] = Math.max(minAmount, (state[key] || minAmount) - 1);
+          paint();
+          if (opts.onChange) {
+            opts.onChange(Object.assign({}, state));
+          }
+        });
+        var val = document.createElement("strong");
+        val.textContent = on ? String(state[key]) : "·";
+        var plus = document.createElement("button");
+        plus.type = "button";
+        plus.setAttribute("aria-label", "Mehr");
+        plus.textContent = "+";
+        plus.tabIndex = on ? 0 : -1;
+        plus.disabled = !on || state[key] >= maxAmt;
+        plus.addEventListener("click", function () {
+          if (!on) {
+            return;
+          }
+          state[key] = Math.min(maxAmt, (state[key] || minAmount) + 1);
+          paint();
+          if (opts.onChange) {
+            opts.onChange(Object.assign({}, state));
+          }
+        });
+        step.appendChild(minus);
+        step.appendChild(val);
+        step.appendChild(plus);
+        row.appendChild(step);
         host.appendChild(row);
       });
     }
@@ -330,6 +356,7 @@ window.Nexus = window.Nexus || {};
   UI.resourceChip = resourceChip;
   UI.stallSideChips = stallSideChips;
   UI.kindLabel = kindLabel;
+  UI.categoryLabel = categoryLabel;
   UI.effectBits = effectBits;
   UI.fxRow = fxRow;
   UI.cardShellHtml = cardShellHtml;

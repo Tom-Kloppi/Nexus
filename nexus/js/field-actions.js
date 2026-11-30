@@ -16,12 +16,6 @@ window.Nexus = window.Nexus || {};
     misc: "Park, Lager, Bahnhof"
   };
 
-  var RES_LABEL = {
-    money: "Geld",
-    energy: "Energie",
-    bandwidth: "Daten"
-  };
-
   function zoneAtHit(state, hit) {
     if (!hit) {
       return null;
@@ -75,40 +69,22 @@ window.Nexus = window.Nexus || {};
     if (!tile) {
       return "";
     }
+    var name = tile.label || tile.shortLabel || "Dieses Feld";
     var parts = [];
-    if (tile.primary && tile.primaryBase) {
-      parts.push("+" + tile.primaryBase + " " + (RES_LABEL[tile.primary] || tile.primary));
+    if (tile.blurb) {
+      parts.push(tile.blurb);
+    } else {
+      parts.push(name + " setzt du auf eine freie Fläche an dein Netz.");
     }
-    if (tile.secondary && tile.secondaryBase) {
-      parts.push("+" + tile.secondaryBase + " " + (RES_LABEL[tile.secondary] || tile.secondary));
+    /* Nur Mechanik, die nicht schon als Kosten/Ertrag/Punkte-Dots sichtbar ist. */
+    if (tile.type === "residential") {
+      parts.push("Die Daten zählen erst mit eigenem Rechenzentrum.");
+    } else if (tile.adjacentResidentialBonus) {
+      parts.push("Neben Wohnen wird die Fabrik etwas produktiver.");
+    } else if (tile.enterpriseCurve) {
+      parts.push("Je länger es steht, desto mehr bringt es.");
     }
-    if (tile.upkeep) {
-      var up = [];
-      ["energy", "money", "bandwidth"].forEach(function (key) {
-        if (tile.upkeep[key]) {
-          up.push("−" + tile.upkeep[key] + " " + (RES_LABEL[key] || key));
-        }
-      });
-      if (up.length) {
-        parts.push("Laufende Kosten " + up.join(" "));
-      }
-    }
-    if (tile.karmaOnBuild) {
-      parts.push("Karma" + (tile.karmaOnBuild > 0 ? "+" : "") + tile.karmaOnBuild);
-    }
-    if (tile.adjacentResidentialBonus) {
-      parts.push("Bonus neben Wohnen");
-    }
-    if (tile.enterpriseCurve) {
-      parts.push("Reife-Kurve");
-    }
-    if (!tile.primary) {
-      parts.push("Kein Ressourcen-Ertrag");
-    }
-    if (tile.metrics && tile.metrics.length) {
-      parts.push("Metrik: " + tile.metrics.join(", "));
-    }
-    return parts.join(". ") || tile.label || "";
+    return parts.join(" ") || name;
   }
 
   function buildFx(state, zoneType, variant, cost) {
@@ -185,6 +161,7 @@ window.Nexus = window.Nexus || {};
       );
       action.hit = hit;
       action.tileId = tile.id;
+      action.metrics = (tile.metrics || []).slice();
       action.ownMetric = ownMetric;
       action.recommended = ownMetric;
       action.pointsPreview = previewPts;
@@ -300,19 +277,7 @@ window.Nexus = window.Nexus || {};
       }
       return actions;
     }
-    if (zone.type === "home") {
-      actions.push(
-        item(
-          "devices",
-          "Gerät",
-          true,
-          "",
-          "Cloud fällt bei Stromausfall aus. Lokal bleibt und gibt Sicherheit.",
-          null,
-          []
-        )
-      );
-    }
+    /* Geräte sitzen im Dock-Tab rechts — nicht mehr im Startfeld-Menü. */
     var up = Nexus.describeZoneUpgrade ? Nexus.describeZoneUpgrade(state, zone.id) : { allowed: false, reason: "" };
     var upFx = [];
     if (up.production && up.production.resource === "all") {

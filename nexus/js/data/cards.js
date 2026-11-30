@@ -1,6 +1,6 @@
 window.Nexus = window.Nexus || {};
 
-/* Legacy-Einstieg: Katalog lebt in stadtakten.js (Briefing/Mandat/Druckstück). */
+/* Legacy-Einstieg: Katalog lebt in stadtakten.js (Erlass/Auftrag/Skandal). */
 (function (Nexus) {
   if (Nexus.STADT_AKTEN && Nexus.STADT_AKTEN.length) {
     return;

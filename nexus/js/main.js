@@ -25,6 +25,10 @@ window.Nexus = window.Nexus || {};
     investorAwaitingResource: false,
     homeOpen: false,
     tradeOpen: false,
+    dockTab: "goals",
+    discardMode: false,
+    tipFocus: null,
+    tipOpen: false,
     boardView: localStorage.getItem("nexus-board-view") === "production" ? "production" : "board",
     tradePick: { partnerId: null, giveKey: "energy", giveAmount: 1, wantKey: "money", wantAmount: 1 },
     map: { scale: 1, tx: 0, ty: 0, dragging: false, panning: false, moved: false, lastX: 0, lastY: 0, startX: 0, startY: 0, pointerId: null, userAdjusted: false }
@@ -338,23 +342,18 @@ window.Nexus = window.Nexus || {};
 
   function notePlayerActivity() {
     clearIdleTipTimer();
-    var practice = Nexus.isPracticeWeek && Nexus.isPracticeWeek(state);
-    /* In der Übungswoche bleibt der Coach stehen; Idle-Banner nur in der Wertung. */
-    if (!practice && Nexus.clearTableHint) {
+    if (Nexus.clearTableHint) {
       Nexus.clearTableHint();
     }
     if (!state || state.screen !== "game") {
       return;
     }
-    if (tutorial.active || (ui && ui.flowLock) || practice) {
+    if (tutorial.active || (ui && ui.flowLock)) {
       return;
     }
     idleTimer = window.setTimeout(function () {
       idleTimer = null;
       if (!state || state.screen !== "game" || tutorial.active || (ui && ui.flowLock)) {
-        return;
-      }
-      if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state)) {
         return;
       }
       if (Nexus.showIdleSuggestion) {
@@ -378,6 +377,7 @@ window.Nexus = window.Nexus || {};
     if (state.turnPhase !== "build") {
       ui.expandSlot = null;
       ui.homeOpen = false;
+      ui.discardMode = false;
     }
     if (Nexus.isHotSeatShield(state) || state.turnPhase === "gameover") {
       ui.inspectedPlayerId = null;
@@ -385,6 +385,13 @@ window.Nexus = window.Nexus || {};
       ui.tradeOpen = false;
       ui.homeOpen = false;
       ui.inspectedDevice = null;
+      ui.discardMode = false;
+    }
+    if (
+      prev &&
+      prev.currentPlayerIndex !== state.currentPlayerIndex
+    ) {
+      ui.discardMode = false;
     }
     if (state.turnPhase !== "build") {
       ui.tradeOpen = false;
@@ -404,6 +411,9 @@ window.Nexus = window.Nexus || {};
     }
     toastNewLogs(prev, state);
     Nexus.render(state, ui);
+    if (typeof applyDockTab === "function") {
+      applyDockTab(ui.dockTab);
+    }
     if (Nexus.syncDockScrollHint) {
       Nexus.syncDockScrollHint();
     }
@@ -903,10 +913,17 @@ window.Nexus = window.Nexus || {};
       investorAwaitingResource: false,
       homeOpen: false,
       tradeOpen: false,
+      dockTab: "goals",
+      tipFocus: null,
+      tipOpen: false,
       boardView: ui.boardView === "production" ? "production" : "board",
       tradePick: { partnerId: null, giveKey: "energy", giveAmount: 1, wantKey: "money", wantAmount: 1 },
       map: { scale: 1, tx: 0, ty: 0, dragging: false, panning: false, moved: false, lastX: 0, lastY: 0, startX: 0, startY: 0, pointerId: null, userAdjusted: false }
     };
+    var tipPanel = document.getElementById("move-tip");
+    if (tipPanel) {
+      tipPanel.hidden = true;
+    }
     Nexus.closeModal(document.getElementById("setup-screen"));
     if (Nexus.Board3D) {
       Nexus.Board3D.setUserAdjusted(false);
@@ -946,27 +963,83 @@ window.Nexus = window.Nexus || {};
     Nexus.render(state, ui);
   });
 
-  function openStallMarketDock() {
+  function applyDockTab(tab) {
     var dock = document.getElementById("dock");
+    var panels = document.getElementById("dock-panels");
+    var tabs = ["goals", "devices", "market"];
     if (!dock) {
       return;
     }
-    dock.classList.remove("is-tab-goals", "is-tab-field", "is-tab-city", "is-tab-market");
-    dock.classList.add("is-tab-market");
-    var panel = document.getElementById("stall-panel");
-    if (panel && panel.scrollIntoView) {
-      panel.scrollIntoView({ block: "nearest" });
+    if (!tab || tabs.indexOf(tab) < 0) {
+      ui.dockTab = null;
+      dock.classList.remove("is-open");
+      dock.removeAttribute("data-dock-tab");
+      if (panels) {
+        panels.hidden = true;
+      }
+    } else {
+      ui.dockTab = tab;
+      dock.classList.add("is-open");
+      dock.setAttribute("data-dock-tab", tab);
+      if (panels) {
+        panels.hidden = false;
+      }
+    }
+    tabs.forEach(function (key) {
+      var panel = document.querySelector('[data-dock-panel="' + key + '"]');
+      if (panel) {
+        panel.hidden = ui.dockTab !== key;
+      }
+      var btn = document.querySelector('.dock-tab[data-dock-tab="' + key + '"]');
+      if (btn) {
+        var on = ui.dockTab === key;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    });
+    var toggle = document.getElementById("btn-dock-toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", ui.dockTab ? "true" : "false");
+    }
+    document.body.classList.toggle("is-dock-expanded", !!ui.dockTab);
+    if (document.getElementById("app")) {
+      document.getElementById("app").classList.toggle("is-dock-expanded", !!ui.dockTab);
     }
   }
 
-  document.getElementById("btn-trade").addEventListener("click", function () {
-    if (state.turnPhase !== "build") {
-      return;
+  function setDockTab(tab) {
+    if (ui.dockTab === tab) {
+      applyDockTab(null);
+    } else {
+      applyDockTab(tab);
     }
-    ui.tradeOpen = false;
-    ui.inspectedPlayerId = null;
-    openStallMarketDock();
-    Nexus.render(state, ui);
+    if (Nexus.syncDockScrollHint) {
+      Nexus.syncDockScrollHint();
+    }
+  }
+
+  function openStallMarketDock() {
+    applyDockTab("market");
+  }
+
+  document.querySelectorAll(".dock-tab[data-dock-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var tab = btn.getAttribute("data-dock-tab");
+      if (tab === "market" && state.turnPhase !== "build") {
+        return;
+      }
+      if (tab === "devices" && (Nexus.isHotSeatShield(state) || state.turnPhase === "gameover")) {
+        return;
+      }
+      ui.tradeOpen = false;
+      ui.inspectedPlayerId = null;
+      if (tab === "devices") {
+        ui.homeOpen = false;
+        ui.inspectedDevice = ui.inspectedDevice || "thermo";
+      }
+      setDockTab(tab);
+      Nexus.render(state, ui);
+    });
   });
 
 
@@ -1001,13 +1074,6 @@ window.Nexus = window.Nexus || {};
 document.getElementById("btn-end-round").addEventListener("click", function () {
     if (!Nexus.canEndTurn(state)) {
       triggerControlShake(document.getElementById("btn-end-round"));
-      if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state) && Nexus.currentCoachBeat) {
-        var beat = Nexus.currentCoachBeat(state);
-        if (beat && beat.id !== "end_turn") {
-          Nexus.pushToast(beat.title + ": " + beat.body);
-          return;
-        }
-      }
       Nexus.pushToast("Lege zuerst dein kostenloses Nachbarfeld. Tippe ein leeres Feld neben deinem Start.");
       return;
     }
@@ -1369,7 +1435,8 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       }
       ui.inspectedDevice = buildId;
       ui.inspectedZoneId = null;
-      ui.homeOpen = true;
+      ui.homeOpen = false;
+      applyDockTab("devices");
       var built = Nexus.buildDevice(state, buildId, buildMode);
       if (built === state) {
         Nexus.pushToast("Das Gerät geht gerade nicht.");
@@ -1386,7 +1453,8 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
     var id = room.getAttribute("data-device");
     ui.inspectedDevice = id;
     ui.inspectedZoneId = null;
-    ui.homeOpen = true;
+    ui.homeOpen = false;
+    applyDockTab("devices");
     Nexus.render(state, ui);
   });
 
@@ -1479,20 +1547,7 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       closeHomeModal();
     }
   });
-  var devicesBtn = document.getElementById("btn-devices");
-  if (devicesBtn) {
-    devicesBtn.addEventListener("click", function () {
-      if (Nexus.isHotSeatShield(state) || state.turnPhase === "gameover") {
-        return;
-      }
-      ui.homeOpen = true;
-      ui.inspectedDevice = ui.inspectedDevice || "thermo";
-      if (Nexus.noteCoachUi && Nexus.isPracticeWeek && Nexus.isPracticeWeek(state)) {
-        state = Nexus.noteCoachUi(state, "devices");
-      }
-      Nexus.render(state, ui);
-    });
-  }
+  /* Geräte-Tab sitzt in .dock-tabs — Handler oben. */
 
   document.getElementById("btn-restart").addEventListener("click", function () {
     clearHarvestTimer();
@@ -1621,16 +1676,22 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
         setBoardQuality(qualityBtn.getAttribute("data-board-quality"));
         return;
       }
-      var biomeBtn = event.target.closest("[data-biome]");
-      if (biomeBtn) {
-        setBiome(biomeBtn.getAttribute("data-biome"));
-        return;
-      }
       var btn = event.target.closest("[data-ui-scale]");
       if (!btn) {
         return;
       }
       setUiScale(btn.getAttribute("data-ui-scale"));
+    });
+  });
+
+  /* Boden-Swatches liegen in .js-biome, nicht in .scale-presets. */
+  Array.prototype.forEach.call(document.querySelectorAll(".js-biome"), function (swatches) {
+    swatches.addEventListener("click", function (event) {
+      var biomeBtn = event.target.closest("[data-biome]");
+      if (!biomeBtn) {
+        return;
+      }
+      setBiome(biomeBtn.getAttribute("data-biome"));
     });
   });
 
@@ -1653,25 +1714,19 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
   }
 
   function setDockOpen(open) {
-    var dock = document.getElementById("dock");
-    var toggle = document.getElementById("btn-dock-toggle");
-    if (!dock) {
-      return;
-    }
-    dock.classList.toggle("is-open", !!open);
-    if (toggle) {
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      var label = toggle.querySelector(".dock-handle-label");
-      if (label) {
-        label.textContent = open ? "Ziele" : "Ziele";
-      }
+    if (open) {
+      applyDockTab(ui.dockTab || "goals");
+    } else {
+      applyDockTab(null);
     }
   }
 
-  document.getElementById("btn-dock-toggle").addEventListener("click", function () {
-    var dock = document.getElementById("dock");
-    setDockOpen(!dock.classList.contains("is-open"));
-  });
+  if (document.getElementById("btn-dock-toggle")) {
+    document.getElementById("btn-dock-toggle").addEventListener("click", function () {
+      setDockOpen(true);
+    });
+  }
+  applyDockTab(ui.dockTab || "goals");
 
   document.getElementById("btn-board-view").addEventListener("click", function () {
     ui.boardView = ui.boardView === "production" ? "board" : "production";
@@ -2024,7 +2079,8 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
 
   function tryRevealLiveChrome(step) {
     var changed = false;
-    if (step.dock && isDockSheet() && !document.body.classList.contains("dock-open")) {
+    var dockEl = document.getElementById("dock");
+    if (step.dock && isDockSheet() && dockEl && !dockEl.classList.contains("is-open")) {
       setDockOpen(true);
       changed = true;
     }
@@ -2169,31 +2225,74 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
     showTutorialStep();
   }
 
-  function startInGameHelp() {
+  function hideMoveTip() {
+    var panel = document.getElementById("move-tip");
+    if (panel) {
+      panel.hidden = true;
+    }
+    ui.tipOpen = false;
+    ui.tipFocus = null;
+    if (state && state.screen === "game") {
+      Nexus.render(state, ui);
+    }
+  }
+
+  function showMoveTip() {
     if (tutorial.active) {
       return;
     }
     if (state.screen !== "game") {
-      startTutorial();
+      Nexus.pushToast("Tipp erst im Spiel.");
       return;
     }
-    if (Nexus.isHotSeatShield(state)) {
-      Nexus.pushToast("Hilfe erst nach der Übergabe.");
+    if (ui.tipOpen) {
+      hideMoveTip();
+      return;
+    }
+    if (!Nexus.Tip || !Nexus.Tip.advise) {
+      Nexus.pushToast("Tipp nicht geladen.");
       return;
     }
     closeSettingsPanels(null);
-    tutorial.active = true;
-    tutorial.mode = "live";
-    tutorial.index = firstPlayableTutorialIndex();
-    tutorial.practiceBase = null;
-    tutorial.practiceKey = "";
-    tutorial.tocOpen = true;
-    tutorial.pick = false;
-    tutorial.resumeState = null;
-    tutorial.resumeUi = null;
-    ui.tutorialRedact = false;
-    showTutorialStep();
+    var advice = Nexus.Tip.advise(state);
+    var panel = document.getElementById("move-tip");
+    var titleEl = document.getElementById("move-tip-title");
+    var bodyEl = document.getElementById("move-tip-body");
+    var altsEl = document.getElementById("move-tip-alts");
+    if (!panel || !titleEl || !bodyEl) {
+      return;
+    }
+    titleEl.textContent = advice.title || "Tipp";
+    bodyEl.textContent = advice.body || "";
+    if (altsEl) {
+      var seen = {};
+      var altLines = [];
+      (advice.alternatives || []).forEach(function (alt, idx) {
+        if (!idx || !alt || !alt.title || seen[alt.title]) {
+          return;
+        }
+        seen[alt.title] = true;
+        altLines.push("<li>" + alt.title + "</li>");
+      });
+      if (altLines.length) {
+        altsEl.hidden = false;
+        altsEl.innerHTML = altLines.join("");
+      } else {
+        altsEl.hidden = true;
+        altsEl.innerHTML = "";
+      }
+    }
+    panel.hidden = false;
+    ui.tipOpen = true;
+    ui.tipFocus = advice.focus || null;
+    if (advice.kind === "upgrade" && advice.payload && advice.payload.zoneId) {
+      ui.inspectedZoneId = advice.payload.zoneId;
+    }
+    Nexus.render(state, ui);
   }
+
+  Nexus.hideMoveTip = hideMoveTip;
+  Nexus.showMoveTip = showMoveTip;
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "?" && !(event.key === "/" && event.shiftKey)) {
@@ -2203,7 +2302,7 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
       return;
     }
     event.preventDefault();
-    startInGameHelp();
+    showMoveTip();
   });
 
   function exitTutorial() {
@@ -2342,7 +2441,11 @@ document.getElementById("btn-end-round").addEventListener("click", function () {
   );
 
   document.getElementById("btn-tutorial").addEventListener("click", startTutorial);
-  document.getElementById("btn-help").addEventListener("click", startInGameHelp);
+  document.getElementById("btn-help").addEventListener("click", showMoveTip);
+  var moveTipClose = document.getElementById("btn-move-tip-close");
+  if (moveTipClose) {
+    moveTipClose.addEventListener("click", hideMoveTip);
+  }
 
   function openGoalHelp() {
     var shell = document.getElementById("goal-help-modal");

@@ -22,23 +22,78 @@ window.Nexus = window.Nexus || {};
   var ZONE_SLIM = 4.05;
   var ZONE_RES0 = 4.25; /* +5 % unerweitertes Wohnhaus */
   var ZONE_DC = 4.25; /* +5 % Rechenzentrum */
-  var ZONE_NUKE_HALL = 5.35; /* +5 % ggü. 5.1 */
-  var ZONE_NUKE_STACK = 1.73; /* +5 % Basis-Schornstein */
-  var ZONE_NUKE_PAIR = 3.4; /* Lvl-2-Doppelkühltürme ~2× */
+  var ZONE_NUKE_HALL = 7.25; /* Atom-Halle größer */
+  var ZONE_NUKE_STACK = 2.45; /* Kühltürme größer */
+  var ZONE_WATER = 2.65; /* Water-Tower hinter der Halle */
   var ZONE_COMMERCE = 6.4;
   var ZONE_COMMERCE_UP = 6.55; /* Fabrik/Unternehmen Ausbau — nicht ZONE_KEEP */
+  var ZONE_COAL0 = 5.15; /* Kohle L0 kleiner */
+  var ZONE_FACTORY0 = 5.25; /* Fabrik L0 kleiner */
+  var ZONE_FACTORY_UP = 7.45; /* Fabrik L1 größer */
+  var ZONE_SMALL0 = 4.85; /* Kleinunternehmen L0 kleiner */
+  var ZONE_SMALL_UP = 7.65; /* Kleinunternehmen L1 größer */
+  var ZONE_CONTAINER = 2.35; /* Lager-Container */
+  var ZONE_CONTAINER_Y = 0.93; /* Stack auf gemessene Containerhöhe (~0.935) */
+  /*
+   * track-rail nativ ~0.7×1 (Fahrtrichtung Z). Foot = max(xz) ≈ Länge.
+   * track-segment ist 1×0.2 (breit/kurz) — ungeeignet zum Aneinanderreihen.
+   */
+  var ZONE_TRACK = 1.05; /* kleiner: Spurweite näher an Waggons */
+  var ZONE_LOCO = 1.7;
+  var ZONE_CARRIAGE = 1.5;
+  var ZONE_TAXI0 = 4.6; /* E-Taxi L0 ~70 % */
+  var ZONE_TAXI1 = 5.3; /* E-Taxi L1 ~70 % von KEEP */
   var FILLER_FOOT = 5.4;
   var PROP_FOOT = 0.72;
   var HEX_FIT = 0.94;
+  var WIND_YAW = -Math.PI / 2;
+  var TRACK_YAW = 0; /* Fahrtrichtung Z, Spuren auf X */
+
+  function trackRun(x, zStart, count, step) {
+    var out = [];
+    var i;
+    for (i = 0; i < count; i++) {
+      out.push({
+        path: "train/track-rail.glb",
+        x: x,
+        z: zStart + i * step,
+        yaw: TRACK_YAW,
+        doorYaw: TRACK_YAW,
+        foot: ZONE_TRACK
+      });
+    }
+    return out;
+  }
+
+  function trainOnLane(x, locoPath, carA, carB) {
+    return [
+      { path: locoPath, x: x, z: -2.15, yaw: TRACK_YAW, doorYaw: TRACK_YAW, foot: ZONE_LOCO },
+      { path: carA, x: x, z: 0.05, yaw: TRACK_YAW, doorYaw: TRACK_YAW, foot: ZONE_CARRIAGE },
+      { path: carB, x: x, z: 2.2, yaw: TRACK_YAW, doorYaw: TRACK_YAW, foot: ZONE_CARRIAGE }
+    ];
+  }
 
   /*
-   * Zone → Basis / Upgrade (eine Stufe).
-   * Atom: Halle + Chimney Large/Medium (Industrial) + Tank — kein Water-Tower.
-   * doorYaw: Feinkorrektur, wenn facingYaw vom Board kommt (Türen zum Spieler).
+   * Katalog nach tileId|level (0/1). doorYaw: Feinkorrektur bei facingYaw.
+   * Extras: { path, x, y, z, yaw, foot }.
    */
   var CATALOG = {
     "home|0": { path: "commercial/building-skyscraper-e.glb", yaw: 0.15, doorYaw: 0, foot: ZONE_SLIM },
-    "home|1": { path: "commercial/building-f.glb", yaw: 0, doorYaw: 0, foot: ZONE_KEEP },
+    /* Ausbau: gleiches Gebäude + Bäume drum herum (kein Mesh-Tausch). */
+    "home|1": {
+      path: "commercial/building-skyscraper-e.glb",
+      yaw: 0.15,
+      doorYaw: 0,
+      foot: ZONE_SLIM,
+      extras: [
+        { path: "suburban/tree-large.glb", x: -3.2, z: 2.4, yaw: 0.4, foot: 1.1 },
+        { path: "suburban/tree-small.glb", x: 3.4, z: 2.1, yaw: -0.6, foot: 0.85 },
+        { path: "suburban/tree-large.glb", x: 2.8, z: -3.0, yaw: 1.1, foot: 1.1 },
+        { path: "suburban/tree-small.glb", x: -3.0, z: -2.6, yaw: 0.2, foot: 0.85 }
+      ]
+    },
+    "data-residential|0": { path: "commercial/building-l.glb", yaw: Math.PI / 6, doorYaw: 0, foot: ZONE_RES0 },
+    "data-residential|1": { path: "commercial/building-j.glb", yaw: Math.PI / 6, doorYaw: 0, foot: ZONE_KEEP },
     "residential|0": { path: "commercial/building-l.glb", yaw: Math.PI / 6, doorYaw: 0, foot: ZONE_RES0 },
     "residential|1": { path: "commercial/building-j.glb", yaw: Math.PI / 6, doorYaw: 0, foot: ZONE_KEEP },
     "energy-solar|0": { path: "industrial/solar-panel-portrait-group.glb", yaw: 0.15, doorYaw: 0, foot: ZONE_SOLAR },
@@ -51,113 +106,227 @@ window.Nexus = window.Nexus || {};
       z: 0,
       extras: [{ path: "industrial/solar-panel-portrait-group.glb", x: 2.55, z: 0, yaw: 0.15 }]
     },
-    /* Kenney Industrial 2.0 Windmill — L0 niedrig, L1 Doppel-Turbinen. */
     "energy-wind|0": {
       path: "industrial/windmill-low.glb",
-      yaw: 0.2,
-      doorYaw: 0,
+      yaw: WIND_YAW,
+      doorYaw: WIND_YAW,
       foot: 2.35
     },
     "energy-wind|1": {
       path: "industrial/windmill.glb",
-      yaw: 0.15,
-      doorYaw: 0,
+      yaw: WIND_YAW,
+      doorYaw: WIND_YAW,
       foot: 2.55,
       x: -2.1,
       z: 0.4,
-      extras: [{ path: "industrial/windmill.glb", x: 2.2, z: -0.35, yaw: -0.25, foot: 2.55 }]
+      extras: [
+        {
+          path: "industrial/windmill.glb",
+          x: 2.2,
+          z: -0.35,
+          yaw: WIND_YAW - 0.12,
+          doorYaw: WIND_YAW - 0.12,
+          foot: 2.55
+        }
+      ]
     },
-    "energy-transformer|0": { path: "industrial/building-e.glb", yaw: -0.35, doorYaw: 0, foot: ZONE_TRAFO0 },
-    "energy-transformer|1": { path: "industrial/building-c.glb", yaw: -0.35, doorYaw: 0, foot: ZONE_KEEP },
+    "energy-coal|0": { path: "industrial/building-n.glb", yaw: -0.2, doorYaw: 0, foot: ZONE_COAL0 },
+    "energy-coal|1": { path: "industrial/building-m.glb", yaw: -0.15, doorYaw: 0, foot: ZONE_COMMERCE_UP },
     "energy-nuclear|0": {
-      path: "industrial/building-e.glb",
+      path: "industrial/building-r.glb",
       yaw: -0.2,
       doorYaw: 0,
       foot: ZONE_NUKE_HALL,
-      x: 1.1,
-      z: 0.6,
-      extras: [
-        { path: "industrial/chimney-large.glb", x: -2.5, z: -1.4, yaw: 0.05, foot: ZONE_NUKE_STACK },
-        { path: "industrial/chimney-medium.glb", x: -1.15, z: -2.15, yaw: -0.08, foot: ZONE_NUKE_STACK * 0.92 },
-        { path: "industrial/detail-tank.glb", x: 2.55, z: -1.7, yaw: 0.4, foot: 1.42 }
-      ]
+      x: 1.55,
+      z: 0.55,
+      extras: [{ path: "industrial/chimney-large.glb", x: -3.45, z: -1.0, yaw: 0.05, foot: ZONE_NUKE_STACK }]
     },
     "energy-nuclear|1": {
-      path: "industrial/building-c.glb",
+      path: "industrial/building-r.glb",
       yaw: -0.15,
       doorYaw: 0,
-      foot: ZONE_NUKE_HALL * 1.05,
-      x: 1.15,
-      z: 0.7,
+      foot: ZONE_NUKE_HALL,
+      x: 1.6,
+      z: 0.6,
       extras: [
-        { path: "industrial/chimney-large.glb", x: -3.15, z: -1.85, yaw: 0.05, foot: ZONE_NUKE_PAIR },
-        { path: "industrial/chimney-large.glb", x: -1.35, z: -2.95, yaw: -0.05, foot: ZONE_NUKE_PAIR },
-        { path: "industrial/detail-tank-large.glb", x: 2.75, z: -1.55, yaw: 0.35, foot: 1.62 },
-        { path: "industrial/chimney-small.glb", x: 2.55, z: 1.95, yaw: 0.2, foot: 1.0 }
+        { path: "industrial/chimney-large.glb", x: -3.6, z: -0.45, yaw: 0.05, foot: ZONE_NUKE_STACK },
+        { path: "industrial/chimney-large.glb", x: -3.6, z: -2.5, yaw: -0.05, foot: ZONE_NUKE_STACK },
+        { path: "industrial/water-tower.glb", x: 1.6, z: -3.0, yaw: 0.25, foot: ZONE_WATER }
       ]
     },
-    /* Offen/Zu: Assets getauscht — Vibe passt andersrum besser. */
-    "datacenter|0": { path: "commercial/building-skyscraper-c.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
-    "datacenter|1": { path: "commercial/building-skyscraper-d.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
+    "data-server|0": { path: "commercial/building-skyscraper-a.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
+    "data-server|1": { path: "commercial/building-skyscraper-b.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
     "datacenter-secure|0": { path: "commercial/building-skyscraper-a.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
     "datacenter-secure|1": { path: "commercial/building-skyscraper-b.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
-    "commerce-factory|0": { path: "industrial/building-f.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_COMMERCE },
-    "commerce-factory|1": { path: "industrial/building-d.glb", yaw: 0.15, doorYaw: 0, foot: ZONE_COMMERCE_UP },
-    "commerce-enterprise|0": { path: "commercial/building-g.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_COMMERCE * 0.92 },
-    "commerce-enterprise|1": { path: "commercial/building-a.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_COMMERCE_UP },
-    /* E-Taxi-Station: bisheriges Depot-/Busbahnhof-Modell. */
-    "traffic-taxi|0": { path: "industrial/building-a.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_BUILD },
-    "traffic-taxi|1": { path: "industrial/building-p.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_KEEP },
+    "data-admin|0": { path: "commercial/building-skyscraper-c.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
+    "data-admin|1": { path: "commercial/building-skyscraper-d.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
+    "datacenter|0": { path: "commercial/building-skyscraper-c.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
+    "datacenter|1": { path: "commercial/building-skyscraper-d.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_DC },
+    "commerce-factory|0": { path: "industrial/building-k.glb", yaw: 0.2, doorYaw: 0, foot: ZONE_FACTORY0 },
+    "commerce-factory|1": { path: "industrial/building-g.glb", yaw: 0.15, doorYaw: 0, foot: ZONE_FACTORY_UP },
+    "commerce-small|0": { path: "commercial/building-c.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_SMALL0 },
+    "commerce-small|1": { path: "commercial/building-e.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_SMALL_UP },
+    "commerce-large|0": { path: "commercial/building-f.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_COMMERCE },
+    "commerce-large|1": { path: "commercial/building-m.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_COMMERCE_UP },
+    "data-taxi|0": { path: "industrial/building-o.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_TAXI0 },
+    "data-taxi|1": { path: "industrial/building-q.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_TAXI1 },
+    "traffic-taxi|0": { path: "industrial/building-o.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_TAXI0 },
+    "traffic-taxi|1": { path: "industrial/building-q.glb", yaw: 0.1, doorYaw: 0, foot: ZONE_TAXI1 },
+    "misc-yard|0": { path: "industrial/building-s.glb", yaw: 0.05, doorYaw: 0, foot: ZONE_KEEP },
+    /* Ausbau: Gebäude mittig; 9 Container an 3 Positionen (je 2 unten + 1 oben). */
+    "misc-yard|1": {
+      path: "industrial/building-s.glb",
+      yaw: 0.05,
+      doorYaw: 0,
+      foot: ZONE_KEEP,
+      extras: [
+        /* vorne */
+        { path: "industrial/shipping-container-a.glb", x: -1.1, z: 3.3, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-b.glb", x: 1.1, z: 3.3, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-c.glb", x: 0, z: 3.3, y: ZONE_CONTAINER_Y, yaw: 0.05, foot: ZONE_CONTAINER },
+        /* links */
+        { path: "industrial/shipping-container-b.glb", x: -3.25, z: -1.1, yaw: 1.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-c.glb", x: -3.25, z: 1.1, yaw: 1.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-a.glb", x: -3.25, z: 0, y: ZONE_CONTAINER_Y, yaw: 1.05, foot: ZONE_CONTAINER },
+        /* hinten */
+        { path: "industrial/shipping-container-c.glb", x: -1.1, z: -3.25, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-a.glb", x: 1.1, z: -3.25, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-b.glb", x: 0, z: -3.25, y: ZONE_CONTAINER_Y, yaw: 0.05, foot: ZONE_CONTAINER }
+      ]
+    },
     "traffic-garage|0": { path: "industrial/building-s.glb", yaw: 0.05, doorYaw: 0, foot: ZONE_KEEP },
-    /* Ausbau: zweites Gebäude hinter dem ersten, 180° gedreht. */
     "traffic-garage|1": {
       path: "industrial/building-s.glb",
       yaw: 0.05,
       doorYaw: 0,
       foot: ZONE_KEEP,
-      x: 0,
-      z: 1.2,
-      extras: [{ path: "industrial/building-s.glb", x: 0, z: -1.2, yaw: 0.05 + Math.PI }]
-    },
-    "workshop|0": {
-      path: "industrial/building-i.glb",
-      yaw: 0.2,
-      doorYaw: 0,
-      foot: ZONE_COMMERCE,
       extras: [
-        { path: "graveyard/brick-wall.glb", x: -3.1, z: 0.2, yaw: 0.15, foot: 2.4 },
-        { path: "graveyard/stone-wall.glb", x: 0.8, z: -3.0, yaw: 1.2, foot: 2.2 },
-        { path: "car/cone.glb", x: 2.6, z: 2.2, yaw: 0.2, foot: 0.55 },
-        { path: "car/box.glb", x: 2.0, z: 1.3, yaw: 0.4, foot: 0.7 },
-        { path: "car/debris-tire.glb", x: 1.2, z: 2.4, yaw: -0.5, foot: 0.85 },
-        { path: "car/debris-bumper.glb", x: 2.8, z: 0.6, yaw: 0.9, foot: 0.9 }
+        { path: "industrial/shipping-container-a.glb", x: -1.1, z: 3.3, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-b.glb", x: 1.1, z: 3.3, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-c.glb", x: 0, z: 3.3, y: ZONE_CONTAINER_Y, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-b.glb", x: -3.25, z: -1.1, yaw: 1.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-c.glb", x: -3.25, z: 1.1, yaw: 1.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-a.glb", x: -3.25, z: 0, y: ZONE_CONTAINER_Y, yaw: 1.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-c.glb", x: -1.1, z: -3.25, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-a.glb", x: 1.1, z: -3.25, yaw: 0.05, foot: ZONE_CONTAINER },
+        { path: "industrial/shipping-container-b.glb", x: 0, z: -3.25, y: ZONE_CONTAINER_Y, yaw: 0.05, foot: ZONE_CONTAINER }
       ]
     },
-    "workshop|1": {
-      path: "industrial/building-o.glb",
-      yaw: 0.15,
+    /* Recycling: nur Hof-Props, kein Gebäude. */
+    "commerce-recycle|0": {
+      path: "graveyard/brick-wall.glb",
+      yaw: 0.1,
       doorYaw: 0,
-      foot: ZONE_KEEP,
+      foot: 2.6,
+      x: -2.8,
+      z: 0.2,
       extras: [
-        { path: "graveyard/brick-wall-end.glb", x: -3.2, z: -0.4, yaw: 0.1, foot: 2.5 },
-        { path: "graveyard/pillar-square.glb", x: 3.0, z: -2.4, yaw: 0, foot: 1.1 },
-        { path: "car/cone-flat.glb", x: 2.4, z: 2.0, yaw: 0.3, foot: 0.55 },
-        { path: "car/box.glb", x: 1.8, z: 1.5, yaw: -0.3, foot: 0.7 },
-        { path: "car/debris-door.glb", x: 2.6, z: 0.8, yaw: 0.7, foot: 0.95 },
-        { path: "car/wheel-default.glb", x: 1.1, z: 2.5, yaw: 0.2, foot: 0.75 }
+        { path: "graveyard/stone-wall.glb", x: 0.6, z: -2.9, yaw: 1.2, foot: 2.4 },
+        { path: "graveyard/pillar-square.glb", x: -2.6, z: -2.5, yaw: 0, foot: 1.05 },
+        { path: "graveyard/pillar-small.glb", x: 2.7, z: -2.4, yaw: 0.2, foot: 0.85 },
+        { path: "car/cone.glb", x: 2.4, z: 2.1, yaw: 0.2, foot: 0.55 },
+        { path: "car/box.glb", x: 1.7, z: 1.2, yaw: 0.4, foot: 0.7 },
+        { path: "car/debris-tire.glb", x: 0.9, z: 2.3, yaw: -0.5, foot: 0.85 },
+        { path: "car/debris-bumper.glb", x: 2.6, z: 0.5, yaw: 0.9, foot: 0.9 }
       ]
     },
-    "park|0": { path: "suburban/tree-large.glb", yaw: 0, doorYaw: 0, foot: 2.4, x: -1.6, z: 0.8, extras: [
-      { path: "suburban/tree-small.glb", x: 1.8, z: -1.0, yaw: 0.5 },
-      { path: "suburban/tree-large.glb", x: 0.4, z: 2.0, yaw: -0.3 },
-      { path: "suburban/tree-small.glb", x: -2.0, z: -1.6, yaw: 1.1 }
-    ] },
-    "park|1": { path: "suburban/tree-large.glb", yaw: 0, doorYaw: 0, foot: 2.6, x: -1.8, z: 0.6, extras: [
-      { path: "suburban/tree-large.glb", x: 1.9, z: -0.8, yaw: 0.4 },
-      { path: "suburban/tree-small.glb", x: 0.2, z: 2.2, yaw: -0.5 },
-      { path: "suburban/tree-small.glb", x: -0.6, z: -2.0, yaw: 0.9 }
-    ] }
+    "commerce-recycle|1": {
+      path: "graveyard/brick-wall.glb",
+      yaw: 0.08,
+      doorYaw: 0,
+      foot: 2.7,
+      x: -3.0,
+      z: 0.3,
+      extras: [
+        { path: "graveyard/brick-wall-end.glb", x: -2.9, z: -2.3, yaw: 0.2, foot: 2.4 },
+        { path: "graveyard/stone-wall.glb", x: 0.8, z: -3.05, yaw: 1.15, foot: 2.5 },
+        { path: "graveyard/stone-wall-column.glb", x: 2.95, z: -2.15, yaw: 0.3, foot: 1.25 },
+        { path: "graveyard/pillar-square.glb", x: 2.85, z: 2.35, yaw: 0, foot: 1.15 },
+        { path: "graveyard/iron-fence.glb", x: 0.2, z: 3.0, yaw: 0.05, foot: 2.1 },
+        { path: "car/cone.glb", x: 2.35, z: 1.9, yaw: 0.3, foot: 0.55 },
+        { path: "car/cone-flat.glb", x: 1.5, z: 2.45, yaw: -0.2, foot: 0.55 },
+        { path: "car/box.glb", x: 2.0, z: 1.0, yaw: 0.5, foot: 0.7 },
+        { path: "car/box.glb", x: 1.1, z: 0.35, yaw: -0.4, foot: 0.7 },
+        { path: "car/debris-tire.glb", x: 0.7, z: 2.2, yaw: -0.5, foot: 0.85 },
+        { path: "car/debris-door.glb", x: 2.55, z: 0.15, yaw: 0.8, foot: 0.95 },
+        { path: "car/debris-bumper.glb", x: 2.25, z: -0.7, yaw: 1.1, foot: 0.9 },
+        { path: "car/wheel-default.glb", x: 0.25, z: 1.55, yaw: 0.3, foot: 0.75 }
+      ]
+    },
+    "workshop|0": null,
+    "workshop|1": null,
+    /* Bahnhof: Platzhalter — wird unten aus trackRun/trainOnLane gebaut. */
+    "misc-station|0": null,
+    "misc-station|1": null,
+    "misc-park|0": {
+      path: "suburban/tree-large.glb",
+      yaw: 0,
+      doorYaw: 0,
+      foot: 2.2,
+      x: -1.5,
+      z: 0.9,
+      extras: [
+        { path: "suburban/tree-small.glb", x: 1.7, z: -1.0, yaw: 0.5, foot: 1.0 },
+        { path: "suburban/tree-large.glb", x: 0.3, z: 2.0, yaw: -0.3, foot: 2.2 }
+      ]
+    },
+    "misc-park|1": {
+      path: "suburban/tree-large.glb",
+      yaw: 0,
+      doorYaw: 0,
+      foot: 2.3,
+      x: -1.8,
+      z: 0.6,
+      extras: [
+        { path: "suburban/tree-large.glb", x: 1.9, z: -0.8, yaw: 0.4, foot: 2.3 },
+        { path: "suburban/tree-small.glb", x: 0.2, z: 2.2, yaw: -0.5, foot: 1.0 },
+        { path: "suburban/tree-small.glb", x: -0.6, z: -2.0, yaw: 0.9, foot: 1.0 },
+        { path: "suburban/tree-large.glb", x: 2.2, z: 1.6, yaw: 0.2, foot: 2.2 },
+        { path: "suburban/tree-small.glb", x: -2.4, z: -0.4, yaw: -0.7, foot: 1.0 }
+      ]
+    },
+    "park|0": null,
+    "park|1": null
   };
+  CATALOG["workshop|0"] = CATALOG["commerce-recycle|0"];
+  CATALOG["workshop|1"] = CATALOG["commerce-recycle|1"];
+  CATALOG["park|0"] = CATALOG["misc-park|0"];
+  CATALOG["park|1"] = CATALOG["misc-park|1"];
+
+  function buildStationEntry(laneGap) {
+    var lanes = [-laneGap, 0, laneGap];
+    /* Leichte Überlappung: fitted Länge ≈ ZONE_TRACK * HEX_FIT. */
+    var step = ZONE_TRACK * HEX_FIT * 0.97;
+    var z0 = -3.4;
+    var segs = 10;
+    var extras = [];
+    var li;
+    for (li = 0; li < lanes.length; li++) {
+      extras = extras.concat(trackRun(lanes[li], z0, segs, step));
+    }
+    extras = extras.concat(
+      trainOnLane(lanes[0], "train/train-locomotive-a.glb", "train/train-carriage-box.glb", "train/train-carriage-wood.glb"),
+      trainOnLane(lanes[1], "train/train-diesel-a.glb", "train/train-carriage-flatbed.glb", "train/train-carriage-tank.glb"),
+      trainOnLane(
+        lanes[2],
+        "train/train-electric-city-a.glb",
+        "train/train-carriage-container-blue.glb",
+        "train/train-carriage-container-red.glb"
+      )
+    );
+    var head = extras[0];
+    return {
+      path: head.path,
+      yaw: head.yaw,
+      doorYaw: head.doorYaw,
+      foot: head.foot,
+      x: head.x,
+      z: head.z,
+      extras: extras.slice(1)
+    };
+  }
+  CATALOG["misc-station|0"] = buildStationEntry(2.85);
+  CATALOG["misc-station|1"] = buildStationEntry(3.15);
 
   /* Unowned Tiles: alle Suburban-Häuser a–f, einheitlich auf FILLER_FOOT. */
   var FILLERS = [
@@ -246,26 +415,47 @@ window.Nexus = window.Nexus || {};
       return null;
     }
     var lv = visualLevel(level);
+    /* Primär: tileId|level (Kohle ≠ Atom, Commerce-Varianten, Bahnhof ≠ Taxi). */
+    var tid = zone.tileId || null;
+    if (tid) {
+      var byTile = tid + "|" + lv;
+      if (CATALOG[byTile]) {
+        return byTile;
+      }
+    }
     if (zone.type === "energy") {
       var variant =
-        zone.variant === "transformer" || zone.variant === "coal"
-          ? "transformer"
+        zone.variant === "coal"
+          ? "coal"
           : zone.variant === "nuclear"
             ? "nuclear"
             : zone.variant === "wind"
               ? "wind"
-              : "solar";
-      return "energy-" + variant + "|" + lv;
+              : zone.variant === "transformer"
+                ? "coal"
+                : "solar";
+      var eKey = "energy-" + variant + "|" + lv;
+      if (CATALOG[eKey]) {
+        return eKey;
+      }
     }
     if (zone.type === "datacenter") {
       if (zone.variant === "secure") {
-        return "datacenter-secure|" + lv;
+        return "data-server|" + lv;
       }
-      return "datacenter|" + lv;
+      return "data-admin|" + lv;
     }
     if (zone.type === "commerce") {
-      var cVar = zone.variant === "enterprise" ? "enterprise" : "factory";
-      return "commerce-" + cVar + "|" + lv;
+      if (zone.variant === "recycle" || zone.variant === "workshop") {
+        return "commerce-recycle|" + lv;
+      }
+      if (zone.variant === "enterprise" || zone.variant === "small") {
+        return "commerce-small|" + lv;
+      }
+      if (zone.variant === "large") {
+        return "commerce-large|" + lv;
+      }
+      return "commerce-factory|" + lv;
     }
     if (zone.type === "traffic") {
       var mode =
@@ -273,21 +463,30 @@ window.Nexus = window.Nexus || {};
         zone.variant === "taxi" ||
         zone.trafficMode === "depot" ||
         zone.variant === "depot"
-          ? "taxi"
-          : "garage";
-      return "traffic-" + mode + "|" + lv;
+          ? "data-taxi"
+          : "misc-yard";
+      return mode + "|" + lv;
     }
-    if (zone.type === "workshop") {
-      return "workshop|" + lv;
+    if (zone.type === "workshop" || zone.type === "recycle") {
+      return "commerce-recycle|" + lv;
     }
     if (zone.type === "park") {
-      return "park|" + lv;
+      return "misc-park|" + lv;
+    }
+    if (zone.type === "station") {
+      return "misc-station|" + lv;
+    }
+    if (zone.type === "yard" || zone.type === "garage") {
+      return "misc-yard|" + lv;
     }
     if (zone.type === "home") {
       return "home|" + lv;
     }
     if (zone.type === "residential") {
-      return "residential|" + lv;
+      return "data-residential|" + lv;
+    }
+    if (zone.type === "taxi") {
+      return "data-taxi|" + lv;
     }
     return null;
   }
@@ -405,6 +604,9 @@ window.Nexus = window.Nexus || {};
     }
     Object.keys(CATALOG).forEach(function (key) {
       var entry = CATALOG[key];
+      if (!entry || !entry.path) {
+        return;
+      }
       var foot = entry.foot || ZONE_KEEP;
       add(entry.path, foot);
       (entry.extras || []).forEach(function (ex) {
@@ -499,7 +701,7 @@ window.Nexus = window.Nexus || {};
     /* Schatten sind abgeschaltet — Absicht der 3 Grafik-Presets. */
   }
 
-  function placeEntry(group, entry, tileH, shadows, facingYaw) {
+  function placeEntry(group, entry, tileH, shadows, facingYaw, clipExtra) {
     if (!entry || !entry.path) {
       return false;
     }
@@ -523,11 +725,18 @@ window.Nexus = window.Nexus || {};
     applyShadows(root, shadows);
     holder.add(root);
     (entry.extras || []).forEach(function (ex) {
+      var exX = ex.x || 0;
+      var exZ = ex.z || 0;
+      /* Clip gegen Parkbuchten / Straßenrand — lokale Tile-Koordinaten. */
+      if (typeof clipExtra === "function" && !clipExtra(exX, exZ, ex)) {
+        return;
+      }
       var extra = cloneTemplate(ex.path, ex.foot || foot);
       if (!extra) {
         return;
       }
-      extra.position.set(ex.x || 0, tileH, ex.z || 0);
+      /* y = zusätzlicher Höhen-Offset (z. B. Container-Stack). */
+      extra.position.set(exX, tileH + (ex.y || 0), exZ);
       if (useFacing) {
         extra.rotation.y = ex.doorYaw != null ? ex.doorYaw : entry.doorYaw || 0;
       } else if (ex.yaw != null) {
@@ -552,7 +761,14 @@ window.Nexus = window.Nexus || {};
     if (!entry) {
       return false;
     }
-    return placeEntry(group, entry, ctx.TILE_H || 0, !!ctx.shadows, ctx.facingYaw);
+    return placeEntry(
+      group,
+      entry,
+      ctx.TILE_H || 0,
+      !!ctx.shadows,
+      ctx.facingYaw,
+      ctx.clipExtra
+    );
   }
 
   function buildFiller(group, ctx) {

@@ -6,7 +6,7 @@ Katalog aus den Daten (`stadtakten.js`, `events.js`, `karma-events.js`). Vertrag
 
 Drei Typen: **Hinweis** (grün, sofortiger Effekt), **Auftrag** (blau, Bauziel + Belohnung), **Druck** (rot, Ziel zahlt oder Karma−).
 
-### Hinweise (Briefing) — 17
+### Hinweise (Briefing) — 18
 
 | Name | Kategorie | Effekt |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Drei Typen: **Hinweis** (grün, sofortiger Effekt), **Auftrag** (blau, Bauziel +
 | Skandal-Notiz | Allgemein | −1 SP, −1 Karma |
 | Sozialpflege | Allgemein | +2 Karma |
 | Freifeld-Gutschein | Allgemein | +1 Freifeld-Bau |
+| Punkte-Schenkung | Allgemein | Anderer Person +1 SP (neu, nicht vom eigenen Konto) |
 
 ### Aufträge (Mandat) — 5
 

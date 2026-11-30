@@ -671,7 +671,7 @@ window.Nexus = window.Nexus || {};
     { label: "Verkehr", note: "Garagen · E-Taxi", top: "--lu-traffic-top", side: "--lu-traffic-side", glyph: "bus" },
     { label: "Startfeld", note: "Dein Anfang · Basisertrag", top: "--lu-home-top", side: "--lu-home-side", glyph: "home" },
     { label: "Baulücke", note: "frei · Asphalt, kein Acker", top: "--lu-grass-top", side: "--lu-grass-side", glyph: "tree" },
-    { label: "Stadtrand", note: "Gewerbe · Hügel · Berge", top: "--lu-farm-top", side: "--lu-farm-side", glyph: "tree" }
+    { label: "Stadtrand", note: "Gewerbe · Hügel", top: "--lu-farm-top", side: "--lu-farm-side", glyph: "tree" }
   ];
 
   var LEGEND_GLYPHS = {
@@ -2355,7 +2355,7 @@ window.Nexus = window.Nexus || {};
       renderLearnAgenda(state, player, !!(ui && ui.tutorialRedact));
       return;
     }
-    panel.hidden = false;
+    panel.hidden = !(ui && ui.dockTab === "goals");
     pill.hidden = false;
     var redactGoals = !!(ui && ui.tutorialRedact);
     var ownPts =
@@ -2367,7 +2367,7 @@ window.Nexus = window.Nexus || {};
     var role = progress.role;
     var metricColor = role.pointColor || "#2f9a62";
     document.getElementById("goal-role-name").textContent = redactGoals
-      ? "Übung"
+      ? "Dein Ziel"
       : role.character + " · " + (role.pointLabel || role.name);
     document.getElementById("goal-total").textContent = scoreLine;
     document.getElementById("stat-goal-total").textContent = String(ownPts);
@@ -2385,7 +2385,15 @@ window.Nexus = window.Nexus || {};
     } else {
       pill.classList.remove("metric-innovation");
     }
-    var pct = Math.min(100, (ownPts / target) * 100);
+    var pctRaw = Math.min(100, (ownPts / target) * 100);
+    /* Ring in 25-%-Stufen für schnelles Ablesen. */
+    var pct = Math.round(pctRaw / 25) * 25;
+    if (ownPts > 0 && pct === 0) {
+      pct = 25;
+    }
+    if (ownPts >= target) {
+      pct = 100;
+    }
     var ring = document.getElementById("goal-total-ring");
     if (ring) {
       ring.style.setProperty("--pct", String(pct));
@@ -2402,7 +2410,7 @@ window.Nexus = window.Nexus || {};
       Nexus.UI.Goals.render(state, ui);
     } else if (redactGoals) {
       document.getElementById("goal-list").innerHTML =
-        '<li class="goal-item"><p class="goal-meta">Kleine Aufgaben siehst du nur auf deinem Zug. In der Übung sind sie verdeckt.</p></li>';
+        '<li class="goal-item"><p class="goal-meta">Kleine Aufgaben siehst du nur auf deinem Zug.</p></li>';
     } else {
       document.getElementById("goal-list").innerHTML = standingGoalRows(player)
         .map(function (goal) {
@@ -2428,29 +2436,9 @@ window.Nexus = window.Nexus || {};
     renderTransferInbox(state, player, redactGoals);
     var mandateStrip = document.getElementById("mandate-strip");
     if (mandateStrip) {
-      var mandates =
-        !redactGoals && !Nexus.isHotSeatShield(state) ? player.activeMandates || [] : [];
-      if (mandates.length) {
-        mandateStrip.hidden = false;
-        mandateStrip.innerHTML = mandates
-          .map(function (m) {
-            var need = (m.need && m.need.count) || 1;
-            return (
-              '<span class="mandate-chip" title="' +
-              (m.name || "Mandat") +
-              '">Akte: ' +
-              (m.progress || 0) +
-              "/" +
-              need +
-              (m.label ? " · " + m.label : "") +
-              "</span>"
-            );
-          })
-          .join("");
-      } else {
-        mandateStrip.hidden = true;
-        mandateStrip.innerHTML = "";
-      }
+      /* Aufträge sitzen in der Zielliste (nx-goal-row.is-mandate). */
+      mandateStrip.hidden = true;
+      mandateStrip.innerHTML = "";
     }
     var dealNote = document.getElementById("side-deal-note");
     if (dealNote) {
@@ -2642,19 +2630,6 @@ window.Nexus = window.Nexus || {};
     var labelEl = document.getElementById("stat-weeks-label");
     var unitEl = document.getElementById("stat-weeks-unit") || document.querySelector(".day-max");
     var daysEl = document.getElementById("stat-days-left");
-    var practice = Nexus.isPracticeWeek && Nexus.isPracticeWeek(state);
-    if (practice) {
-      if (labelEl) {
-        labelEl.textContent = "";
-      }
-      if (unitEl) {
-        unitEl.textContent = "Übungswoche";
-      }
-      if (daysEl) {
-        setDigitGroup(daysEl, "·", false);
-      }
-      return;
-    }
     var left = Math.max(0, (state.maxRounds || 0) - (state.round || 1) + 1);
     if (state.turnPhase === "gameover" || state.round > state.maxRounds) {
       left = 0;
@@ -3132,12 +3107,6 @@ window.Nexus = window.Nexus || {};
     if (Nexus.isHotSeatShield && Nexus.isHotSeatShield(state)) {
       return "";
     }
-    if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state) && Nexus.coachHintText) {
-      var coachText = Nexus.coachHintText(state);
-      if (coachText && state.turnPhase !== "handoff" && state.turnPhase !== "role_reveal") {
-        return coachText;
-      }
-    }
     if (state.turnPhase === "handoff") {
       return "<b>" + player.name + "</b> tippt weiter, wenn das Gerät da ist.";
     }
@@ -3145,7 +3114,7 @@ window.Nexus = window.Nexus || {};
       return "Handelsangebot prüfen: annehmen oder ablehnen.";
     }
     if (state.turnPhase === "role_reveal") {
-      return "Lies die Kandidatinnen und Kandidaten, dann startet die Übungswoche.";
+      return "Lies die Kandidatinnen und Kandidaten, dann startet die erste Woche.";
     }
     if (state.turnPhase === "event") {
       return "Wähle eine Option beim Ereignis. Die Buttons sagen, was passiert.";
@@ -3181,7 +3150,7 @@ window.Nexus = window.Nexus || {};
       return "Noch ein <b>gratis</b> Nachbarfeld — tippe einen leeren Nachbarn.";
     }
     var path = learnPathStatus(state, player);
-    if (path.early && (!Nexus.isPracticeWeek || !Nexus.isPracticeWeek(state))) {
+    if (path.early) {
       var open = path.steps.filter(function (s) {
         return !s.done;
       })[0];
@@ -3425,13 +3394,32 @@ window.Nexus = window.Nexus || {};
     var host = document.getElementById("prod-labels");
     var btn = document.getElementById("btn-board-view");
     var label = document.getElementById("board-view-label");
+    var kicker = document.getElementById("board-view-kicker");
+    var hint = document.getElementById("board-view-hint");
+    var iconBoard = btn && btn.querySelector(".board-view-icon-board");
+    var iconProd = btn && btn.querySelector(".board-view-icon-prod");
     var on = !!(ui && ui.boardView === "production");
     if (btn) {
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.classList.toggle("is-production", on);
+      btn.title = on
+        ? "Zurück zur Brett-Ansicht"
+        : "Produktion auf dem Brett zeigen";
     }
     if (label) {
-      label.textContent = on ? "Produktion" : "Brett";
+      label.textContent = on ? "Erträge" : "Brett";
+    }
+    if (kicker) {
+      kicker.textContent = "Ansicht";
+    }
+    if (hint) {
+      hint.textContent = on ? "Tippen → Brett" : "Tippen → Erträge";
+    }
+    if (iconBoard) {
+      iconBoard.hidden = on;
+    }
+    if (iconProd) {
+      iconProd.hidden = !on;
     }
     if (Nexus.Board3D && Nexus.Board3D.setProductionMode) {
       var active = Nexus.Board3D.isProductionMode ? Nexus.Board3D.isProductionMode() : false;
@@ -3706,13 +3694,17 @@ window.Nexus = window.Nexus || {};
     }
 
     var canBuildDevices = state.turnPhase === "build" && !Nexus.isHotSeatShield(state);
-    if (Nexus.UI && Nexus.UI.Devices && Nexus.UI.Devices.renderPathBoard) {
+    var deviceHost = document.getElementById("device-list");
+    if (Nexus.UI && Nexus.UI.Devices && Nexus.UI.Devices.renderPathBoard && deviceHost) {
       Nexus.UI.Devices.renderPathBoard(state, ui, {
-        host: list,
+        host: deviceHost,
         canBuild: canBuildDevices,
         inspected: inspected
       });
-    } else {
+    } else if (deviceHost) {
+      deviceHost.innerHTML = "";
+    }
+    if (list && list !== deviceHost) {
       list.innerHTML = "";
     }
 
@@ -3742,7 +3734,7 @@ window.Nexus = window.Nexus || {};
 
     var homeTitle = document.getElementById("home-modal-title");
     if (homeTitle) {
-      homeTitle.textContent = "Geräte am Startfeld";
+      homeTitle.textContent = "Leitzentrale";
     }
     var homeKicker = document.querySelector("#home-modal .modal-kicker");
     if (homeKicker) {
@@ -3756,14 +3748,18 @@ window.Nexus = window.Nexus || {};
           homeZone = zone;
         }
       });
-      if (false && homeZone && state.turnPhase === "build") {
-        var homeUp = Nexus.describeZoneUpgrade(state, homeZone.id);
+      if (homeZone) {
+        var homeUp = Nexus.describeZoneUpgrade
+          ? Nexus.describeZoneUpgrade(state, homeZone.id)
+          : { allowed: false, reason: "unavailable" };
+        var maxLvl = (Nexus.CONSTANTS && Nexus.CONSTANTS.ZONE_UPGRADE_MAX) || 2;
+        var lvl = homeZone.upgradeLevel || 0;
         homeUpWrap.hidden = false;
         homeUpWrap.innerHTML =
-          '<p class="setup-label">Leitstand Stufe ' +
-          (homeZone.upgradeLevel || 0) +
+          '<p class="setup-label">Basisproduktion Stufe ' +
+          lvl +
           "/" +
-          ((Nexus.CONSTANTS && Nexus.CONSTANTS.ZONE_UPGRADE_MAX) || 2) +
+          maxLvl +
           "</p>" +
           (homeUp.production
             ? '<p class="expand-impact"><span class="pick-pro">+' +
@@ -3773,11 +3769,17 @@ window.Nexus = window.Nexus || {};
                 ? ' <span class="pick-con">kostet ' + Nexus.formatCost(homeUp.cost) + "</span>"
                 : "") +
               "</p>"
-            : "") +
-          '<button type="button" class="btn" id="btn-home-upgrade"' +
-          (homeUp.allowed ? "" : ' disabled title="' + escapeAttr(upgradeReasonText(homeUp.reason)) + '"') +
-          ">Büro ausbauen</button>";
-      } else if (homeUpWrap) {
+            : lvl >= maxLvl
+              ? '<p class="expand-impact">Maximale Stufe erreicht.</p>'
+              : "") +
+          (state.turnPhase === "build" && lvl < maxLvl
+            ? '<button type="button" class="btn primary" id="btn-home-upgrade"' +
+              (homeUp.allowed
+                ? ""
+                : ' disabled title="' + escapeAttr(upgradeReasonText(homeUp.reason)) + '"') +
+              ">Basis ausbauen</button>"
+            : "");
+      } else {
         homeUpWrap.hidden = true;
         homeUpWrap.innerHTML = "";
       }
@@ -4462,6 +4464,20 @@ window.Nexus = window.Nexus || {};
     if (!state || state.screen !== "game") {
       return;
     }
+    var appRoot = document.querySelector(".app");
+    if (appRoot) {
+      appRoot.classList.add("is-playing");
+    }
+    /* Einmalig zugeklappt starten — spart Höhe ohne Scroll; danach lässt der Spieler entscheiden. */
+    if (!ui._dockDetailsInit) {
+      ui._dockDetailsInit = true;
+      ["board-legend"].forEach(function (id) {
+        var node = document.getElementById(id);
+        if (node && "open" in node) {
+          node.open = false;
+        }
+      });
+    }
     lastFxState = state;
     renderTurnRow(state);
     renderScoreFlights(state);
@@ -4481,9 +4497,6 @@ window.Nexus = window.Nexus || {};
     renderHandoffModal(state);
     renderPublicPlayerModal(state, ui);
     renderEndScreen(state, ui);
-    if (Nexus.isPracticeWeek && Nexus.isPracticeWeek(state) && Nexus.showIdleSuggestion) {
-      Nexus.showIdleSuggestion(state);
-    }
   };
 
   function tutorialSheetMode() {

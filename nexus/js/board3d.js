@@ -30,9 +30,12 @@ window.Nexus = window.Nexus || {};
   var CAM_POLAR_MIN = 0.28;
   var CAM_POLAR_MAX = 1.28;
   var CAM_PAN_MARGIN = HEX * 2.4;
-  var FOG_NEAR = 95;
-  var FOG_FAR = 340;
+  /* Fog erst hinter dem Distrikt: Board bleibt klar, Rock-Saum wird weich. */
+  var FOG_NEAR = 210;
+  var FOG_FAR = 780;
   var PLATE_RADIUS = HEX * 42;
+  /* Unendlicher Boden in Plate-Farbe — kein Skybox-Ring hinter der Insel. */
+  var GROUND_SKIRT = HEX * 220;
   var CAR_COUNT = 26;
   var MAX_LIGHTS = 16;
   var MAX_LAMPS = 18;
@@ -130,6 +133,7 @@ window.Nexus = window.Nexus || {};
   var parkingCatalog = null;
   var taxiFleet = {};
   var taxiFleetRoot = null;
+  var taxiFeatureIds = {};
   var tileCursor = null;
   var tileBudget = null;
   var batchOn = false;
@@ -1210,7 +1214,8 @@ window.Nexus = window.Nexus || {};
       extras.moon.visible = false;
     }
     var skyCol = theme ? theme.sky : night ? "#1a2a3a" : "#a8e0de";
-    var fogCol = theme ? theme.fog : night ? "#1c2e3c" : "#b8e4dc";
+    /* Fog = Plate, nicht Himmel — sonst zeichnet der Saum die Skybox-Farbe. */
+    var fogCol = theme ? theme.plate : night ? "#2a3d28" : "#6faf4a";
     scene.background = new THREE.Color(skyCol);
     var tuned = qualityParams();
     if (tuned && tuned.fog === false) {
@@ -1825,56 +1830,27 @@ window.Nexus = window.Nexus || {};
     return null;
   }
 
-  /* Zone-Shape für KenneyBuildings.catalog / BoardKit — nur Optik. */
+  /* Zone-Shape für KenneyBuildings.catalog — tileId durchreichen (Kohle ≠ Atom). */
   function kenneyAliasZone(zone) {
+    if (!zone) {
+      return zone;
+    }
     var tileId = boardTileId(zone);
-    if (tileId === "energy-wind") {
-      return { type: "energy", variant: "wind" };
+    if (!tileId) {
+      return zone;
     }
-    if (tileId === "energy-nuclear") {
-      return { type: "energy", variant: "nuclear" };
+    if (zone.tileId === tileId) {
+      return zone;
     }
-    if (tileId === "energy-coal") {
-      return { type: "energy", variant: "transformer" };
+    var out = {};
+    var k;
+    for (k in zone) {
+      if (Object.prototype.hasOwnProperty.call(zone, k)) {
+        out[k] = zone[k];
+      }
     }
-    if (tileId === "energy-solar") {
-      return { type: "energy", variant: "solar" };
-    }
-    if (tileId === "commerce-factory") {
-      return { type: "commerce", variant: "factory" };
-    }
-    if (tileId === "commerce-small") {
-      return { type: "commerce", variant: "enterprise" };
-    }
-    if (tileId === "commerce-large") {
-      return { type: "home" };
-    }
-    if (tileId === "commerce-recycle") {
-      return { type: "workshop" };
-    }
-    if (tileId === "data-residential") {
-      return { type: "residential" };
-    }
-    if (tileId === "data-server") {
-      return { type: "datacenter", variant: "secure" };
-    }
-    if (tileId === "data-taxi") {
-      return { type: "traffic", variant: "taxi", trafficMode: "taxi" };
-    }
-    if (tileId === "data-admin") {
-      return { type: "datacenter" };
-    }
-    if (tileId === "misc-yard") {
-      return { type: "traffic", variant: "garage", trafficMode: "garage" };
-    }
-    if (tileId === "misc-station") {
-      return { type: "traffic", variant: "taxi", trafficMode: "taxi" };
-    }
-    if (tileId === "misc-park") {
-      return { type: "park" };
-    }
-    /* Legacy / home / unbekannte Typen: unverändert an Kenney. */
-    return zone;
+    out.tileId = tileId;
+    return out;
   }
 
   function dressKindForZone(zone) {
@@ -2513,6 +2489,8 @@ window.Nexus = window.Nexus || {};
    * innen vor der Straße (FIELD_R). mode: built | open | park | parking
    */
   function plantTreeCluster(group, rand, mode) {
+    /* Filler-Bäume auf Tiles abgeschaltet — Park nur über Katalog-Meshes. */
+    return;
     propMode += 1;
     var slot = group && group.userData && group.userData.slot;
     var q = 0;
@@ -2626,9 +2604,7 @@ window.Nexus = window.Nexus || {};
       });
     }
     if (placed) {
-      if (rand() < 0.55) {
-        plantTreeCluster(group, rand, "built");
-      }
+      /* Keine Filler-Bäume auf Tile-Flächen — nur Suburban-Gebäude + ggf. Laterne. */
       if (rand() < 0.35) {
         lampPost(group, 2.2 + rand() * 0.4, -2.0, 2.2);
       }
@@ -2638,9 +2614,6 @@ window.Nexus = window.Nexus || {};
     var h = 3.2 + rand() * 3.8;
     addBox(group, facadeMat(q, r), 3.0 + rand() * 0.8, h, 2.7 + rand() * 0.6, 0, TILE_H, 0, rand() * Math.PI * 2);
     addBox(group, mats.roof, 3.2, 0.16, 2.9, 0, TILE_H + h, 0, 0);
-    if (rand() < 0.45) {
-      plantTreeCluster(group, rand, "built");
-    }
     if (rand() < 0.35) {
       lampPost(group, 2.2 + rand() * 0.4, -2.0, 2.2);
     }
@@ -2678,27 +2651,11 @@ window.Nexus = window.Nexus || {};
   }
 
   function dressTileProps(group, zoneKey, q, r, budget) {
-    var rand = seeded(q, r, 55);
-    /* Leere Felder: Filler+Bäume kommen aus artUncontrolled — hier nicht nochmal. */
-    if (zoneKey === "empty") {
-      return;
-    }
-    var mode = "open";
-    if (zoneKey === "park") {
-      mode = "park";
-    } else if (zoneKey === "traffic") {
-      mode = "parking";
-    } else if (zoneKey) {
-      mode = "built";
-    }
-    plantTreeCluster(group, rand, mode);
+    /* Keine Dressing-Bäume auf gebauten/Filler-Tiles. Park-Bäume = Katalog-Meshes. */
   }
 
   function artWarehouse(group, rand) {
     if (tryKenneyFiller(group, rand) || tryKenneyFiller(group, rand)) {
-      if (rand() < 0.5) {
-        plantTreeCluster(group, rand, "built");
-      }
       return;
     }
     var h = 2.2 + (rand() < 0.5 ? 1.1 : 0);
@@ -2707,29 +2664,14 @@ window.Nexus = window.Nexus || {};
   }
 
   function artHill(group, rand) {
-    /* Rand: Gebäude oder Bäume — nicht nur leere Fläche. */
+    /* Rand: Suburban-Filler-Gebäude — keine Tile-Filler-Bäume. */
     if (tryKenneyFiller(group, rand)) {
-      if (rand() < 0.55) {
-        plantTreeCluster(group, rand, "open");
-      }
       return;
     }
-    if (rand() < 0.7) {
-      plantTreeCluster(group, rand, "open");
-    } else {
-      var hq = 0;
-      var hr = 0;
-      if (group.userData && group.userData.slot) {
-        var hb = String(group.userData.slot).split(",");
-        hq = Number(hb[0]) || 0;
-        hr = Number(hb[1]) || 0;
-      }
-      if (treeSpotOkLocal(hq, hr, -1.4, 1.1, "open")) {
-        tree(group, -1.4, 1.1, 0.7, true);
-      }
-      if (treeSpotOkLocal(hq, hr, 1.2, -0.8, "open")) {
-        tree(group, 1.2, -0.8, 0.85, false);
-      }
+    if (!tryKenneyFiller(group, rand)) {
+      var h = 2.4 + rand() * 2.2;
+      addBox(group, facadeMat(0, 0), 2.8 + rand() * 0.6, h, 2.5 + rand() * 0.5, 0, TILE_H, 0, rand() * Math.PI * 2);
+      addBox(group, mats.roof, 3.0, 0.14, 2.7, 0, TILE_H + h, 0, 0);
     }
   }
 
@@ -2793,6 +2735,14 @@ window.Nexus = window.Nexus || {};
     ensureSprites();
     var plateMat = mats.plate || mats.island;
     var deepMat = mats.plateDeep || mats.waterless;
+    /* Weiter Boden in Plate-Farbe: hinter der Insel kein Himmel-Loch. */
+    var skirt = new THREE.Mesh(geo.plane, plateMat);
+    skirt.rotation.x = -Math.PI / 2;
+    skirt.position.y = -0.78;
+    skirt.scale.set(GROUND_SKIRT, GROUND_SKIRT, 1);
+    skirt.receiveShadow = false;
+    skirt.frustumCulled = false;
+    roots.static.add(skirt);
     var plate = new THREE.Mesh(geo.cyl12, plateMat);
     plate.scale.set(PLATE_RADIUS, 1.2, PLATE_RADIUS);
     plate.position.y = -0.55;
@@ -3641,6 +3591,8 @@ window.Nexus = window.Nexus || {};
     var benchSeats = [];
     var benchBacks = [];
     var useKenneyDress = kenneyPropsOk();
+    /* Keine Straßen-/Filler-Bäume mehr — wirkten wie Bäume auf Tile-Assets. */
+    treeCands = [];
     for (i = 0; i < treeCands.length; i++) {
       var tc = treeCands[i];
       tree(roots.roads, tc.x, tc.z, tc.s, tc.alt);
@@ -4390,9 +4342,41 @@ window.Nexus = window.Nexus || {};
     return out;
   }
 
+  function isTaxiFeature(feature) {
+    return !!(feature && taxiFeatureIds[feature.id]);
+  }
+
   function claimBay(agent) {
     var id = edgeKey(agent.from, agent.to);
     var use = edgeUses[id] || null;
+    var feature =
+      Nexus.BoardEdges && parkingCatalog
+        ? Nexus.BoardEdges.findFeatureOnEdge(parkingCatalog, agent.from, agent.to)
+        : null;
+
+    /* E-Taxi: nur eigene Taxi-Buchten (Feature-Slots). */
+    if (agent.isTaxi) {
+      if (!feature || !feature.slots || !feature.slots.length || !isTaxiFeature(feature)) {
+        return false;
+      }
+      if (agent.taxiFeatureId && feature.id !== agent.taxiFeatureId) {
+        return false;
+      }
+      if (feature.from !== agent.from || feature.to !== agent.to) {
+        agent.from = feature.from;
+        agent.to = feature.to;
+        agent.u = 1 - Math.max(0.05, Math.min(0.95, agent.u));
+      }
+      var tsi;
+      for (tsi = 0; tsi < feature.slots.length; tsi++) {
+        if (!parkClearSlot(feature, tsi, agent.kind, agent)) {
+          continue;
+        }
+        return applySlotToCar(agent, feature, tsi, false);
+      }
+      return false;
+    }
+
     if (use === "stop" && agent.kind !== "bus") {
       return false;
     }
@@ -4418,11 +4402,11 @@ window.Nexus = window.Nexus || {};
       agent.parkDepth = parkLane(agent.kind);
       return true;
     }
-    var feature =
-      Nexus.BoardEdges && parkingCatalog
-        ? Nexus.BoardEdges.findFeatureOnEdge(parkingCatalog, agent.from, agent.to)
-        : null;
     if (!feature || !feature.slots || !feature.slots.length) {
+      return false;
+    }
+    /* Normale Autos: keine Taxi-Stand-Slots. */
+    if (isTaxiFeature(feature)) {
       return false;
     }
     if (feature.from !== agent.from || feature.to !== agent.to) {
@@ -4938,7 +4922,12 @@ window.Nexus = window.Nexus || {};
     cars = [];
     peds = [];
     clearFleet();
+    /* Taxi-Agents hängen an cars — Buchhaltung leeren; syncTaxiFleet baut neu. */
+    taxiFleet = {};
     if (!graph.keys.length || !geo.vehCar || !CAR_COUNT) {
+      if (lastState) {
+        syncTaxiFleet(lastState);
+      }
       return;
     }
     refreshHull();
@@ -5116,6 +5105,9 @@ window.Nexus = window.Nexus || {};
       fleet[kind] = mesh;
       roots.cars.add(mesh);
     });
+    if (lastState) {
+      syncTaxiFleet(lastState);
+    }
     var lit = cars.filter(function (car) { return car.kind !== "bike"; }).length;
     if (lit && geo.headBulb && mats.headlamp) {
       headMesh = new THREE.InstancedMesh(geo.headBulb, mats.headlamp, lit);
@@ -5344,6 +5336,16 @@ window.Nexus = window.Nexus || {};
       if (!tile.feature || !tile.feature.slots || !tile.feature.slots.length) {
         continue;
       }
+      if (agent.isTaxi) {
+        if (!isTaxiFeature(tile.feature)) {
+          continue;
+        }
+        if (agent.taxiFeatureId && tile.feature.id !== agent.taxiFeatureId) {
+          continue;
+        }
+      } else if (isTaxiFeature(tile.feature)) {
+        continue;
+      }
       if (here && hexDistTiles(here, tile) < 2) {
         continue;
       }
@@ -5351,9 +5353,20 @@ window.Nexus = window.Nexus || {};
     }
     if (!options.length) {
       for (i = 0; i < cityTiles.length; i++) {
-        if (cityTiles[i].feature && cityTiles[i] !== here) {
-          options.push(cityTiles[i]);
+        if (!cityTiles[i].feature || cityTiles[i] === here) {
+          continue;
         }
+        if (agent.isTaxi) {
+          if (!isTaxiFeature(cityTiles[i].feature)) {
+            continue;
+          }
+          if (agent.taxiFeatureId && cityTiles[i].feature.id !== agent.taxiFeatureId) {
+            continue;
+          }
+        } else if (isTaxiFeature(cityTiles[i].feature)) {
+          continue;
+        }
+        options.push(cityTiles[i]);
       }
     }
     if (!options.length) {
@@ -5765,7 +5778,7 @@ window.Nexus = window.Nexus || {};
         dummy.updateMatrix();
         mesh.setMatrixAt(car.slot, dummy.matrix);
       }
-      if (blinkMesh) {
+      if (blinkMesh && i < blinkMesh.count) {
         /* Ein Blinker: nur bei Abbiegen / Ein-/Ausparken, eine Seite, getaktet. */
         var signal = car.turn || 0;
         var showBlink =
@@ -5795,7 +5808,7 @@ window.Nexus = window.Nexus || {};
           blinkMesh.setMatrixAt(i, dummy.matrix);
         }
       }
-      if (brakeMesh) {
+      if (brakeMesh && i < brakeMesh.count) {
         var braking =
           car.mode === "in" ||
           car.mode === "wait" ||
@@ -6060,6 +6073,18 @@ window.Nexus = window.Nexus || {};
     if (!entry) {
       return;
     }
+    var agents = entry.agents || [];
+    var i;
+    for (i = 0; i < agents.length; i++) {
+      var agent = agents[i];
+      if (agent && agent.root && agent.root.parent) {
+        agent.root.parent.remove(agent.root);
+      }
+      var ci = cars.indexOf(agent);
+      if (ci >= 0) {
+        cars.splice(ci, 1);
+      }
+    }
     (entry.meshes || []).forEach(function (mesh) {
       if (mesh && mesh.parent) {
         mesh.parent.remove(mesh);
@@ -6073,6 +6098,7 @@ window.Nexus = window.Nexus || {};
       disposeTaxiFleet(zoneId);
     });
     taxiFleet = {};
+    taxiFeatureIds = {};
   }
 
   function taxiStandFeature(zone) {
@@ -6094,11 +6120,122 @@ window.Nexus = window.Nexus || {};
     return feature;
   }
 
-  function syncTaxiFleet(state) {
-    var host = ensureTaxiFleetRoot();
-    if (!host || !state) {
+  function rebuildTaxiFeatureIds(state) {
+    taxiFeatureIds = {};
+    if (!state) {
       return;
     }
+    (state.zones || []).forEach(function (zone) {
+      if (!isTaxiZone(zone)) {
+        return;
+      }
+      var feature = taxiStandFeature(zone);
+      if (feature) {
+        taxiFeatureIds[feature.id] = zone.id;
+      }
+    });
+  }
+
+  function pushTaxiAgent(feature, slotIndex, mode, zoneId, shadowsOn) {
+    var pose =
+      mode === "park" && Nexus.BoardEdges
+        ? Nexus.BoardEdges.featureSlotPose(feature, slotIndex)
+        : null;
+    var from = feature.from;
+    var to = feature.to;
+    var u = 0.35 + Math.random() * 0.3;
+    var lane = driveLane("car");
+    if (pose) {
+      u = pose.u;
+      lane = pose.depth;
+    } else {
+      /* Fahrend: etwas vom Stand weg auf der gleichen Kante starten. */
+      u = 0.15 + Math.random() * 0.2;
+      lane = driveLane("car");
+    }
+    var cruise = 0.2 + Math.random() * 0.05;
+    var agent = {
+      from: from,
+      to: to,
+      u: u,
+      speed: mode === "drive" ? cruise : 0,
+      cruise: cruise,
+      hold: 0,
+      kind: "car",
+      modelId: "taxi",
+      rear: 0.96,
+      fwd: 0.92,
+      lane: lane,
+      laneSign: 1,
+      mode: mode,
+      parkLeft: mode === "park" ? 18 + Math.random() * 28 : 0,
+      brakeHold: 0,
+      driveT: 28 + Math.random() * 36,
+      slot: 0,
+      color: busBodyColor(),
+      seed: Math.floor(Math.random() * 9999),
+      turn: 0,
+      yaw: 0,
+      yawOff: 0,
+      legs: 0,
+      bay: null,
+      bayU: null,
+      featureId: null,
+      baySlot: null,
+      parkPose: null,
+      parkDepth: null,
+      parkReverse: false,
+      parkKind: null,
+      prevKey: null,
+      plan: null,
+      edgePlanned: false,
+      root: null,
+      isTaxi: true,
+      taxiZoneId: zoneId,
+      taxiFeatureId: feature.id,
+      goal: null
+    };
+    if (Nexus.KenneyBuildings && Nexus.KenneyBuildings.cloneVehicle) {
+      agent.root = Nexus.KenneyBuildings.cloneVehicle("taxi", shadowsOn);
+    }
+    if (!agent.root && geo.vehCar) {
+      agent.root = new THREE.Mesh(geo.vehCar, mats.vehicle || mats.car);
+      agent.root.castShadow = false;
+    }
+    if (!agent.root) {
+      return null;
+    }
+    if (roots.cars) {
+      roots.cars.add(agent.root);
+    } else {
+      var host = ensureTaxiFleetRoot();
+      if (host) {
+        host.add(agent.root);
+      }
+    }
+    if (mode === "park") {
+      applySlotToCar(agent, feature, slotIndex, true);
+      agent.speed = 0;
+    } else {
+      agent.goal = {
+        from: feature.from,
+        to: feature.to,
+        id: feature.edgeId,
+        featureId: feature.id,
+        q: feature.tile ? feature.tile.q : 0,
+        r: feature.tile ? feature.tile.r : 0
+      };
+      agent.plan = chooseNext(agent.to, agent.from, agent);
+    }
+    cars.push(agent);
+    return agent;
+  }
+
+  function syncTaxiFleet(state) {
+    if (!state || !graph.keys || !graph.keys.length) {
+      return;
+    }
+    rebuildTaxiFeatureIds(state);
     var keep = {};
     var shadowsOn = !!(qualityParams() && qualityParams().shadows);
     (state.zones || []).forEach(function (zone) {
@@ -6111,46 +6248,36 @@ window.Nexus = window.Nexus || {};
         disposeTaxiFleet(zone.id);
         return;
       }
-      var existing = taxiFleet[zone.id];
       var need = Math.min(4, feature.slots.length);
-      if (existing && existing.featureId === feature.id && (existing.meshes || []).length === need) {
-        var i;
-        for (i = 0; i < need; i++) {
-          var pose = Nexus.BoardEdges.featureSlotPose(feature, i);
-          var mesh = existing.meshes[i];
-          if (pose && mesh) {
-            mesh.position.set(pose.x, ROAD_Y, pose.z);
-            mesh.rotation.y = pose.ang || 0;
-            mesh.visible = true;
-          }
-        }
+      var existing = taxiFleet[zone.id];
+      if (
+        existing &&
+        existing.featureId === feature.id &&
+        (existing.agents || []).length === need &&
+        existing.agents.every(function (a) {
+          return a && cars.indexOf(a) >= 0;
+        })
+      ) {
         return;
       }
       disposeTaxiFleet(zone.id);
-      var meshes = [];
+      var agents = [];
       var s;
+      /* Mindestens eines fährt; Rest startet auf Taxi-Slots. */
+      var driveCount = Math.max(1, Math.min(2, need - 1));
       for (s = 0; s < need; s++) {
-        var slotPose = Nexus.BoardEdges.featureSlotPose(feature, s);
-        if (!slotPose) {
-          continue;
+        var mode = s < driveCount ? "drive" : "park";
+        var parkSlot = mode === "park" ? s : -1;
+        if (mode === "park" && parkSlot >= feature.slots.length) {
+          mode = "drive";
+          parkSlot = -1;
         }
-        var root = null;
-        if (Nexus.KenneyBuildings && Nexus.KenneyBuildings.cloneVehicle) {
-          root = Nexus.KenneyBuildings.cloneVehicle("taxi", shadowsOn);
+        var agent = pushTaxiAgent(feature, parkSlot < 0 ? 0 : parkSlot, mode, zone.id, shadowsOn);
+        if (agent) {
+          agents.push(agent);
         }
-        if (!root && geo.vehCar) {
-          root = new THREE.Mesh(geo.vehCar, mats.vehicle || mats.car);
-          root.castShadow = false;
-        }
-        if (!root) {
-          continue;
-        }
-        root.position.set(slotPose.x, ROAD_Y, slotPose.z);
-        root.rotation.y = slotPose.ang || 0;
-        host.add(root);
-        meshes.push(root);
       }
-      taxiFleet[zone.id] = { featureId: feature.id, meshes: meshes };
+      taxiFleet[zone.id] = { featureId: feature.id, agents: agents };
     });
     Object.keys(taxiFleet).forEach(function (zoneId) {
       if (!keep[zoneId]) {
@@ -6477,7 +6604,15 @@ window.Nexus = window.Nexus || {};
               TILE_H: TILE_H,
               qualityTier: qTier,
               shadows: !!(qualityParams() && qualityParams().shadows),
-              facingYaw: facingYaw
+              facingYaw: facingYaw,
+              clipExtra: function (lx, lz, ex) {
+                /* Nur Katalog-Bäume gegen Parkbuchten — Gleise/Chimney/Water-Tower nie clippen. */
+                if (!ex || !ex.path || String(ex.path).indexOf("tree") < 0) {
+                  return true;
+                }
+                var c = axial(slot.q, slot.r);
+                return !nearParkingWorld(c.x + lx, c.z + lz, TREE_PARK_MARGIN);
+              }
             })
           );
         if (kenneyBuilt) {
@@ -6531,11 +6666,7 @@ window.Nexus = window.Nexus || {};
         /* Keine leeren Park-only-Tiles: immer Kenney-Gebäude, Grün nur als Pad/Bäume. */
         padKey = green.kind === "full" ? "park" : "grass";
         artUncontrolled(group, rand, slot.q, slot.r);
-        if (green.kind === "full") {
-          plantTreeCluster(group, rand, "park");
-        } else if (green.kind === "patch") {
-          addGreenPatches(group, green.patches);
-        }
+        /* Keine Filler-Bäume auf Tile-Flächen (auch nicht bei greenPlan full/patch). */
         dressTileProps(group, "empty", slot.q, slot.r, 5);
         popGray();
         group.userData.gray = true;
@@ -6624,7 +6755,9 @@ window.Nexus = window.Nexus || {};
       batchOn = true;
     }
     var player = Nexus.currentPlayer(state);
-    var rec = Nexus.recommendExpandSlot ? Nexus.recommendExpandSlot(state) : null;
+    var rec =
+      (ui && ui.tipFocus) ||
+      (Nexus.recommendExpandSlot ? Nexus.recommendExpandSlot(state) : null);
     var play = tileCursor.play;
     var radius = Nexus.CONSTANTS.HEX_RADIUS;
     var buildPhase = state.turnPhase === "build";
@@ -6737,6 +6870,9 @@ window.Nexus = window.Nexus || {};
     }
     if (roots.cars) {
       roots.cars.visible = showCity;
+    }
+    if (taxiFleetRoot) {
+      taxiFleetRoot.visible = showCity;
     }
     if (roots.lines) {
       roots.lines.visible = showCity;
@@ -7250,7 +7386,9 @@ window.Nexus = window.Nexus || {};
       relocateOwnedParking(state, zone);
     }
     var player = Nexus.currentPlayer(state);
-    var rec = Nexus.recommendExpandSlot ? Nexus.recommendExpandSlot(state) : null;
+    var rec =
+      (ui && ui.tipFocus) ||
+      (Nexus.recommendExpandSlot ? Nexus.recommendExpandSlot(state) : null);
     batchOn = true;
     batchSlot = key;
     buildOneSlot(state, ui, { q: q, r: r }, player, rec, [], Nexus.CONSTANTS.HEX_RADIUS, state.turnPhase === "build");
@@ -7291,7 +7429,9 @@ window.Nexus = window.Nexus || {};
       mats.buildPulse.emissiveIntensity = pulseChroma > 0.35 ? 0.28 : 0.7;
       mats.buildPulse.opacity = pulseChroma > 0.35 ? 0.38 : 0.55;
     }
-    var rec = Nexus.recommendExpandSlot ? Nexus.recommendExpandSlot(state) : null;
+    var rec =
+      (ui && ui.tipFocus) ||
+      (Nexus.recommendExpandSlot ? Nexus.recommendExpandSlot(state) : null);
     var buildPhase = state.turnPhase === "build";
     var radius = Nexus.CONSTANTS.HEX_RADIUS;
     Object.keys(tileGroups).forEach(function (key) {
@@ -7320,7 +7460,13 @@ window.Nexus = window.Nexus || {};
       hl.userData.hl = true;
       hl.userData.live = true;
       if (zone) {
+        var tipHere =
+          ui &&
+          ui.tipFocus &&
+          ui.tipFocus.q === q &&
+          ui.tipFocus.r === r;
         var selected =
+          tipHere ||
           (ui && ui.inspectedZoneId === zone.id) ||
           (zone.type === "home" && ui && ui.homeOpen && player && zone.ownerId === player.id);
         if (selected) {

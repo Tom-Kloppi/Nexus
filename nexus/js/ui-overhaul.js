@@ -11,6 +11,7 @@ window.Nexus = window.Nexus || {};
   var fan;
   var inbox;
   var drawBtn;
+  var drawPile;
   var pressureHost;
   var chapter;
   var tipTimer = 0;
@@ -24,6 +25,7 @@ window.Nexus = window.Nexus || {};
   var suppressClose = false;
   var winPlayed = false;
   var buildMenuState = null;
+  var lastOpenMarketIds = null;
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -129,15 +131,24 @@ window.Nexus = window.Nexus || {};
     return "<svg class='nx-fig' viewBox='0 0 24 24' aria-hidden='true'><path d='" + d + "'/></svg>";
   }
 
-  function showTip() {
-    if (tip) {
-      tip.hidden = true;
+  function showTip(title, body, example, x, y, figure) {
+    if (!tip) {
+      return;
     }
-    return;
+    tip.hidden = false;
+    tip.innerHTML = figureMarkup(figure || "bolt");
+    tip.appendChild(el("strong", "", title || "Hinweis"));
+    tip.appendChild(el("p", "", body || ""));
+    if (example) {
+      tip.appendChild(el("p", "ex", example));
+    }
+    place(tip, (x || 0) + 14, (y || 0) + 16);
   }
 
   function hideTip() {
-    tip.hidden = true;
+    if (tip) {
+      tip.hidden = true;
+    }
   }
 
   function bindTips() {
@@ -194,6 +205,9 @@ window.Nexus = window.Nexus || {};
     menu.innerHTML = "";
     menu.classList.remove("field-menu--build", "field-menu--layer2", "field-menu--layer3");
     buildMenuState = null;
+    window.clearTimeout(tipTimer);
+    window.clearTimeout(holdTimer);
+    hideTip();
   }
 
   function applyAction(action) {
@@ -323,6 +337,32 @@ window.Nexus = window.Nexus || {};
       .join("");
   }
 
+  function metricCornerHtml(metrics) {
+    var keys = metrics || [];
+    if (!keys.length) {
+      return "";
+    }
+    var dots = keys
+      .map(function (key) {
+        var pt = Nexus.ROLE_POINT_TYPES && Nexus.ROLE_POINT_TYPES[key];
+        var color = (pt && pt.color) || "#7d8fa3";
+        var label = (pt && pt.label) || key;
+        return (
+          '<span class="menu-metric-dot" style="--metric-color:' +
+          color +
+          '" title="' +
+          label +
+          '" aria-label="' +
+          label +
+          '"></span>'
+        );
+      })
+      .join("");
+    return (
+      '<span class="menu-metric-corner" aria-hidden="false">' + dots + "</span>"
+    );
+  }
+
   function paintAction(action, onClick, host) {
     var button = document.createElement("button");
     button.type = "button";
@@ -343,6 +383,7 @@ window.Nexus = window.Nexus || {};
           "</span>"
         : "";
     button.innerHTML =
+      metricCornerHtml(action.metrics) +
       "<strong>" +
       action.label +
       badge +
@@ -385,8 +426,10 @@ window.Nexus = window.Nexus || {};
     closeMenu();
     var ui = api.getUi && api.getUi();
     if (ui) {
-      ui.homeOpen = true;
+      ui.homeOpen = false;
       ui.inspectedZoneId = null;
+      ui.dockTab = "devices";
+      ui.inspectedDevice = ui.inspectedDevice || "thermo";
     }
     if (api.commit) {
       api.commit(api.getState());
@@ -606,7 +649,7 @@ window.Nexus = window.Nexus || {};
   function kindLabel(kind) {
     return (
       (Nexus.STADT_AKTE_KIND_LABELS && Nexus.STADT_AKTE_KIND_LABELS[kind]) ||
-      (kind === "mandate" ? "Auftrag" : kind === "pressure" ? "Druck" : "Hinweis")
+      (kind === "mandate" ? "Auftrag" : kind === "pressure" ? "Skandal" : "Erlass")
     );
   }
 
@@ -623,13 +666,10 @@ window.Nexus = window.Nexus || {};
         }
       });
       if (card.pressure.orKarma) {
-        fx.push({ key: "karma", amount: -card.pressure.orKarma });
+        fx.push({ key: "karmaOr", amount: -card.pressure.orKarma });
       }
       if (card.pressure.orRisk) {
         fx.push({ key: "risk", amount: card.pressure.orRisk });
-      }
-      if (card.pressure.karmaGain) {
-        fx.push({ key: "karma", amount: card.pressure.karmaGain });
       }
       return fx;
     }
@@ -692,7 +732,7 @@ window.Nexus = window.Nexus || {};
     host.hidden = false;
     host.innerHTML =
       "<div class='akte-pressure-card'>" +
-      "<p class='akte-pressure-kicker'>Druckstück · Antwort für " +
+      "<p class='akte-pressure-kicker'>Skandal · Antwort für " +
       (to ? to.name : "Mitspieler") +
       "</p>" +
       "<h3>" +
@@ -737,7 +777,7 @@ window.Nexus = window.Nexus || {};
     host.hidden = false;
     host.innerHTML =
       "<div class='akte-pressure-card'>" +
-      "<p class='akte-pressure-kicker'>Druckstück · Ziel wählen</p>" +
+      "<p class='akte-pressure-kicker'>Skandal · Ziel wählen</p>" +
       "<h3>" +
       (card.name || "Akte") +
       "</h3>" +
@@ -771,13 +811,204 @@ window.Nexus = window.Nexus || {};
     }
   }
 
+  function commitOpenCard(marketIndex, opts, fromNode) {
+    opts = opts || {};
+    var Hand = Nexus.UI && Nexus.UI.Hand;
+    if (Hand && Hand.isBusy && Hand.isBusy()) {
+      return;
+    }
+    var finish = function () {
+      var base = api.getState();
+      var next = Nexus.takeProject(base, marketIndex, opts);
+      if (next !== base) {
+        Nexus.Sfx.play("card");
+        api.commit(next);
+      }
+    };
+    if (Hand && Hand.playFromNode && fromNode && fromNode.getBoundingClientRect) {
+      Hand.playFromNode(fromNode, finish);
+      return;
+    }
+    if (Hand && Hand.playCardData) {
+      var market = (api.getState().projectMarket || [])[marketIndex];
+      Hand.playCardData(market || opts.card || {}, fromNode || null, finish);
+      return;
+    }
+    finish();
+  }
+
+  function openGiftSpTarget(marketIndex, card, fromNode) {
+    var state = api.getState();
+    var me = Nexus.currentPlayer(state);
+    var others = (state.players || []).filter(function (p) {
+      return me && p.id !== me.id;
+    });
+    if (!others.length) {
+      Nexus.Sfx.play("error");
+      return;
+    }
+    var fromRect = fromNode && fromNode.getBoundingClientRect
+      ? fromNode.getBoundingClientRect()
+      : null;
+    if (Nexus.Overlay && Nexus.Overlay.open) {
+      Nexus.Overlay.open({
+        id: "card-gift-sp",
+        dismissible: true,
+        layer: "card-play",
+        mount: function (slot) {
+          var wrap = document.createElement("div");
+          wrap.className = "nx-card is-briefing is-phone";
+          wrap.innerHTML =
+            '<span class="nx-card-corner" aria-hidden="true"></span>' +
+            '<div class="nx-card-phone-layout">' +
+            '<p class="nx-card-phone-ask">Wem schenkst du 1 SP?</p>' +
+            "<p class='nx-card-text'>" +
+            (UI.escapeHtml ? UI.escapeHtml(card.name || "Punkte-Schenkung") : card.name || "Punkte-Schenkung") +
+            "</p>" +
+            '<p class="nx-card-text">' +
+            (UI.escapeHtml
+              ? UI.escapeHtml(card.text || "Der Punkt kommt neu dazu — nicht von dir.")
+              : card.text || "Der Punkt kommt neu dazu — nicht von dir.") +
+            "</p>" +
+            '<div class="nx-card-phone-actions" data-actions></div>' +
+            "</div>";
+          var actions = wrap.querySelector("[data-actions]");
+          others.forEach(function (p) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "nx-btn";
+            btn.textContent = p.name;
+            btn.addEventListener("click", function () {
+              Nexus.Overlay.close();
+              var Hand = Nexus.UI && Nexus.UI.Hand;
+              var finish = function () {
+                var base = api.getState();
+                var next = Nexus.takeProject(base, marketIndex, { targetId: p.id });
+                if (next !== base) {
+                  Nexus.Sfx.play("card");
+                  api.commit(next);
+                }
+              };
+              if (Hand && Hand.playCardData) {
+                Hand.playCardData(card, fromRect, finish);
+              } else {
+                finish();
+              }
+            });
+            actions.appendChild(btn);
+          });
+          slot.appendChild(wrap);
+        }
+      });
+      return;
+    }
+    var host = ensurePressureHost();
+    host.hidden = false;
+    host.innerHTML =
+      "<div class='akte-pressure-card'>" +
+      "<p class='akte-pressure-kicker'>Punkte-Schenkung · Ziel wählen</p>" +
+      "<h3>" +
+      (card.name || "Akte") +
+      "</h3>" +
+      "<p>" +
+      (card.text || "") +
+      "</p>" +
+      "<div class='akte-pressure-actions' id='akte-gift-list'></div>" +
+      "<button type='button' class='btn btn-ghost' id='akte-gift-cancel'>Abbrechen</button>" +
+      "</div>";
+    var list = host.querySelector("#akte-gift-list");
+    others.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = p.name;
+      b.addEventListener("click", function () {
+        var next = Nexus.takeProject(api.getState(), marketIndex, { targetId: p.id });
+        if (next !== api.getState()) {
+          Nexus.Sfx.play("card");
+          api.commit(next);
+        }
+      });
+      list.appendChild(b);
+    });
+    var cancel = host.querySelector("#akte-gift-cancel");
+    if (cancel) {
+      cancel.addEventListener("click", function () {
+        host.hidden = true;
+        host.innerHTML = "";
+      });
+    }
+  }
+
+  function playDrawFromPile(card, opts) {
+    opts = opts || {};
+    if (!card || !drawPile || document.body.classList.contains("is-card-draw-anim")) {
+      return;
+    }
+    var reduce =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pileRect = drawPile.getBoundingClientRect();
+    var toOpen = opts.to === "open";
+    var targetHost = document.getElementById(toOpen ? "project-fan" : "hand-fan");
+    var targetRect = targetHost ? targetHost.getBoundingClientRect() : null;
+    var ghost = el("div", "akte-draw-ghost nx-card is-" + (card.kind || "briefing"));
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.innerHTML =
+      '<span class="nx-card-kind">' +
+      kindLabel(card.kind || "briefing") +
+      '</span><h3 class="nx-card-title">' +
+      (card.name || "Akte") +
+      "</h3>";
+    ghost.style.left = pileRect.left + "px";
+    ghost.style.top = pileRect.top + "px";
+    ghost.style.width = Math.max(48, pileRect.width) + "px";
+    ghost.style.height = Math.max(68, pileRect.height) + "px";
+    document.body.appendChild(ghost);
+    document.body.classList.add("is-card-draw-anim");
+    drawPile.classList.add("is-drawing");
+    if (Nexus.Sfx && Nexus.Sfx.play) {
+      Nexus.Sfx.play("card");
+    }
+    var targetX = targetRect
+      ? targetRect.left + Math.min(toOpen ? 72 : 40, targetRect.width * 0.2)
+      : pileRect.left + 120;
+    var targetY = targetRect
+      ? targetRect.top + (toOpen ? 28 : 0)
+      : pileRect.top - 20;
+    window.requestAnimationFrame(function () {
+      ghost.classList.add("is-fly");
+      ghost.style.transform =
+        "translate(" +
+        (targetX - pileRect.left) +
+        "px," +
+        (targetY - pileRect.top) +
+        "px) rotate(-8deg) scale(" +
+        (toOpen ? "1.35" : "1.05") +
+        ")";
+      ghost.style.opacity = "0.15";
+    });
+    window.setTimeout(
+      function () {
+        if (ghost.parentNode) {
+          ghost.parentNode.removeChild(ghost);
+        }
+        document.body.classList.remove("is-card-draw-anim");
+        if (drawPile) {
+          drawPile.classList.remove("is-drawing");
+        }
+      },
+      reduce ? 120 : 520
+    );
+  }
+
   function renderFan(state) {
     fan.classList.add("nx-project-fan");
     fan.innerHTML = "";
     if (state && state.screen === "game") {
       var marketLabel = document.createElement("p");
       marketLabel.className = "akte-fan-label nx-rail-label";
-      marketLabel.textContent = "Offene Angebote";
+      marketLabel.textContent = "Offene Karten";
       fan.appendChild(marketLabel);
     }
     var market = (state && state.projectMarket) || [];
@@ -795,8 +1026,14 @@ window.Nexus = window.Nexus || {};
         }
       });
       var effectFx = cardFxList(card);
-      var dimmed = !offer.allowed || !!state.pendingPressure;
       var kind = card.kind || "briefing";
+      /* Offene Druck-Karten: Take-Kosten + „oder Karma“; Zahlungsdetail steht im Text. */
+      if (kind === "pressure") {
+        effectFx = effectFx.filter(function (bit) {
+          return bit.key === "karmaOr" || bit.key === "risk";
+        });
+      }
+      var dimmed = !offer.allowed || !!state.pendingPressure;
       if (UI.cardShellHtml) {
         button.className = "nx-card is-" + kind + (dimmed ? " is-dimmed" : "");
         button.innerHTML =
@@ -829,12 +1066,14 @@ window.Nexus = window.Nexus || {};
       }
       button.disabled = dimmed;
       button.setAttribute("data-help-title", card.name);
-      var takeHint =
-        kind === "briefing"
+      var isGift = !!(card.effects && card.effects.giftSp);
+      var takeHint = isGift
+        ? " Sofort: wähle, wem du 1 SP schenkst (nicht von dir)."
+        : kind === "briefing"
           ? " Sofort ausspielen."
           : kind === "mandate"
             ? " Kommt auf deine Hand (Auftrag)."
-            : " Kommt auf deine Hand (Druck).";
+            : " Kommt auf deine Hand (Skandal).";
       button.setAttribute(
         "data-help",
         (card.text || "") + takeHint + (offer.reason && !offer.allowed ? " " + offer.reason : "")
@@ -844,24 +1083,68 @@ window.Nexus = window.Nexus || {};
           Nexus.Sfx.play("error");
           return;
         }
-        var base = api.getState();
-        var next = Nexus.takeProject(base, index);
-        if (next !== base) {
-          Nexus.Sfx.play("card");
-          api.commit(next);
+        if (Nexus.UI && Nexus.UI.Hand && Nexus.UI.Hand.isBusy && Nexus.UI.Hand.isBusy()) {
+          return;
         }
+        if (isGift) {
+          openGiftSpTarget(index, card, button);
+          return;
+        }
+        commitOpenCard(index, { card: card }, button);
       });
       projectRow.appendChild(button);
     });
     if (market.length) {
       fan.appendChild(projectRow);
     }
-    if (drawBtn) {
-      drawBtn.classList.add("nx-btn", "is-ghost");
-      var drawOffer = Nexus.getInnovationDrawOffer ? Nexus.getInnovationDrawOffer(state) : { allowed: false };
-      drawBtn.disabled = !drawOffer.allowed || !!state.pendingPressure;
-      drawBtn.title = drawOffer.reason || "Stadtakte ziehen";
-      drawBtn.hidden = Nexus.isHotSeatShield(state) || !state || state.screen !== "game";
+    var marketIds = market.map(function (c) {
+      return c.id;
+    });
+    if (lastOpenMarketIds && lastOpenMarketIds.length === 3) {
+      market.forEach(function (card) {
+        if (card && lastOpenMarketIds.indexOf(card.id) < 0) {
+          playDrawFromPile(card, { to: "open" });
+        }
+      });
+    }
+    lastOpenMarketIds = marketIds;
+    if (drawPile) {
+      var deckLen = ((state && state.innovationDeck) || []).length;
+      var hideDraw = Nexus.isHotSeatShield(state) || !state || state.screen !== "game";
+      drawPile.hidden = hideDraw;
+      drawPile.setAttribute("data-count", String(deckLen));
+      var countEl = drawPile.querySelector(".akte-draw-pile-count");
+      if (countEl) {
+        countEl.textContent = String(deckLen);
+      }
+      var drawColEl = document.getElementById("akte-draw-col");
+      if (drawColEl) {
+        drawColEl.hidden = hideDraw;
+      }
+      var discardEl = document.getElementById("btn-discard-hand");
+      var uiRef = api.getUi ? api.getUi() : null;
+      if (discardEl) {
+        var canUseDiscard =
+          !hideDraw &&
+          state.turnPhase === "build" &&
+          !state.pendingPressure &&
+          Nexus.currentPlayer(state) &&
+          (Nexus.currentPlayer(state).handCards || []).length > 0;
+        discardEl.disabled = !canUseDiscard && !(uiRef && uiRef.discardMode);
+        discardEl.hidden = hideDraw;
+        var discarding = !!(uiRef && uiRef.discardMode);
+        if (discarding && !canUseDiscard) {
+          uiRef.discardMode = false;
+          discarding = false;
+        }
+        discardEl.classList.toggle("is-active", discarding);
+        discardEl.setAttribute("aria-pressed", discarding ? "true" : "false");
+        document.body.classList.toggle("is-discard-mode", discarding);
+      }
+    }
+    if (state && state.lastDrawnCard && !Nexus.isHotSeatShield(state)) {
+      playDrawFromPile(state.lastDrawnCard);
+      state.lastDrawnCard = null;
     }
     if (Nexus.UI && Nexus.UI.Hand && Nexus.UI.Hand.render) {
       Nexus.UI.Hand.render(state, api.getUi ? api.getUi() : null);
@@ -1019,13 +1302,10 @@ window.Nexus = window.Nexus || {};
       options +
       "</select></label>" +
       "<button type='button' id='dev-event-fire'>Ereignis starten</button>" +
-      "<p>Special einmalig freischalten</p>" +
-      "<button type='button' id='dev-tile-stop'>Halt</button>" +
-      "<button type='button' id='dev-tile-garage'>Garagen</button>" +
-      "<button type='button' id='dev-tile-depot'>E-Taxi</button>" +
-      "<button type='button' id='dev-tile-park'>Park</button>" +
-      "<button type='button' id='dev-tile-workshop'>Werkstatt</button>" +
-      "<button type='button' id='dev-fill-city'>Stadt füllen</button>";
+      "<button type='button' id='dev-fill-city'>Stadt füllen</button>" +
+      "<p>Win-Simulator</p>" +
+      "<label>Gewinner<select id='dev-win-select'><option value='current'>Aktuelle Person</option></select></label>" +
+      "<button type='button' id='dev-win-fire'>Sieg simulieren</button>";
     document.body.appendChild(devRunPanel);
     makeDevPanelDraggable(devRunPanel);
     devRunPanel.addEventListener("click", function (event) {
@@ -1046,25 +1326,41 @@ window.Nexus = window.Nexus || {};
         }
         return;
       }
-      var tileMap = {
-        "dev-tile-stop": "taxi",
-        "dev-tile-garage": "garage",
-        "dev-tile-depot": "taxi",
-        "dev-tile-park": "park",
-        "dev-tile-workshop": "workshop"
-      };
-      if (tileMap[id] && Nexus.devForceSpecialTile) {
-        var tiled = Nexus.devForceSpecialTile(state, tileMap[id]);
-        if (tiled !== state) {
-          api.commit(tiled, { skipAutoHarvest: true });
-        }
-        return;
-      }
       if (id === "dev-fill-city" && api.fillCity) {
         api.fillCity();
       }
+      if (id === "dev-win-fire" && Nexus.devForceWin) {
+        var winSelect = document.getElementById("dev-win-select");
+        var winId = winSelect && winSelect.value;
+        var won = Nexus.devForceWin(state, winId);
+        if (won !== state) {
+          api.commit(won, { skipAutoHarvest: true });
+        }
+      }
     });
     return devRunPanel;
+  }
+
+  function syncDevWinSelect(state) {
+    var select = document.getElementById("dev-win-select");
+    if (!select || !state || !state.players) {
+      return;
+    }
+    var prev = select.value || "current";
+    var html = "<option value='current'>Aktuelle Person</option>";
+    state.players.forEach(function (p, i) {
+      var role = Nexus.ROLES_BY_ID && Nexus.ROLES_BY_ID[p.roleId];
+      var label =
+        (role && role.name) ||
+        p.name ||
+        "Spieler " + (i + 1);
+      html += "<option value='" + p.id + "'>" + label + "</option>";
+    });
+    select.innerHTML = html;
+    var stillThere = Array.prototype.some.call(select.options, function (opt) {
+      return opt.value === prev;
+    });
+    select.value = stillThere ? prev : "current";
   }
 
   function sync(state) {
@@ -1075,8 +1371,12 @@ window.Nexus = window.Nexus || {};
     renderChapter(state);
     renderEnd(state);
     stampHelp(state);
+    if (state.screen !== "game") {
+      lastOpenMarketIds = null;
+    }
     if (state.devRun && state.screen === "game") {
       ensureDevRunPanel().hidden = false;
+      syncDevWinSelect(state);
     } else if (devRunPanel) {
       devRunPanel.hidden = true;
     }
@@ -1127,6 +1427,7 @@ window.Nexus = window.Nexus || {};
     menu = el("div", "field-menu");
     menu.hidden = true;
     tip = el("div", "nx-tip");
+    tip.id = "nx-tip";
     tip.hidden = true;
     tip.setAttribute("role", "tooltip");
     guide = el("aside", "guide-panel");
@@ -1142,28 +1443,62 @@ window.Nexus = window.Nexus || {};
     fan.id = "project-fan";
     inbox = el("div", "hand-fan dossier-hand");
     inbox.id = "hand-fan";
-    drawBtn = el("button", "btn akte-draw", "Akte ziehen");
-    drawBtn.type = "button";
-    drawBtn.id = "btn-draw-akte";
-    drawBtn.addEventListener("click", function () {
-      var base = api.getState();
-      var next = Nexus.drawInnovationCard(base);
-      if (next !== base) {
-        Nexus.Sfx.play("card");
-        api.commit(next);
-        var karmaPill = document.getElementById("karma-pill") || document.getElementById("risk-pill");
-        if (karmaPill) {
-          karmaPill.classList.remove("is-draw-pulse");
-          void karmaPill.offsetWidth;
-          karmaPill.classList.add("is-draw-pulse");
-        }
+    var drawCol = el("div", "akte-draw-col");
+    drawCol.id = "akte-draw-col";
+    var discardBtn = el("button", "akte-discard-slot");
+    discardBtn.type = "button";
+    discardBtn.id = "btn-discard-hand";
+    discardBtn.title = "Handkarte ablegen";
+    discardBtn.setAttribute("aria-pressed", "false");
+    discardBtn.setAttribute("aria-label", "Handkarte ablegen");
+    discardBtn.innerHTML =
+      '<span class="akte-discard-back" aria-hidden="true"></span>' +
+      '<span class="akte-discard-mid" aria-hidden="true"></span>' +
+      '<span class="akte-discard-face" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" focusable="false">' +
+      '<path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v8h-2V9zm4 0h2v8h-2V9zM7 9h2v8H7V9zm-1 12h12a1 1 0 0 0 1-1V8H5v12a1 1 0 0 0 1 1z"/>' +
+      "</svg></span>";
+    discardBtn.addEventListener("click", function () {
+      var ui = api.getUi && api.getUi();
+      var st = api.getState && api.getState();
+      if (!ui || !st || st.screen !== "game" || Nexus.isHotSeatShield(st)) {
+        return;
+      }
+      if (st.turnPhase !== "build" || st.pendingPressure) {
         if (Nexus.pushToast) {
-          Nexus.pushToast("Neue Karte auf der Hand. Karma und Ereignisse können davon abhängen.");
+          Nexus.pushToast("Ablegen nur in der Bauphase.");
         }
-      } else {
-        Nexus.Sfx.play("error");
+        return;
+      }
+      var me = Nexus.currentPlayer(st);
+      if (!me || !(me.handCards || []).length) {
+        if (Nexus.pushToast) {
+          Nexus.pushToast("Keine Handkarte zum Ablegen.");
+        }
+        return;
+      }
+      ui.discardMode = !ui.discardMode;
+      discardBtn.classList.toggle("is-active", !!ui.discardMode);
+      discardBtn.setAttribute("aria-pressed", ui.discardMode ? "true" : "false");
+      document.body.classList.toggle("is-discard-mode", !!ui.discardMode);
+      if (ui.discardMode && Nexus.pushToast) {
+        Nexus.pushToast("Tippe eine Handkarte zum Ablegen.");
+      }
+      if (Nexus.render) {
+        Nexus.render(st, ui);
       }
     });
+    drawPile = el("div", "akte-draw-pile");
+    drawPile.id = "akte-draw-pile";
+    drawPile.setAttribute("aria-hidden", "true");
+    drawPile.innerHTML =
+      '<span class="akte-draw-pile-back" aria-hidden="true"></span>' +
+      '<span class="akte-draw-pile-mid" aria-hidden="true"></span>' +
+      '<span class="akte-draw-pile-face" aria-hidden="true"></span>' +
+      '<span class="akte-draw-pile-count">0</span>';
+    drawCol.appendChild(discardBtn);
+    drawCol.appendChild(drawPile);
+    drawBtn = null;
     chapter = el("div", "chapter-chip");
     chapter.hidden = true;
     document.body.appendChild(menu);
@@ -1175,9 +1510,25 @@ window.Nexus = window.Nexus || {};
       cardDock.id = "nx-card-dock";
       document.body.appendChild(cardDock);
     }
-    cardDock.appendChild(drawBtn);
+    cardDock.appendChild(drawCol);
     cardDock.appendChild(fan);
     cardDock.appendChild(inbox);
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") {
+        return;
+      }
+      var ui = api.getUi && api.getUi();
+      if (!ui || !ui.discardMode) {
+        return;
+      }
+      ui.discardMode = false;
+      discardBtn.classList.remove("is-active");
+      discardBtn.setAttribute("aria-pressed", "false");
+      document.body.classList.remove("is-discard-mode");
+      if (Nexus.render) {
+        Nexus.render(api.getState(), ui);
+      }
+    });
     ensurePressureHost();
     var top = document.querySelector(".topbar-row--main");
     if (top) {
@@ -1185,20 +1536,7 @@ window.Nexus = window.Nexus || {};
     }
     var dock = document.getElementById("dock");
     if (dock) {
-      dock.classList.add("is-tab-goals");
-      var tabs = el("div", "dock-tabs");
-      [["goals", "Ziele"], ["market", "Markt"], ["field", "Feld"]].forEach(
-        function (pair) {
-          var button = el("button", "btn", pair[1]);
-          button.type = "button";
-          button.addEventListener("click", function () {
-            dock.classList.remove("is-tab-goals", "is-tab-field", "is-tab-city", "is-tab-market");
-            dock.classList.add("is-tab-" + pair[0]);
-          });
-          tabs.appendChild(button);
-        }
-      );
-      dock.insertBefore(tabs, dock.firstChild);
+      dock.classList.remove("is-tab-goals", "is-tab-field", "is-tab-city", "is-tab-market");
     }
     /* #end-eval liegt fest in index.html */
     if (window.location.search.indexOf("debug") !== -1) {
@@ -1307,10 +1645,9 @@ window.Nexus = window.Nexus || {};
     document.getElementById("setup-beginner").addEventListener("change", function (event) {
       beginner = !!event.target.checked;
     });
-    document.getElementById("btn-guide").addEventListener("click", function () {
-      guide.hidden = !guide.hidden;
-      renderGuide("bogen");
-    });
+    if (guide) {
+      guide.hidden = true;
+    }
     guide.addEventListener("click", function (event) {
       var key = event.target.getAttribute && event.target.getAttribute("data-guide");
       if (key) {
@@ -1341,6 +1678,9 @@ window.Nexus = window.Nexus || {};
       if (event.key === "Escape") {
         closeMenu();
         guide.hidden = true;
+        if (Nexus.hideMoveTip) {
+          Nexus.hideMoveTip();
+        }
       }
       if (event.key === "u" && api) {
         var undone = Nexus.undo(api.getState());

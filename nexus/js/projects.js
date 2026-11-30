@@ -1,6 +1,6 @@
 window.Nexus = window.Nexus || {};
 
-/* Offene Angebote: gemischte Stadtakten (Hinweis / Auftrag / Druck). */
+/* Offene Karten: gemischte Stadtakten (Erlass / Auftrag / Skandal). Max. 1 Take/Zug. */
 (function (Nexus) {
   var MARKET_KINDS = ["briefing", "mandate", "pressure"];
 
@@ -236,7 +236,8 @@ window.Nexus = window.Nexus || {};
     };
   }
 
-  function take(state, index) {
+  function take(state, index, opts) {
+    opts = opts || {};
     if (!state || state.turnPhase !== "build") {
       return state;
     }
@@ -248,6 +249,9 @@ window.Nexus = window.Nexus || {};
     if (!player || index < 0 || index >= market.length) {
       return state;
     }
+    if (player.tookOpenCardThisTurn) {
+      return state;
+    }
     var card = market[index];
     if (!isMarketEligible(card, state)) {
       return state;
@@ -257,6 +261,18 @@ window.Nexus = window.Nexus || {};
       return state;
     }
     var kind = cardKind(card);
+    var giftAmt = (card.effects && card.effects.giftSp) || 0;
+    if (isBriefing(card) && giftAmt > 0) {
+      if (!opts.targetId || opts.targetId === player.id) {
+        return state;
+      }
+      var giftOk = (state.players || []).some(function (p) {
+        return p.id === opts.targetId;
+      });
+      if (!giftOk) {
+        return state;
+      }
+    }
     if (!isBriefing(card)) {
       var handLimit = (Nexus.CONSTANTS && Nexus.CONSTANTS.HAND_LIMIT) || 7;
       if ((player.handCards || []).length >= handLimit) {
@@ -270,18 +286,25 @@ window.Nexus = window.Nexus || {};
         return state;
       }
       nextPlayer = applyEffects(player, card);
-      nextPlayer = Object.assign({}, nextPlayer, { resources: pay(nextPlayer.resources, cost) });
-      logText = "Ausschreibung: " + card.name + ". " + (card.text || "");
+      nextPlayer = Object.assign({}, nextPlayer, {
+        resources: pay(nextPlayer.resources, cost),
+        tookOpenCardThisTurn: true
+      });
+      logText =
+        giftAmt > 0
+          ? "Ausschreibung: " + card.name + " — SP-Schenkung."
+          : "Ausschreibung: " + card.name + ". " + (card.text || "");
     } else {
       nextPlayer = Object.assign({}, player, {
         resources: pay(player.resources, cost),
         handCards: (player.handCards || []).concat([makeHandCard(card)]),
         greenInnovationCards:
           (player.greenInnovationCards || 0) + (card.category === "green" ? 1 : 0),
-        innovationCardsTotal: (player.innovationCardsTotal || 0) + 1
+        innovationCardsTotal: (player.innovationCardsTotal || 0) + 1,
+        tookOpenCardThisTurn: true
       });
       logText =
-        (kind === "mandate" ? "Auftrag genommen: " : "Druckstück genommen: ") +
+        (kind === "mandate" ? "Auftrag genommen: " : "Skandal genommen: ") +
         card.name +
         ".";
     }
@@ -295,6 +318,28 @@ window.Nexus = window.Nexus || {};
       })
     });
     next = ensureMarket(next);
+    if (isBriefing(card) && giftAmt > 0 && Nexus.awardRolePoints) {
+      next = Nexus.awardRolePoints(
+        next,
+        opts.targetId,
+        giftAmt,
+        card.name || "Punkte-Schenkung"
+      );
+      var giftName = "";
+      (next.players || []).forEach(function (p) {
+        if (p.id === opts.targetId) {
+          giftName = p.name;
+        }
+      });
+      logText =
+        "Ausschreibung: " +
+        card.name +
+        " — " +
+        giftAmt +
+        " SP an " +
+        giftName +
+        " (neu, nicht vom eigenen Konto).";
+    }
     next.log = [
       {
         round: state.round,
@@ -318,11 +363,14 @@ window.Nexus = window.Nexus || {};
       return { allowed: false, reason: "Nur in der Bauphase.", cost: cost, card: card };
     }
     if (state.pendingPressure) {
-      return { allowed: false, reason: "Zuerst Druckstück klären.", cost: cost, card: card };
+      return { allowed: false, reason: "Zuerst Skandal klären.", cost: cost, card: card };
     }
     var player = state.players[state.currentPlayerIndex];
     if (!player || !afford(player.resources, cost)) {
       return { allowed: false, reason: "Ressourcen fehlen.", cost: cost, card: card };
+    }
+    if (player.tookOpenCardThisTurn) {
+      return { allowed: false, reason: "Pro Zug nur eine offene Karte.", cost: cost, card: card };
     }
     if (!isBriefing(card)) {
       var handLimit = (Nexus.CONSTANTS && Nexus.CONSTANTS.HAND_LIMIT) || 7;

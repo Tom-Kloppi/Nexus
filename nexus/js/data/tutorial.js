@@ -35,8 +35,8 @@ Nexus.TUTORIAL_STEPS = [
     section: "story",
     scene: "setup",
     target: "#setup-length",
-    title: "Übung und Auswertung",
-    body: "Jede Runde ist eine Woche. Woche 1 ist Übung und zählt nicht. Danach 12 oder 16 Wertungswochen. Wer zuerst 10 eigene Punkte hat, gewinnt. Bei Gleichstand entscheidet das Karma."
+    title: "Wochen und Auswertung",
+    body: "Jede Runde ist eine Woche — 12 oder 16 insgesamt. Wer zuerst 10 eigene Punkte hat, gewinnt. Bei Gleichstand entscheidet das Karma."
   },
   {
     id: "setup-welcome",
@@ -60,7 +60,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "setup",
     target: "#setup-length",
     title: "Spieldauer",
-    body: "3 Monate = Übung + 12 Wochen. 4 Monate = Übung + 16 Wochen. Nur deine eigenen Punkte führen zum Sieg."
+    body: "3 Monate = 12 Wochen. 4 Monate = 16 Wochen. Nur deine eigenen Punkte führen zum Sieg."
   },
   {
     id: "setup-table",
@@ -101,7 +101,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: ".brand",
     title: "Verbleibende Wochen",
-    body: "Oben links siehst du die Übungswoche oder wie viele Wochen noch bleiben. Am Ende wird ausgewertet, falls niemand vorher 10 Punkte hat."
+    body: "Oben links siehst du, wie viele Wochen noch bleiben. Am Ende wird ausgewertet, falls niemand vorher 10 Punkte hat."
   },
   {
     id: "hud-turn",
@@ -166,7 +166,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#table-hint",
     title: "Tipp-Zeile",
-    body: "In der Übungswoche erklärt diese Zeile Schritt für Schritt, was du tun kannst. Später kommen kurze Tipps, wenn du eine Weile nichts tippst."
+    body: "Oben in der Leiste, zwischen Punkten und Charakteren, erscheinen kurze Tipps zum aktuellen Zug."
   },
   {
     id: "home-tile",
@@ -175,7 +175,7 @@ Nexus.TUTORIAL_STEPS = [
     target: "#district-canvas",
     fallback: "#map-viewport",
     title: "Dein Startfeld",
-    body: "Dein Startfeld liefert jede Runde etwas von allen drei Ressourcen. Antippen öffnet die Geräte."
+    body: "Dein Startfeld liefert jede Runde etwas von allen drei Ressourcen. Antippen öffnet die Leitzentrale zum Ausbau. Geräte liegen im Tab rechts."
   },
   {
     id: "expand-tile",
@@ -190,9 +190,8 @@ Nexus.TUTORIAL_STEPS = [
     id: "legend",
     section: "district",
     scene: "build",
-    dock: true,
-    legend: true,
-    target: "#board-legend",
+    target: "#map-viewport",
+    fallback: "#district-canvas",
     title: "Was die Farben bedeuten",
     body: "Wohnen, Strom, Daten, Verkehr und mehr. Der farbige Rand zeigt, wem ein Feld gehört."
   },
@@ -229,7 +228,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#project-fan",
     title: "Karten",
-    body: "Hier liegen offene Angebote und deine Handkarten. Einmal pro Zug kannst du eine neue Akte ziehen."
+    body: "Hier liegen offene Karten und deine Hand. Pro Zug eine offene Karte; von der Hand so viele du willst. Die neue Akte kommt automatisch vom Stapel."
   },
   {
     id: "trade-btn",
@@ -245,7 +244,7 @@ Nexus.TUTORIAL_STEPS = [
     scene: "build",
     target: "#btn-end-round",
     title: "Zug beenden",
-    body: "Beendet deinen Zug. In der Übungswoche erst nach dem kostenlosen Nachbarfeld. Danach geht das Gerät weiter."
+    body: "Beendet deinen Zug. Am Anfang erst nach dem kostenlosen Nachbarfeld. Danach geht das Gerät weiter."
   },
   {
     id: "expand-types",
@@ -313,7 +312,7 @@ Nexus.TUTORIAL_STEPS = [
     target: "#btn-role-reveal-ok",
     fallback: "#role-reveal-modal .modal-card",
     title: "Figuren zeigen",
-    body: "Zu Beginn liegen alle Figuren und Ziele offen. Danach startet die Übungswoche."
+    body: "Zu Beginn liegen alle Figuren und Ziele offen. Danach startet Woche 1."
   },
   {
     id: "handoff",

@@ -11,7 +11,7 @@ Agents: diese Datei für Setup-/Event-/Sieg-Copy und Speeshain-Kontext lesen. Da
 
 - **Stadt:** Speeshain.
 - **Vorgeschichte:** Lange Amtszeit von Bürgermeister Günter Grottgrüber → Bürgerinitiative **#GünterGehWeg / #GGW** → Rücktritt nach Shitstorm.
-- **Pilotprojekt:** Kandidat\*innen beweisen in einer Probezeit (Übungswoche + 12 bzw. 16 Wertungswochen), dass sie ihre **Ziele** umsetzen. UI-Ton: einfache Sätze für Anfänger.
+- **Pilotprojekt:** Kandidat\*innen beweisen in einer Probezeit (12 bzw. 16 Wochen), dass sie ihre **Ziele** umsetzen. UI-Ton: einfache Sätze für Anfänger.
 - **Zugelosene Stadtteile** als Testgebiete. Am Tisch kennt man Parteizugehörigkeit / grobe Ausrichtung; die genaue Siegstrategie bleibt zunächst undeutlich.
 - **Kernziel:** Wohl und Verbesserung der Stadt; Kooperation trotz unterschiedlicher Werte.
 - **Auswertung:** Umsetzungen vs. Versprechen und Zufriedenheit. Bei sehr ähnlichen Erfolgen: genauere Analyse bis hin zu **Koalition** (Flavor; Code-Koalition nur wenn DESIGN sie vorsieht).
@@ -26,7 +26,7 @@ Agents: diese Datei für Setup-/Event-/Sieg-Copy und Speeshain-Kontext lesen. Da
 | Rollen-Reveal | Kandidatur / Ziel, öffentlich am Tisch; Karten untereinander |
 | Events | Stadtpolitik Speeshain: Wetter, Netz, Presse, Protest, Lobby, Cyber — nicht generisches Tech-Demo |
 | Sieg-Copy | Ziel erreicht / Karma-Tiebreak / (Flavor) Koalition |
-| Anleitung / Übungswoche | Wochen = Runden; erste Woche üben mit Coach; Geräte am Startfeld; Felder; Karma |
+| Anleitung | Wochen = Runden; Overlay-Anleitung; Geräte am Startfeld; Felder; Karma |
 
 ---
 
@@ -60,6 +60,7 @@ Stadtpolitik-Erweiterung: Steuern/Genehmigungen/Förderungen nur als Flavor in T
 
 ---
 
-## Charaktere (Kurz)
+## Charaktere
 
-Siehe CAST. PDF-Namen: Mira Blüte (ÖZP/Öko), Heinz Kohle (AfAP/Komfort), Jürgen Weiß (PdZ/Innovation), Isabella Roth (PPP/Verlässlichkeit), Maria Hinterberger (Wnd/Finanz), Thomas Smurf (Sozial).
+Siehe CAST. Längere Bios (aus Konzeptpapier) liegen in `nexus/js/data/roles.js` als `bio` / `title` / `party` und erscheinen im Start-Reveal.  
+PDF-Namen: Mira Blüte (ÖZP/Öko), Heinz Kohle (AfAP/Komfort), Jürgen Weiß (PdZ/Innovation), Isabella Roth (PPP/Verlässlichkeit), Maria Hinterberger (Wnd/Finanz), Thomas Smurf (Sozial).

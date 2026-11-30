@@ -14,7 +14,7 @@ Nexus.ROLE_POINT_TYPES = {
   eco: { key: "eco", label: "Öko", short: "Öko", color: "#2f9a62" },
   trust: { key: "trust", label: "Verlässlichkeit", short: "Fest", color: "#E02020" },
   finance: { key: "finance", label: "Finanz", short: "Finanz", color: "#F0C000" },
-  innovation: { key: "innovation", label: "Innovation", short: "Neu", color: "#F7F4EC" },
+  innovation: { key: "innovation", label: "Innovation", short: "Neu", color: "#B8B2A4" },
   image: { key: "image", label: "Sozial", short: "Sozial", color: "#1560E0" },
   comfort: { key: "comfort", label: "Komfort", short: "Komfort", color: "#8B5A2B" }
 };
@@ -53,7 +53,10 @@ Nexus.ROLES = {
       alignment: "Umwelt",
       character: "Mira Blüte",
       party: "ÖZP",
-      pitch: "Du setzt auf Wind, Recycling und Parks. Saubere Energie und grüne Felder zählen."
+      title: "Professorin für Wirtschaftsökologie",
+      pitch: "Fahrrad, Solar und Grünflächen — du willst eine ökologische Stadt.",
+      bio:
+        "Frau Prof. Dr. Mira Blüte ist Professorin für Wirtschaftsökologie und Parteivorsitzende der Ökologisch-Zukunftsorientierten Partei (ÖZP). Sie fährt immer mit dem Fahrrad und denkt in Solarpflicht, Begrünung und starken Öffis. In der Probezeit setzt sie radikal auf ökologische Ziele — und sammelt Öko-Punkte, um Speeshain zu gewinnen."
     },
     nexusRoleSheet("eco", "Sammle Öko-Punkte mit Windkraft, Recycling, Parks und grünen Aufträgen.")
   ),
@@ -64,7 +67,10 @@ Nexus.ROLES = {
       alignment: "Sicherheit",
       character: "Isabella Roth",
       party: "PPP",
-      pitch: "Du baust sichere Verwaltung, Kohlekraft und Bahnhöfe. Die Stadt soll auf dich zählen können."
+      title: "Leiterin eines Atomkraftwerks",
+      pitch: "Sicherheit und Verlässlichkeit zuerst — die Stadt soll standhalten.",
+      bio:
+        "Dr. Isabella Roth leitet ein Atomkraftwerk und wird von der Praktischen Polis Partei (PPP) gestützt. Sie fährt E-Auto und hat Respekt vor Cyberangriffen: Datensicherheit und stabile Infrastruktur zählen für sie mehr als schnelle Show. In Speeshain sammelt sie Verlässlichkeits-Punkte."
     },
     nexusRoleSheet("trust", "Sammle Verlässlichkeit mit Verwaltung, Kohlekraft, Bahnhof und Sicherheits-Events.")
   ),
@@ -75,7 +81,10 @@ Nexus.ROLES = {
       alignment: "Wirtschaft",
       character: "Maria Hinterberger",
       party: "Wnd",
-      pitch: "Du setzt auf große Firmen, Serverfarmen und Handel am Markt. Geld soll fließen."
+      title: "Immobilienmaklerin",
+      pitch: "Deals, Firmen und Markt — du willst, dass Geld und Projekte fließen.",
+      bio:
+        "Maria Hinterberger ist Immobilienmaklerin und der Wirtschaft-neu-denken-Partei (Wnd) verbunden. Sie nutzt Fahrrad, Auto oder Öffis — je nachdem, was gerade passt. Sie und ihre Partei wollen ein neues Wirtschaftswunder: Handel, große Betriebe und klare Deals. In der Probezeit sammelt sie Finanz-Punkte."
     },
     nexusRoleSheet("finance", "Sammle Finanz-Punkte mit Großunternehmen, Serverfarm, Lager und Markt.")
   ),
@@ -86,7 +95,10 @@ Nexus.ROLES = {
       alignment: "Zukunft",
       character: "Jürgen Weiß",
       party: "PdZ",
-      pitch: "Du zeigst Technik: Atom, Fabrik und Bahnhof. Innovation soll man sehen."
+      title: "Windpark-Leiter & Uniprofessor",
+      pitch: "Technik und Ideen voran — du baust die Stadt von morgen.",
+      bio:
+        "Jürgen Weiß leitet einen Windpark, lehrt Philosophie und war Ratsvorsitzender der Partei der Zukunft (PdZ). Er segelt gern und denkt langfristig: eine Stadt, in der Fortschritt und Glückseligkeit zusammenpassen. In Speeshain zeigt er Innovation — und sammelt Innovations-Punkte."
     },
     nexusRoleSheet("innovation", "Sammle Innovations-Punkte mit Atom, Fabrik, Bahnhof und Tech-Events.")
   ),
@@ -97,7 +109,10 @@ Nexus.ROLES = {
       alignment: "Sozial",
       character: "Thomas Smurf",
       party: "—",
-      pitch: "Du baust Wohnen, kleine Läden und Parks. Die Menschen sollen mitreden und mitziehen."
+      title: "Ingenieur am Staudamm",
+      pitch: "Zusammenarbeit und Mitmachen — die Stadt gehört allen.",
+      bio:
+        "Dr. Thomas Smurf ist Ingenieur an einem Staudamm und kommt mit der Bahn zur Arbeit. Ihm liegen Zusammenarbeit und Augenhöhe mit den Stadtbewohnerinnen und -bewohnern am Herzen. Sein Ziel: ein gutes, nachhaltiges Leben für alle. In Speeshain sammelt er Sozial-Punkte."
     },
     nexusRoleSheet("image", "Sammle Sozial-Punkte mit Wohnen, Kleinunternehmen, Parks und Zusammenarbeit.")
   ),
@@ -108,7 +123,10 @@ Nexus.ROLES = {
       alignment: "Komfort",
       character: "Heinz Kohle",
       party: "AfAP",
-      pitch: "Du erleichterst den Alltag: Solar, E-Taxi und Lager. Bequem soll es werden."
+      title: "Arbeiter im Kohlekraftwerk",
+      pitch: "Alltag leicht machen — Auto, Wege und Komfort zählen.",
+      bio:
+        "Heinz Kohle arbeitet im Kohlekraftwerk und ist Mitglied der Arbeiter-für-Arbeiter-Partei (AfAP). In seinem Vorort gibt es wenig Infrastruktur — er braucht das Auto. Er will eine Stadt voller Komfort: bessere Straßen, weniger Umwege, schnelle Lösungen. Nachhaltige Lösungen stehen für ihn hinten an. Er sammelt Komfort-Punkte."
     },
     nexusRoleSheet("comfort", "Sammle Komfort-Punkte mit Solar, E-Taxi, Lager und Alltags-Events.")
   )

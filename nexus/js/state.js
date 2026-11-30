@@ -103,6 +103,9 @@ window.Nexus = window.Nexus || {};
     if (effects.ownSp) {
       parts.push((effects.ownSp > 0 ? "+" : "") + effects.ownSp + " SP");
     }
+    if (effects.giftSp) {
+      parts.push("+" + effects.giftSp + " SP schenken");
+    }
     if (effects.freeZoneClaim) {
       parts.push("+" + effects.freeZoneClaim + " Freifeld");
     }
@@ -1163,6 +1166,12 @@ window.Nexus = window.Nexus || {};
     var kindLabel =
       (Nexus.STADT_AKTE_KIND_LABELS && Nexus.STADT_AKTE_KIND_LABELS[granted.cards[0].kind]) ||
       "Akte";
+    next.lastDrawnCard = {
+      id: granted.cards[0].id,
+      name: granted.cards[0].name,
+      kind: granted.cards[0].kind || "briefing",
+      text: granted.cards[0].text || ""
+    };
     next.log = addLog(
       next,
       player.name,
@@ -1203,7 +1212,7 @@ window.Nexus = window.Nexus || {};
       log: addLog(
         state,
         player.name,
-        "Druckstück von " +
+        "Skandal von " +
           ((state.players || []).filter(function (p) {
             return p.id === item.fromId;
           })[0] || { name: "Mitspieler" }).name +
@@ -1350,6 +1359,38 @@ window.Nexus = window.Nexus || {};
     return next;
   }
 
+  function discardHandCard(state, index) {
+    if (state.turnPhase !== "build") {
+      return state;
+    }
+    if (state.pendingPressure) {
+      return state;
+    }
+    var player = currentPlayer(state);
+    if (!player) {
+      return state;
+    }
+    var hand = (player.handCards || []).slice();
+    if (index < 0 || index >= hand.length) {
+      return state;
+    }
+    var card = hand.splice(index, 1)[0];
+    var discard = (state.innovationDiscard || []).slice();
+    if (card && card.id) {
+      discard.push(card.id);
+    }
+    var nextPlayer = Object.assign({}, player, { handCards: hand });
+    var next = Object.assign({}, replacePlayer(state, player.id, nextPlayer), {
+      innovationDiscard: discard,
+      log: addLog(
+        state,
+        player.name,
+        "Handkarte abgelegt: " + ((card && card.name) || "Akte") + "."
+      )
+    });
+    return next;
+  }
+
   function playInnovationCard(state, index, opts) {
     opts = opts || {};
     if (state.turnPhase !== "build") {
@@ -1391,7 +1432,7 @@ window.Nexus = window.Nexus || {};
       next.log = addLog(
         next,
         player.name,
-        "Druckstück an " +
+        "Skandal an " +
           targetPlayer.name +
           ": " +
           card.name +
@@ -1413,6 +1454,48 @@ window.Nexus = window.Nexus || {};
         log: addLog(state, player.name, "Mandat angenommen: " + card.name + "."),
         lastScoreCause: { kind: "mandate", label: card.name }
       });
+    }
+    var giftAmt = (card.effects && card.effects.giftSp) || 0;
+    if (giftAmt > 0) {
+      if (!opts.targetId || opts.targetId === player.id) {
+        return state;
+      }
+      var giftTarget = (state.players || []).filter(function (p) {
+        return p.id === opts.targetId;
+      })[0];
+      if (!giftTarget) {
+        return state;
+      }
+      updated = Object.assign({}, applyCardEffects(player, card), {
+        handCards: hand,
+        playedCards: (player.playedCards || []).concat([played])
+      });
+      var nextGift = Object.assign({}, replacePlayer(state, player.id, updated), {
+        log: addLog(
+          state,
+          player.name,
+          "Briefing: " +
+            card.name +
+            " — " +
+            giftAmt +
+            " SP an " +
+            giftTarget.name +
+            " (neu, nicht vom eigenen Konto)."
+        ),
+        lastScoreCause: { kind: "card", label: card.name }
+      });
+      if (card.effects && card.effects.karma) {
+        nextGift = applyKarma(nextGift, player.id, card.effects.karma, card.name);
+      }
+      if (Nexus.awardRolePoints) {
+        nextGift = Nexus.awardRolePoints(
+          nextGift,
+          opts.targetId,
+          giftAmt,
+          card.name || "Punkte-Schenkung"
+        );
+      }
+      return nextGift;
     }
     updated = Object.assign({}, applyCardEffects(player, card), {
       handCards: hand,
@@ -1497,8 +1580,8 @@ window.Nexus = window.Nexus || {};
         next,
         to.name,
         choice === "pay"
-          ? "Druckstück akzeptiert (" + pending.card.name + ") — gezahlt."
-          : "Druckstück abgelehnt (" + pending.card.name + ") — Karma."
+          ? "Skandal akzeptiert (" + pending.card.name + ") — gezahlt."
+          : "Skandal abgelehnt (" + pending.card.name + ") — Karma."
       ),
       lastScoreCause: { kind: "pressure", label: pending.card.name }
     });
@@ -1863,7 +1946,6 @@ window.Nexus = window.Nexus || {};
       (ZONE_TYPES[resolvedType] && ZONE_TYPES[resolvedType].label) ||
       resolvedType;
     var next = replacePlayer(Object.assign({}, state, { zones: zones }), player.id, nextPlayer);
-    next = consumeDevBuildOnceForZone(next, resolvedType, resolvedVariant, newZone.trafficMode, false);
     next = awardBuildRolePoints(next, player.id, resolvedType, resolvedVariant, newZone);
     if (tileDef && tileDef.karmaOnBuild) {
       next = applyKarma(next, player.id, tileDef.karmaOnBuild, label);
@@ -2264,13 +2346,6 @@ window.Nexus = window.Nexus || {};
     var nextPlayer = Object.assign({}, player, { resources: resources });
     var next = replacePlayer(Object.assign({}, state, { zones: zones }), player.id, nextPlayer);
     if (gone) {
-      next = consumeDevBuildOnceForZone(
-        next,
-        gone.type,
-        gone.variant,
-        gone.trafficMode,
-        gone.busStop
-      );
       if (Nexus.Goals && Nexus.Goals.onDemolish) {
         var demoTileId =
           gone.tileId || (Nexus.tileIdFromZone ? Nexus.tileIdFromZone(gone) : null);
@@ -2397,6 +2472,7 @@ window.Nexus = window.Nexus || {};
       activeMandates: [],
       playedCards: [],
       drewInnovationThisTurn: false,
+      tookOpenCardThisTurn: false,
       freeZoneClaims: 1,
       productionHistory: {},
       hubDiscountPending: false,
@@ -2419,122 +2495,76 @@ window.Nexus = window.Nexus || {};
     };
   }
 
-  function isPracticeWeek(state) {
-    return !!(state && state.round === 1 && !state.practiceWeekDone);
+  function isPracticeWeek() {
+    return false;
   }
 
-  function isScoredWeek(state) {
-    return !isPracticeWeek(state);
+  function isScoredWeek() {
+    return true;
   }
 
   function coachBeats() {
     return Nexus.COACH_BEATS || [];
   }
 
-  function currentCoachBeat(state) {
-    if (!isPracticeWeek(state) || !state.coach || !state.coach.active) {
-      return null;
-    }
-    var beats = coachBeats();
-    var index = Math.max(0, Math.min(beats.length - 1, state.coach.beatIndex || 0));
-    return beats[index] || null;
+  function currentCoachBeat() {
+    return null;
   }
 
-  function coachHintText(state) {
-    var beat = currentCoachBeat(state);
-    if (!beat) {
-      return "";
-    }
-    return "<b>" + beat.title + "</b> — " + beat.body;
+  function coachHintText() {
+    return "";
   }
 
-  function markCoachBeat(state, beatId) {
-    if (!isPracticeWeek(state) || !state.coach || !state.coach.active || !beatId) {
-      return state;
-    }
-    var beats = coachBeats();
-    var done = Object.assign({}, state.coach.doneBeats || {});
-    done[beatId] = true;
-    var index = state.coach.beatIndex || 0;
-    var i;
-    for (i = 0; i < beats.length; i++) {
-      if (!done[beats[i].id]) {
-        index = i;
-        break;
-      }
-      if (i === beats.length - 1) {
-        index = beats.length - 1;
-      }
-    }
-    return Object.assign({}, state, {
-      coach: Object.assign({}, state.coach, { doneBeats: done, beatIndex: index })
-    });
+  function currentPracticeTourStep() {
+    return null;
+  }
+
+  function offerPracticeTour(state) {
+    return state;
+  }
+
+  function startPracticeTour(state) {
+    return state;
+  }
+
+  function declinePracticeTour(state) {
+    return state;
+  }
+
+  function advancePracticeTour(state) {
+    return state;
+  }
+
+  function retreatPracticeTour(state) {
+    return state;
+  }
+
+  function finishPracticeTour(state) {
+    return state;
+  }
+
+  function skipPracticeTour(state) {
+    return state;
+  }
+
+  function maybeStartPracticeTour(state) {
+    return state;
+  }
+
+  function markCoachBeat(state) {
+    return state;
   }
 
   function advanceCoachBeat(state) {
-    if (!isPracticeWeek(state) || !state.coach || !state.coach.active) {
-      return state;
-    }
-    var beats = coachBeats();
-    var beat = currentCoachBeat(state);
-    if (beat) {
-      state = markCoachBeat(state, beat.id);
-    }
-    var nextIndex = Math.min(beats.length - 1, (state.coach.beatIndex || 0) + 1);
-    return Object.assign({}, state, {
-      coach: Object.assign({}, state.coach, { beatIndex: nextIndex })
-    });
+    return state;
   }
 
-  /* Erkennt Fortschritt in der Übungswoche und schaltet Coach-Schritte weiter. */
-  function syncCoach(state, prev) {
-    if (!isPracticeWeek(state) || !state.coach || !state.coach.active) {
-      return state;
-    }
-    prev = prev || {};
-    var next = state;
-    if (prev.turnPhase === "role_reveal" && state.turnPhase !== "role_reveal") {
-      next = markCoachBeat(next, "goal");
-    }
-    if (
-      (prev.turnPhase === "produce" || prev.turnPhase === "spinning") &&
-      state.turnPhase === "build"
-    ) {
-      next = markCoachBeat(next, "harvest");
-    }
-    if ((prev.zones || []).length < (state.zones || []).length) {
-      next = markCoachBeat(next, "expand");
-      next = markCoachBeat(next, "build_menu");
-    }
-    var prevPlayer = prev.players && state.currentPlayerIndex != null ? prev.players[state.currentPlayerIndex] : null;
-    var curPlayer = state.players && state.currentPlayerIndex != null ? state.players[state.currentPlayerIndex] : null;
-    if (prevPlayer && curPlayer) {
-      var prevDevices = JSON.stringify(prevPlayer.devices || {});
-      var curDevices = JSON.stringify(curPlayer.devices || {});
-      if (prevDevices !== curDevices) {
-        next = markCoachBeat(next, "devices");
-      }
-      if (JSON.stringify(prevPlayer.stallSlots || null) !== JSON.stringify(curPlayer.stallSlots || null)) {
-        next = markCoachBeat(next, "market");
-      }
-      if ((prevPlayer.hand || []).length !== (curPlayer.hand || []).length) {
-        next = markCoachBeat(next, "cards");
-      }
-      if ((prevPlayer.activeContract || null) !== (curPlayer.activeContract || null)) {
-        next = markCoachBeat(next, "contracts");
-      }
-    }
-    if ((prev.pendingTransfers || []).length !== (state.pendingTransfers || []).length) {
-      next = markCoachBeat(next, "transfer");
-    }
-    if (prev.currentPlayerIndex === state.currentPlayerIndex && prev.turnPhase === "build" && state.turnPhase === "handoff") {
-      next = markCoachBeat(next, "end_turn");
-    }
-    return next;
+  function syncCoach(state) {
+    return state;
   }
 
-  function noteCoachUi(state, beatId) {
-    return markCoachBeat(state, beatId);
+  function noteCoachUi(state) {
+    return state;
   }
 
   function startGame(playerCount, gameLengthId, options) {
@@ -2593,11 +2623,17 @@ window.Nexus = window.Nexus || {};
       screen: "game",
       round: 1,
       maxRounds: gameLength.rounds || C.MAX_ROUNDS,
-      scoredRounds: gameLength.scoredRounds || Math.max(0, (gameLength.rounds || C.MAX_ROUNDS) - 1),
+      scoredRounds: gameLength.scoredRounds || gameLength.rounds || C.MAX_ROUNDS,
       gameLengthLabel: gameLength.label,
-      practiceWeekDone: false,
+      practiceWeekDone: true,
+      practiceTour: {
+        active: false,
+        offer: false,
+        stepIndex: 0,
+        done: true
+      },
       coach: {
-        active: true,
+        active: false,
         beatIndex: 0,
         doneBeats: {},
         playerDone: {}
@@ -2623,7 +2659,6 @@ window.Nexus = window.Nexus || {};
       difficulty: options.difficulty || "normal",
       beginner: !!options.beginner,
       devRun: !!options.devRun,
-      devBuildOnce: {},
       busLines: [],
       projectMarket: [],
       majorArmed: false,
@@ -2635,9 +2670,9 @@ window.Nexus = window.Nexus || {};
           text:
             "Neues Spiel: " +
             playerCount +
-            " Spieler. Woche 1 ist Übung (zählt nicht), danach " +
-            (gameLength.scoredRounds || gameLength.rounds - 1) +
-            " Wertungswochen. Jeder hat ein kostenloses erstes Feld."
+            " Spieler, " +
+            (gameLength.scoredRounds || gameLength.rounds) +
+            " Wochen. Jeder hat ein kostenloses erstes Feld."
         }
       ]
     };
@@ -3512,6 +3547,7 @@ window.Nexus = window.Nexus || {};
     var result = applyOngoingEffects(player);
     var endedPlayer = Object.assign({}, result.player, {
       drewInnovationThisTurn: false,
+      tookOpenCardThisTurn: false,
       blockedTradeKeysThisTurn: [],
       neighborhoodPressureUsed: false,
       stallAcceptsThisTurn: 0,
@@ -3544,15 +3580,12 @@ window.Nexus = window.Nexus || {};
 
     var nextIndex = state.currentPlayerIndex + 1;
     if (nextIndex >= state.players.length) {
-      var practice = isPracticeWeek(next);
-      if (!practice) {
-        var instantWin = checkInstantWinAtRoundEnd(next);
-        if (instantWin) {
-          return instantWin;
-        }
+      var instantWin = checkInstantWinAtRoundEnd(next);
+      if (instantWin) {
+        return instantWin;
       }
       var newRound = state.round + 1;
-      if (!practice && newRound > state.maxRounds) {
+      if (newRound > state.maxRounds) {
         return resolveFallbackWinner(next);
       }
       next.round = newRound;
@@ -3566,22 +3599,12 @@ window.Nexus = window.Nexus || {};
           blockTransferThisRound: false
         });
       });
-      if (practice) {
-        next.practiceWeekDone = true;
-        next.coach = Object.assign({}, next.coach || {}, { active: false, beatIndex: 0 });
-        next.log = addLog(
-          next,
-          null,
-          "Übungswoche vorbei. Jetzt zählen die Wochen. Gerät an " + next.players[0].name + " weitergeben."
-        );
-      } else {
-        next = tickActiveContracts(next);
-        next.log = addLog(
-          next,
-          null,
-          "Woche " + newRound + " beginnt. Gerät an " + next.players[0].name + " weitergeben."
-        );
-      }
+      next = tickActiveContracts(next);
+      next.log = addLog(
+        next,
+        null,
+        "Woche " + newRound + " beginnt. Gerät an " + next.players[0].name + " weitergeben."
+      );
     } else {
       next.currentPlayerIndex = nextIndex;
       next.turnPhase = "handoff";
@@ -4129,13 +4152,6 @@ window.Nexus = window.Nexus || {};
     }
     if ((player.freeZoneClaims || 0) > 0) {
       return false;
-    }
-    if (isPracticeWeek(state) && state.coach && state.coach.active) {
-      var beat = currentCoachBeat(state);
-      var done = (state.coach.doneBeats || {}).expand || (state.coach.doneBeats || {}).end_turn;
-      if (beat && beat.id !== "end_turn" && !done) {
-        return false;
-      }
     }
     return true;
   }
@@ -5110,6 +5126,15 @@ window.Nexus = window.Nexus || {};
   Nexus.syncCoach = syncCoach;
   Nexus.noteCoachUi = noteCoachUi;
   Nexus.markCoachBeat = markCoachBeat;
+  Nexus.currentPracticeTourStep = currentPracticeTourStep;
+  Nexus.offerPracticeTour = offerPracticeTour;
+  Nexus.startPracticeTour = startPracticeTour;
+  Nexus.declinePracticeTour = declinePracticeTour;
+  Nexus.advancePracticeTour = advancePracticeTour;
+  Nexus.retreatPracticeTour = retreatPracticeTour;
+  Nexus.finishPracticeTour = finishPracticeTour;
+  Nexus.skipPracticeTour = skipPracticeTour;
+  Nexus.maybeStartPracticeTour = maybeStartPracticeTour;
   Nexus.tutorialView = tutorialView;
   Nexus.acknowledgeRoleReveal = acknowledgeRoleReveal;
   Nexus.acknowledgeHandoff = acknowledgeHandoff;
@@ -5161,14 +5186,14 @@ window.Nexus = window.Nexus || {};
     return next;
   }
 
-  Nexus.takeProject = function (state, index) {
+  Nexus.takeProject = function (state, index, opts) {
     if (!Nexus.Projects) {
       return state;
     }
     var card = (state.projectMarket || [])[index];
-    var next = Nexus.Projects.take(state, index);
+    var next = Nexus.Projects.take(state, index, opts);
     if (next !== state) {
-      /* SP-Bonus + Karma nur bei sofortigem Hinweis; Auftrag/Druck gehen auf die Hand. */
+      /* SP-Bonus + Karma nur bei sofortigem Erlass; Auftrag/Skandal gehen auf die Hand. */
       var isBriefing = !card || !card.kind || card.kind === "briefing";
       var who = currentPlayer(state);
       if (isBriefing && card && card.effects && card.effects.karma && who) {
@@ -5190,6 +5215,27 @@ window.Nexus = window.Nexus || {};
     }
     return stampCause(next, state, { kind: "card", label: "Karte" });
   };
+  /* Dev-Run: Siegbildschirm für eine Person öffnen (ohne echte Zielprüfung). */
+  Nexus.devForceWin = function (state, playerId) {
+    if (!state || !state.devRun || state.screen !== "game") {
+      return state;
+    }
+    var id = playerId;
+    if (id == null || id === "" || id === "current") {
+      var me = currentPlayer(state);
+      id = me ? me.id : null;
+    }
+    var target = state.players.filter(function (p) {
+      return p.id === id;
+    })[0];
+    if (!target) {
+      return state;
+    }
+    var next = finalizeGame(state, target.id, "instant");
+    next.log = addLog(next, null, "Dev: Sieg simuliert für " + target.name + ".");
+    return next;
+  };
+
   /* Dev-Run: Ereignis sofort öffnen (keine Risiko-Schwelle). */
   Nexus.devForceEvent = function (state, eventId) {
     if (!state || !state.devRun) {
@@ -5212,64 +5258,6 @@ window.Nexus = window.Nexus || {};
     return replacePlayer(next, player.id, { pendingEvent: card });
   };
 
-  /* Dev-Run: Special einmalig im Baumenü freischalten (nicht sofort umbauen). */
-  Nexus.devForceSpecialTile = function (state, kind) {
-    if (!state || !state.devRun) {
-      return state;
-    }
-    if (kind === "depot" || kind === "bus-stop") {
-      kind = "taxi";
-    }
-    var allowed = { garage: 1, taxi: 1, park: 1, workshop: 1 };
-    if (!allowed[kind]) {
-      return state;
-    }
-    var once = Object.assign({}, state.devBuildOnce || {});
-    once[kind] = true;
-    var labels = {
-      garage: "Garagen",
-      taxi: "E-Taxi-Station",
-      park: "Park",
-      workshop: "Werkstatt"
-    };
-    var next = Object.assign({}, state, {
-      devBuildOnce: once,
-      turnPhase: "build"
-    });
-    next.log = addLog(
-      next,
-      "Dev",
-      (labels[kind] || kind) + " einmalig freigeschaltet — im Baumenü unter … bauen."
-    );
-    return next;
-  };
-
-  function clearDevBuildOnce(state, kind) {
-    if (!state || !state.devBuildOnce || !state.devBuildOnce[kind]) {
-      return state;
-    }
-    var once = Object.assign({}, state.devBuildOnce);
-    delete once[kind];
-    return Object.assign({}, state, { devBuildOnce: once });
-  }
-
-  function consumeDevBuildOnceForZone(state, zoneType, variant, trafficMode, busStop) {
-    var next = state;
-    if (zoneType === "park") {
-      next = clearDevBuildOnce(next, "park");
-    } else if (zoneType === "workshop") {
-      next = clearDevBuildOnce(next, "workshop");
-    } else if (zoneType === "traffic") {
-      if (trafficMode === "taxi" || variant === "taxi" || variant === "depot" || trafficMode === "depot") {
-        next = clearDevBuildOnce(next, "taxi");
-        next = clearDevBuildOnce(next, "depot");
-      } else {
-        next = clearDevBuildOnce(next, "garage");
-      }
-    }
-    return next;
-  }
-
   /* Bus/Linien entfernt — Stubs halten alte Aufrufe harmlos. */
   Nexus.placeBusStop = function (state) {
     return state;
@@ -5286,6 +5274,7 @@ window.Nexus = window.Nexus || {};
   Nexus.drawInnovationCard = drawInnovationCard;
   Nexus.playInnovationCard = playInnovationCard;
   Nexus.playHandCard = playInnovationCard;
+  Nexus.discardHandCard = discardHandCard;
   Nexus.resolvePressure = resolvePressure;
   Nexus.tickMandates = tickMandates;
   Nexus.canAfford = canAfford;
@@ -5402,12 +5391,12 @@ window.Nexus = window.Nexus || {};
       throw new Error("RESOURCE_KEYS length");
     }
     var state = startGame(2, "short");
-    if (state.maxRounds !== 13 || state.scoredRounds !== 12 || !isPracticeWeek(state)) {
-      throw new Error("short weeks 13 with practice");
+    if (state.maxRounds !== 12 || state.scoredRounds !== 12 || isPracticeWeek(state)) {
+      throw new Error("short weeks 12 scored");
     }
     var longGame = startGame(2, "standard");
-    if (longGame.maxRounds !== 17 || longGame.scoredRounds !== 16) {
-      throw new Error("standard weeks 17 with practice");
+    if (longGame.maxRounds !== 16 || longGame.scoredRounds !== 16) {
+      throw new Error("standard weeks 16 scored");
     }
     var player = state.players[0];
     if (
